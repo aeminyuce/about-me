@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router';
 import Grid from '@ui/Grid';
+import Item from '@ui/Item';
 
 // misc
 import { useStoreContext } from '@stores/StoreContext';
@@ -20,26 +21,21 @@ export default function () {
 
         {/* main */}
         <Grid.Container as='main' aria-label='Main site content' noGutter='all'>
-            <Grid.Container fixed='xl' as='div'>
+            <Grid.Container as='div' fixed='wide'>
 
-                <Grid.Row>
-                    <Grid.Static>
-                        <Grid.Row>
-                            <Grid.Col size={12} className='lab-content ui-p-30-v'>
+                <Grid.Template fluid='md' rightSide={272}>
+                    <Item as='div' className='lab-content ui-p-30-v'>
 
-                                {/* contents */}
-                                <Outlet />
+                        {/* contents */}
+                        <Outlet />
 
-                            </Grid.Col>
-                        </Grid.Row>
-                        <Grid.Col size={272} className='ui-p-10-h'>
+                    </Item>
 
-                            {/* menu */}
-                            {api?.lab?.menu && <LabMenu />}
-
-                        </Grid.Col>
-                    </Grid.Static>
-                </Grid.Row>
+                    {/* menu */}
+                    {api?.lab?.menu &&
+                        <LabMenu />
+                    }
+                </Grid.Template>
 
             </Grid.Container>
         </Grid.Container>

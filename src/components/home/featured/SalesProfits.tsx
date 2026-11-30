@@ -25,7 +25,7 @@ export default function () {
     const currentYear = new Date().getFullYear();
 
     return (
-        <Card className='sales-profits ui-p-15 ui-round ui-shadow'>
+        <Card className='ui-full-h ui-p-15 ui-round ui-shadow'>
             <Tab.Holder dataClasses='ui-font-bold'>
 
                 <Box as='div' className='ui-p-10-b'>
@@ -47,10 +47,10 @@ export default function () {
                     </Dropdown>
                 </Box>
 
-                <Tab.Content open className='ui-m-10-t'>
+                <Tab.Content open className='ui-m-15-t'>
                     <MonthlyCharts y1={salesProfits?.y1} y2={salesProfits?.y2} index1={5} index2={7} data={salesProfits} />
                 </Tab.Content>
-                <Tab.Content className='ui-m-10-t'>
+                <Tab.Content className='ui-m-15-t'>
                     {/* use lazy when use different component */}
                     {tabs.includes(1) &&
                         <MonthlyCharts y1={salesProfits?.y3} y2={salesProfits?.y4} index1={8} index2={10} data={salesProfits} />

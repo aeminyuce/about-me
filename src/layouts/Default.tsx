@@ -13,7 +13,7 @@ export default function () {
 
         {/* main */}
         <Grid.Container as='main' aria-label='Main site content' noGutter='all'>
-            <Grid.Container fixed='xl' as='div'>
+            <Grid.Container as='div' fixed='wide'>
 
                 {/* contents */}
                 <Outlet />

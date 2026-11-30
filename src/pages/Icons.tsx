@@ -1,4 +1,4 @@
-import Grid from '@ui/Grid';
+import Item from '@ui/Item';
 
 // misc
 import { useStoreContext } from '@stores/StoreContext';
@@ -25,21 +25,19 @@ export default function () {
     if (!icons) return <IconsSkeleton />
 
     return (
-        <Grid.Row className='ui-sm-no-p ui-items-c ui-p-30-v'>
-            <Grid.Col size={12}>
-                {info?.title &&
-                    <>
-                    <MyAvatar />
-                    <Title />
-                    </>
-                }
-                {(info?.image1 || info?.image2) && <Images />}
-                {(info?.text || info?.sizeChangerSuffix || info?.sizeChangerPrefix) &&
-                    <Texts iconsList={iconsList} />
-                }
-                {icons?.sizes && <SizeChanger />}
-                {(info?.iconsSuffix) && <List iconsList={iconsList} />}
-            </Grid.Col>
-        </Grid.Row>
+        <Item as='div' className='ui-items-c ui-p-30-v ui-sm-no-p-v'>
+            {info?.title &&
+                <>
+                <MyAvatar />
+                <Title />
+                </>
+            }
+            {(info?.image1 || info?.image2) && <Images />}
+            {(info?.text || info?.sizeChangerSuffix || info?.sizeChangerPrefix) &&
+                <Texts iconsList={iconsList} />
+            }
+            {icons?.sizes && <SizeChanger />}
+            {(info?.iconsSuffix) && <List iconsList={iconsList} />}
+        </Item>
     )
 }

@@ -20,44 +20,37 @@
 
             .ui-notifier { margin-top: calc(var(--home-profile-cover-size) / 2); }
         }
-
-        .ui-listgroup { height: 205px; }
     }
 
     /* reports */
     .home-reports-list {
-        .ui-listgroup { height: 181px; }
-        .ui-donut-chart { width: 48px; height: 48px; }
+        .ui-donut-chart { width: 48px; }
     }
 
-    /* people */
-    .home-people-list {
-        .ui-listgroup { height: 232px; }
-    }
+    @media (width >= 768) {
+        /* profile */
+        .home-profile {
+            .ui-listgroup { height: calc(var(--ui-grh) - 201px); }
+        }
 
-    /* race */
-    .home-race {
-        img { height: 169px; }
-    }
+        /* reports */
+        .home-reports-list {
+            .ui-listgroup { height: calc(var(--ui-grh) - 225px); }
+        }
 
-    /* sales profits */
-    .sales-profits {
-        height: 395px;
+        /* people */
+        .home-people-list {
+            .ui-listgroup { height: calc(var(--ui-grh) - 173px); }
+        }
 
-        .ui-line-chart-info { margin-top: 10px; }
-    }
+        /* alerts */
+        .home-alert-a,.home-alert-b {
+            & > .ui-box { height: calc(var(--ui-grh) - 334px); }
+        }
 
-    @media (960px <= width < 1400px) {
-        /* travel */
-        .home-travel { height: 410px; }
-    }
-}
-
-@layer overrides {
-    @media (768px <= width < 1400px) {
-        /* travel */
-        .home-travel {
-            .ui-col-st { width: 377px; }
+        /* race */
+        .home-race {
+            img { height: calc(var(--ui-grh) - 226px); }
         }
     }
 }

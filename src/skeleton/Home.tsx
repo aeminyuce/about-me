@@ -5,7 +5,7 @@ import Skeleton from '@ui/Skeleton';
 export default function () {
     return (
         <>
-        <Grid.Container fixed='xl' as='div'>
+        <Grid.Container as='div' fixed='wide'>
             <Grid.Row fluid='sm' hGap='lg' className='ui-m-15-v'>
 
                 <Grid.Col size={5} md={2} className='ui-items-r ui-sm-items-c'>

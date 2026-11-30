@@ -26,57 +26,34 @@ export default function () {
     const reportsList = homeFeatured?.reportsList;
 
     return (
-        <>
-        <Grid.Row>
-            <Grid.Col lg={2} size={3} md={6}>
-
+        <Grid.Template fluid='sm' size={{ rows: 3, cols: 12}} md={{ rows: 5, cols: 2 }} sm={{ rows: 7 }} rowsHeight={405}>
+            <Grid.Item lg={{ colEnd: 3 }} pos={{ colStart: 1, colEnd: 4 }} md={{ colEnd: 2 }}>
                 {homeFeatured?.profile && <Profile />}
-
-            </Grid.Col>
-            <Grid.Col lg={3} size={4} md={6}>
-
+            </Grid.Item>
+            <Grid.Item lg={{ colStart: 3, colEnd: 6 }} pos={{ colStart: 4, colEnd: 8 }} md={{ colStart: 2, colEnd: -1 }}>
                 {(reports?.l && reports?.r) && <Reports />}
                 {(reportsList?.delayed && reportsList?.paused) && <ReportsList />}
-
-            </Grid.Col>
-            <Grid.Col lg={3} size={5} md={6}>
-
+            </Grid.Item>
+            <Grid.Item lg={{ colStart: 6, colEnd: 9 }} pos={{ colStart: 8, colEnd: -1 }} md={{ colStart: 1, colEnd: 2 }}>
                 {homeFeatured?.people?.list && <People />}
                 {homeFeatured?.peopleMore?.list && <PeopleMore />}
-
-            </Grid.Col>
-            <Grid.Col size={4} md={6}>
-
+            </Grid.Item>
+            <Grid.Item lg={{ colStart: 9, colEnd: -1 }} pos={{ colStart: 1, colEnd: 5 }} md={{ colStart: 2, colEnd: -1 }}>
                 {homeFeatured?.calendar && <Events />}
-
-            </Grid.Col>
-            <Grid.Col lg={8} size={8} md={12}>
-
+            </Grid.Item>
+            <Grid.Item lg={{ colStart: 1, colEnd: 9 }} pos={{ colStart: 5, colEnd: -1 }} md={{ colStart: 1, colEnd: -1 }}>
                 {homeFeatured?.travel && <Travel />}
-
-            </Grid.Col>
-            <Grid.Col size={4} md={6}>
-
-                ...
-
-            </Grid.Col>
-            <Grid.Col size={4} md={6}>
-
+            </Grid.Item>
+            <Grid.Item lg={{ colStart: 9, colEnd: -1 }} pos={{ colStart: 1, colEnd: 5 }} md={{ colStart: 1, colEnd: 2 }}>
                 {homeFeatured?.alerts && <Alerts />}
                 {homeFeatured?.foods && <Foods />}
-
-            </Grid.Col>
-            <Grid.Col lg={5} size={4} md={6}>
-
+            </Grid.Item>
+            <Grid.Item lg={{ colStart: 1, colEnd: 9 }} pos={{ colStart: 5, colEnd: -1 }} md={{ colStart: 2, colEnd: -1 }}>
                 {homeFeatured?.salesProfits && <SalesProfits />}
-
-            </Grid.Col>
-            <Grid.Col lg={3} size={4} md={6}>
-
+            </Grid.Item>
+            <Grid.Item lg={{ colStart: 9, colEnd: -1 }} pos={{ colStart: 1, colEnd: 5 }} md={{ colStart: 1, colEnd: 2 }}>
                 {homeFeatured?.race && <Race />}
-
-            </Grid.Col>
-        </Grid.Row>
-        </>
+            </Grid.Item>
+        </Grid.Template>
     )
 }

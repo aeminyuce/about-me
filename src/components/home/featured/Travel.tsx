@@ -19,13 +19,13 @@ export default function () {
     const travel = api?.home_featured?.travel;
 
     return (
-        <Card className={`home-travel ui-p-5 ui-round ui-shadow ${themeA}`}>
+        <Card className={`ui-full-h ui-p-5 ui-round ui-shadow ${themeA}`}>
             <Carousel col={1} slide={5000}>
                 <Carousel.Slider className='ui-ease-slow'>
 
                     <Carousel.Content>
                         <Grid.Static fluid='sm'>
-                            <Grid.Col size={455} className='ui-p-10'>
+                            <Grid.Col size={500} className='ui-p-10'>
 
                                 <Grid.Row fluid='no' gap='xs' className='ui-ease-2nd-layout ui-ease-2nd-slow ui-ease-2nd-in-out'>
                                     <Grid.Col size={6}>
@@ -52,7 +52,7 @@ export default function () {
                                     <Item as='div' className='ui-bring-r ui-ease-slow'>
                                         <Item as='div' className='ui-xs-items-c ui-p-10-t'>
                                             <Heading as='h3'>{travel?.titleA}</Heading>
-                                            <Item as='p' className='ui-color-black-50 ui-font-relax ui-font-line-6 ui-m-30-b'>
+                                            <Item as='p' className='ui-color-black-50 ui-font-relax ui-font-line-5 ui-m-30-b'>
                                                 {travel?.textA}
                                             </Item>
                                             <Button fluid='xs' className='ui-circle ui-fill-dark-100'>{travel?.textMore}</Button>
@@ -66,7 +66,7 @@ export default function () {
 
                     <Carousel.Content>
                         <Grid.Static fluid='sm'>
-                            <Grid.Col size={455} className='ui-p-10'>
+                            <Grid.Col size={500} className='ui-p-10'>
 
                                 <Grid.Row fluid='no' gap='xs' className='ui-ease-2nd-layout ui-ease-2nd-slow ui-ease-2nd-in-out'>
                                     <Grid.Col size={4}>
@@ -96,7 +96,7 @@ export default function () {
                                     <Item as='div' className='ui-bring-r ui-ease-slow'>
                                         <Item as='div' className='ui-xs-items-c ui-p-10-t'>
                                             <Heading as='h3'>{travel?.titleB}</Heading>
-                                            <Item as='p' className='ui-color-black-50 ui-font-relax ui-font-line-6 ui-m-30-b'>
+                                            <Item as='p' className='ui-color-black-50 ui-font-relax ui-font-line-5 ui-m-30-b'>
                                                 {travel?.textB}
                                             </Item>
                                             <Button fluid='xs' className='ui-circle ui-fill-dark-100'>{travel?.textMore}</Button>
@@ -109,7 +109,7 @@ export default function () {
                     </Carousel.Content>
 
                 </Carousel.Slider>
-                <Carousel.Nav className='ui-m-10-b'>
+                <Carousel.Nav className='ui-no-m-t'>
                     <Carousel.Prev ghost square className='ui-circle'>
                         <SvgIcon as='js' src={IconAngleLeft} />
                     </Carousel.Prev>

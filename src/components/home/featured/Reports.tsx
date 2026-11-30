@@ -25,13 +25,15 @@ const Report = (props: any) => {
     return (
         <Card className={`ui-p-15 ui-shadow ui-round-${type}`}>
             <Box as='div' className='ui-font-tight ui-m-10-v'>
-                {getData?.name}
+                <Item as='span' className='ui-font-multi'>
+                    {getData?.name}
+                </Item>
                 <Item as='span' alignSelf='r' className='ui-font-3xl ui-m-10-l'>
                     {getData?.reports}
                 </Item>
             </Box>
 
-            <Item as='div' className='ui-color-black-25 ui-m-10-b'>
+            <Item as='div' className='ui-color-black-25 ui-font-ellipsis ui-m-10-b'>
                 {getData?.percent}
             </Item>
 

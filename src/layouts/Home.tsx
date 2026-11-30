@@ -29,7 +29,7 @@ export default function () {
                 <HomeSkeleton />
                 :
                 <>
-                <Grid.Container fixed='xl' as='div'>
+                <Grid.Container as='div' fixed='wide'>
 
                     {/* about me */}
                     {home?.aboutMe &&
@@ -46,7 +46,7 @@ export default function () {
                 </>
             }
 
-            <Grid.Container fixed='xl' as='div'>
+            <Grid.Container as='div' fixed='wide'>
 
                 {/* home contents */}
                 <Outlet />
