@@ -15,17 +15,16 @@ export default function () {
 
     return (
         <Item as='nav' aria-label='Main site navigation' className='ui-hide-md'>
-            <Button.Wrapper as='span' ease='1st' alignItems='l' className='ui-sidebar-add-l ui-round-1st'>
+            <Button.Wrapper as='span' gap={2} ease='1st' alignItems='l' className='ui-sidebar-add-l ui-round-1st'>
 
                 {api?.header?.headerLinks?.map((item: HeaderLinksProps) => {
                     const isModal = item.modal ? () => showGetInTouch() : undefined;
-                    let classes = 'ui-m-2-r ui-md-no-m';
 
                     return (
-                        <Button key={item.name} ghost noease gap={5} to={item.to} data={{ 'close': item.modal }} onClick={isModal} className={classes}>
+                        <Button key={item.name} ghost noease gap={5} to={item.to} data={{ 'close': item.modal }} onClick={isModal} className='ui-md-no-m'>
                             {item.to === '/icons' &&
                                 <>
-                                I<SvgIcon as='js' src={IconHeart} size='xs' opacity='no' className='love-icon' />
+                                I<SvgIcon type='js' src={IconHeart} size='xs' opacity='no' className='love-icon' />
                                 </>
                             }
                             {item.name}

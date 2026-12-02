@@ -68,7 +68,7 @@ export default function (props: any) {
                             {item.length} {iconsSuffix}
                         </Button>
                     </Box>
-                    <Button.Wrapper wrap as='div' ease='1st' alignItems='c' className='ui-highlight ui-round-1st'>
+                    <Button.Wrapper wrap ease='1st' alignItems='c' className='ui-highlight ui-round-1st'>
 
                         {item.icons.map((name: string) => {
                             const spin = name.includes('loader-') ? 'spin' : undefined;
@@ -89,7 +89,7 @@ export default function (props: any) {
                 </Fragment>
             ))}
 
-            <Modal as='div' id='iconDetailModal'>
+            <Modal id='iconDetailModal'>
                 <Modal.Container className='ui-p-30'>
 
                     {details?.name &&
@@ -110,7 +110,7 @@ const IconItem = memo((props: IconDetailsProps) => {
 
     return (
         <Button ghost multi noease vertical onClick={onClick}>
-            <SvgIcon as='sprite' src={list} symbolId={name} animate={spin} />
+            <SvgIcon type='sprite' src={list} symbolId={name} animate={spin} />
             <Item as='span'>{name}</Item>
         </Button>
     )

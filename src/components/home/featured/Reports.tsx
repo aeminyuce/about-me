@@ -97,7 +97,7 @@ export const ReportsList = () => {
     return (
         <Card className='home-reports-list ui-p-15-t ui-p-15-h ui-shadow ui-round'>
             <Tab.Holder className={themeB} dataClasses='ui-fill-dark-100'>
-                <Button.Wrapper as='div' type='holder' ease='1st' className='ui-m-15-b ui-round-1st'>
+                <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-m-15-b ui-round-1st'>
 
                     {reportsList && Object.keys(reportsList).map((name: string, index: number) => {
                         const isActive = index === 0;
