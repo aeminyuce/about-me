@@ -77,7 +77,7 @@ export default function () {
                                 <Image lazy fluid='all' src={img[0]} aspect='landscape' className='ui-round-b' />
                                 <Item as='div' className='ui-p-20 ui-round-more ui-set-absolute ui-set-c ui-fill-light-100 ui-bg-blur'>
                                     <Item as='p' className='ui-color-white ui-font-lg ui-m-15-b'>
-                                        <SvgIcon as='js' src={IconTrees} size='xl' />
+                                        <SvgIcon type='js' src={IconTrees} size='xl' />
                                         <Spacer size={5} />
                                         {text?.forestImg}
                                     </Item>
@@ -94,7 +94,7 @@ export default function () {
                     <Card className='ui-items-l'>
                         <Card.Side className='ui-set-relative'>
                             <Item as='span' className='ui-color-white ui-p-10-v ui-p-20-h ui-m-30 ui-round ui-set-absolute ui-set-b ui-fill-light-200 ui-bg-blur'>
-                                <SvgIcon as='js' src={IconTrophyStar} size='lg' r={10} />
+                                <SvgIcon type='js' src={IconTrophyStar} size='lg' r={10} />
                                 {text?.raceWinner}
                             </Item>
                             <Image lazy fluid='all' src={img[1]} aspect='landscape' className='ui-round-t' />
@@ -130,31 +130,31 @@ export default function () {
                             {text?.food}
                         </Card.Side>
                         <Card.Side className='ui-icons-no-opacity'>
-                            <Button.Wrapper type='holder' as='div' ease='1st' className='ui-m-2-b ui-round-t-1st'>
+                            <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-m-2-b ui-round-t-1st'>
                                 <Button noease multi vertical gap={5} className='ui-p-10'>
-                                    <SvgIcon as='js' src={IconChef} className='ui-text' />
+                                    <SvgIcon type='js' src={IconChef} className='ui-text' />
                                     {text?.foodBtn1}
                                 </Button>
                                 <Button noease multi vertical gap={5} className='ui-p-10'>
-                                    <SvgIcon as='js' src={IconPlate} className='ui-text' />
+                                    <SvgIcon type='js' src={IconPlate} className='ui-text' />
                                     {text?.foodBtn2}
                                 </Button>
                                 <Button noease multi vertical gap={5} className='ui-p-10'>
-                                    <SvgIcon as='js' src={IconCup} className='ui-text' />
+                                    <SvgIcon type='js' src={IconCup} className='ui-text' />
                                     {text?.foodBtn3}
                                 </Button>
                             </Button.Wrapper>
-                            <Button.Wrapper type='holder' as='div' ease='1st' className='ui-round-b-1st'>
+                            <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-b-1st'>
                                 <Button noease multi vertical gap={5} className='ui-p-10'>
-                                    <SvgIcon as='js' src={IconCoffee} className='ui-text' />
+                                    <SvgIcon type='js' src={IconCoffee} className='ui-text' />
                                     {text?.foodBtn4}
                                 </Button>
                                 <Button noease multi vertical gap={5} className='ui-p-10'>
-                                    <SvgIcon as='js' src={IconForkKnife} className='ui-text' />
+                                    <SvgIcon type='js' src={IconForkKnife} className='ui-text' />
                                     {text?.foodBtn5}
                                 </Button>
                                 <Button noease multi vertical gap={5} className='ui-p-10'>
-                                    <SvgIcon as='js' src={IconMitten} className='ui-text' />
+                                    <SvgIcon type='js' src={IconMitten} className='ui-text' />
                                     {text?.foodBtn6}
                                 </Button>
                             </Button.Wrapper>
@@ -192,7 +192,7 @@ export default function () {
                     <Card className='ui-theme-yellowOrange'>
                         <Card.Side className='ui-p-15 ui-border-b ui-border-soft'>
                             <Box as='span' alignItems='l' gap={10}>
-                                <SvgIcon as='js' src={IconTicket} className='ui-text' />
+                                <SvgIcon type='js' src={IconTicket} className='ui-text' />
                                 <Heading as='h4'>{text?.ticketTitle1}</Heading>
                             </Box>
                         </Card.Side>
@@ -201,7 +201,7 @@ export default function () {
                         </Card.Side>
                         <Card.Side className='ui-p-15 ui-border-v ui-border-soft'>
                             <Box as='span' alignItems='l' gap={10}>
-                                <SvgIcon as='js' src={IconStore} className='ui-text' />
+                                <SvgIcon type='js' src={IconStore} className='ui-text' />
                                 <Heading as='h4'>{text?.ticketTitle2}</Heading>
                             </Box>
                         </Card.Side>
@@ -219,7 +219,7 @@ export default function () {
                     <Card>
                         <Card.Side className='ui-p-15 ui-round-t ui-theme-yellowOrange ui-fill-light-100 ui-text'>
                             <Box as='span' alignItems='l' gap={10}>
-                                <SvgIcon as='js' src={IconTicket} />
+                                <SvgIcon type='js' src={IconTicket} />
                                 <Heading as='h4'>{text?.ticketTitle1}</Heading>
                             </Box>
                         </Card.Side>
@@ -228,7 +228,7 @@ export default function () {
                         </Card.Side>
                         <Card.Side className='ui-p-15 ui-theme-yellowOrange ui-fill-light-100 ui-text'>
                             <Box as='span' alignItems='l' gap={10}>
-                                <SvgIcon as='js' src={IconStore} />
+                                <SvgIcon type='js' src={IconStore} />
                                 <Heading as='h4'>{text?.ticketTitle2}</Heading>
                             </Box>
                         </Card.Side>
@@ -327,8 +327,8 @@ export default function () {
                                     <Grid.Col size={12}>
                                         <Heading as='h3'>{text?.museumTitle}</Heading>
                                         <Item as='p' className='ui-font-relax ui-m-20-b'>{text?.museum}</Item>
-                                        <Button.Wrapper as='span' ease='1st' alignItems='l' className='ui-circle-1st'>
-                                            <Button noease as='span' size='xs' className='ui-p-10-h ui-m-5-r'>{text?.museumHash1}</Button>
+                                        <Button.Wrapper gap={5} ease='1st' alignItems='l' className='ui-circle-1st'>
+                                            <Button noease as='span' size='xs' className='ui-p-10-h'>{text?.museumHash1}</Button>
                                             <Button noease as='span' size='xs' className='ui-p-10-h'>{text?.museumHash2}</Button>
                                         </Button.Wrapper>
                                     </Grid.Col>
@@ -398,28 +398,28 @@ export default function () {
 
             <Card closable className='ui-shadow'>
                 <Box as='span' alignItems='l' gap={25} className='ui-p-25'>
-                    <SvgIcon as='js' src={IconAlertCircle} size='lg' animate='wiggle' className='ui-text' />
+                    <SvgIcon type='js' src={IconAlertCircle} size='lg' animate='wiggle' className='ui-text' />
                     {text?.info}
                 </Box>
             </Card>
 
             <Card closable className='ui-theme-greenYellow ui-fill-light-200'>
                 <Box as='span' alignItems='l' gap={25} className='ui-p-25'>
-                    <SvgIcon as='js' src={IconCheckBadge} size='lg' animate='pop' className='ui-text' />
+                    <SvgIcon type='js' src={IconCheckBadge} size='lg' animate='pop' className='ui-text' />
                     {text?.success}
                 </Box>
             </Card>
 
             <Card closable className='ui-theme-yellowOrange ui-fill-light-200'>
                 <Box as='span' alignItems='l' gap={25} className='ui-p-25'>
-                    <SvgIcon as='js' src={IconAlertShield} size='lg' animate='pop' className='ui-text' />
+                    <SvgIcon type='js' src={IconAlertShield} size='lg' animate='pop' className='ui-text' />
                     {text?.success}
                 </Box>
             </Card>
 
             <Card closable className='ui-theme-red ui-fill-light-200'>
                 <Box as='span' alignItems='l' gap={25} className='ui-p-25'>
-                    <SvgIcon as='js' src={IconRemoveShield} size='lg' animate='elastic' className='ui-text' />
+                    <SvgIcon type='js' src={IconRemoveShield} size='lg' animate='elastic' className='ui-text' />
                     {text?.danger}
                 </Box>
             </Card>
@@ -430,7 +430,7 @@ export default function () {
 {`<Card closable>
     <Grid.Row>
         <Grid.Col size={2}>
-            <SvgIcon as='js' src={IconAlert} />
+            <SvgIcon type='js' src={IconAlert} />
         </Grid.Col>
         <Grid.Col size={10}>
             Alert Message
