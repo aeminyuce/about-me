@@ -360,7 +360,7 @@ export default function () {
 </Button>
 
 // ghost            : removes the button background (except on hover)
-// vertical         : align vutton contents vertically
+// vertical         : align button contents vertically
 // fullWidth        : makes button full‑width and block‑level
 // active/passive   : makes button active/passive
 // square           : makes button square
