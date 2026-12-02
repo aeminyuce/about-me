@@ -246,16 +246,16 @@ export default function () {
         <Preview>
             <Avatar.Holder size='xs' ease='1st' className='ui-hover-scale-more-1st ui-hover-shadow-1st ui-round-1st'>
                 <Avatar noease className='ui-m-5-h'>
-                    <SvgIcon as='js' src={IconUser} />
+                    <SvgIcon type='js' src={IconUser} />
                 </Avatar>
                 <Avatar noease className='ui-m-5-h'>
-                    <SvgIcon as='js' src={IconFire} />
+                    <SvgIcon type='js' src={IconFire} />
                 </Avatar>
                 <Avatar noease className='ui-m-5-h'>
-                    <SvgIcon as='js' src={IconTrees} />
+                    <SvgIcon type='js' src={IconTrees} />
                 </Avatar>
                 <Avatar noease className='ui-m-5-h'>
-                    <SvgIcon as='js' src={IconStore} />
+                    <SvgIcon type='js' src={IconStore} />
                 </Avatar>
             </Avatar.Holder>
 
@@ -263,16 +263,16 @@ export default function () {
 
             <Avatar.Holder ease='1st' className='ui-hover-scale-more-1st ui-hover-shadow-1st ui-round-1st'>
                 <Avatar noease size='xs' className='ui-m-5-h'>
-                    <SvgIcon as='js' src={IconUser} />
+                    <SvgIcon type='js' src={IconUser} />
                 </Avatar>
                 <Avatar noease size='sm' className='ui-m-5-h'>
-                    <SvgIcon as='js' src={IconFire} />
+                    <SvgIcon type='js' src={IconFire} />
                 </Avatar>
                 <Avatar noease className='ui-m-5-h'>
-                    <SvgIcon as='js' src={IconTrees} />
+                    <SvgIcon type='js' src={IconTrees} />
                 </Avatar>
                 <Avatar noease size='lg' className='ui-m-5-h'>
-                    <SvgIcon as='js' src={IconStore} />
+                    <SvgIcon type='js' src={IconStore} />
                 </Avatar>
             </Avatar.Holder>
         </Preview>
@@ -298,19 +298,19 @@ export default function () {
 
             <Avatar.Holder ease='1st' className='ui-hover-scale-more-1st ui-squircle-1st ui-hover-shadow-1st'>
                 <Avatar noease size='xs' className='ui-m-5-h ui-fill-dark-100 ui-theme-purple'>
-                    <SvgIcon as='js' src={IconUser} />
+                    <SvgIcon type='js' src={IconUser} />
                 </Avatar>
 
                 <Avatar noease size='sm' className='ui-m-5-h ui-fill-dark-100 ui-theme-purple'>
-                    <SvgIcon as='js' src={IconFire} />
+                    <SvgIcon type='js' src={IconFire} />
                 </Avatar>
 
                 <Avatar noease className='ui-m-5-h ui-fill-dark-100 ui-theme-purpleBlue'>
-                    <SvgIcon as='js' src={IconTrees} />
+                    <SvgIcon type='js' src={IconTrees} />
                 </Avatar>
 
                 <Avatar noease size='lg' className='ui-m-5-h ui-fill-dark-100 ui-theme-purpleBlue'>
-                    <SvgIcon as='js' src={IconStore} />
+                    <SvgIcon type='js' src={IconStore} />
                 </Avatar>
             </Avatar.Holder>
         </Preview>
@@ -349,7 +349,7 @@ export default function () {
 
 // with icon
 <Avatar size='sm' className='ui-circle'>
-    <SvgIcon as='js' src={IconUser} />
+    <SvgIcon type='js' src={IconUser} />
 </Avatar>
 
 // with placeholder text
@@ -382,7 +382,7 @@ export default function () {
             <Avatar.Holder ease='2nd' size='sm' className='ui-hover-scale-more-2nd ui-squircle-2nd ui-hover-shadow-2nd'>
                 <Item as='span'>
                     <Avatar noease className='ui-fill-dark-100 ui-theme-purple'>
-                        <SvgIcon as='js' src={IconUser} />
+                        <SvgIcon type='js' src={IconUser} />
                     </Avatar>
                 </Item>
                 <Item as='span'>
@@ -411,7 +411,7 @@ export default function () {
             <Avatar.Holder ease='2nd' className='ui-hover-scale-more-2nd ui-squircle-2nd ui-hover-shadow-2nd'>
                 <Item as='span'>
                     <Avatar noease className='ui-fill-dark-100 ui-theme-purple'>
-                        <SvgIcon as='js' src={IconUser} />
+                        <SvgIcon type='js' src={IconUser} />
                     </Avatar>
                 </Item>
                 <Item as='span'>
@@ -441,7 +441,7 @@ export default function () {
             <Avatar.Holder ease='1st' size='sm' className='ui-hover-scale-more-1st ui-hover-shadow-1st ui-p-5 ui-circle ui-circle-1st ui-border'>
                 <Avatar noease>
                     <Button nostyle href='#' className='ui-fill-dark-100 ui-theme-purple'>
-                        <SvgIcon as='js' src={IconUser} />
+                        <SvgIcon type='js' src={IconUser} />
                     </Button>
                 </Avatar>
                 <Avatar noease>
@@ -476,7 +476,7 @@ export default function () {
             <Avatar.Holder ease='1st' className='ui-hover-scale-more-1st ui-hover-shadow-1st ui-p-5 ui-circle ui-circle-1st ui-border'>
                 <Avatar noease>
                     <Button nostyle href='#' className='ui-fill-dark-100 ui-theme-purple'>
-                        <SvgIcon as='js' src={IconUser} />
+                        <SvgIcon type='js' src={IconUser} />
                     </Button>
                 </Avatar>
                 <Avatar noease>
@@ -578,7 +578,7 @@ export default function () {
 
     // with icon
     <Avatar noease>
-        <SvgIcon as='js' src={IconUser} />
+        <SvgIcon type='js' src={IconUser} />
     </Avatar>
 
     // with show more url

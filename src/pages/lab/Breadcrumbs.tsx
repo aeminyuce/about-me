@@ -128,7 +128,7 @@ export default function () {
         <Preview>
             <Breadcrumbs sep='arrow'>
                 <Breadcrumbs.Item to='#' className='ui-opacity ui-ease-layout'>
-                    <SvgIcon as='js' src={IconHome} />
+                    <SvgIcon type='js' src={IconHome} />
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item to='#' className='ui-font-hoverline'>
                     {text?.item2}
@@ -142,7 +142,7 @@ export default function () {
 
             <Breadcrumbs sep='bull' className='ui-text ui-theme-greenYellow'>
                 <Breadcrumbs.Item to='#' className='ui-opacity ui-ease-layout'>
-                    <SvgIcon as='js' src={IconHome} />
+                    <SvgIcon type='js' src={IconHome} />
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item to='#' className='ui-font-hoverline'>
                     {text?.item2}
@@ -156,7 +156,7 @@ export default function () {
 
             <Breadcrumbs sep='pipe' className='ui-text ui-theme-blueGreen'>
                 <Breadcrumbs.Item to='#' className='ui-opacity ui-ease-layout'>
-                    <SvgIcon as='js' src={IconHome} />
+                    <SvgIcon type='js' src={IconHome} />
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item to='#' className='ui-font-hoverline'>
                     {text?.item2}
@@ -172,7 +172,7 @@ export default function () {
             <Breadcrumbs sep='bull' className='ui-circle-2nd'>
                 <Breadcrumbs.Item >
                     <Button ghost square className='ui-border'>
-                        <SvgIcon as='js' src={IconLongArrowLeft} />
+                        <SvgIcon type='js' src={IconLongArrowLeft} />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
@@ -190,7 +190,7 @@ export default function () {
             <Breadcrumbs sep='bull' className='ui-circle-2nd'>
                 <Breadcrumbs.Item>
                     <Button square >
-                        <SvgIcon as='js' src={IconLongArrowLeft} />
+                        <SvgIcon type='js' src={IconLongArrowLeft} />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
@@ -208,7 +208,7 @@ export default function () {
             <Breadcrumbs sep='bull' className='ui-circle-2nd'>
                 <Breadcrumbs.Item>
                     <Button square className='ui-fill-dark-100 ui-theme-purple'>
-                        <SvgIcon as='js' src={IconLongArrowLeft} />
+                        <SvgIcon type='js' src={IconLongArrowLeft} />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
@@ -228,7 +228,7 @@ export default function () {
             <Breadcrumbs sep='arrow' className='ui-round-2nd'>
                 <Breadcrumbs.Item>
                     <Button square>
-                        <SvgIcon as='js' src={IconHome} />
+                        <SvgIcon type='js' src={IconHome} />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
@@ -246,7 +246,7 @@ export default function () {
             <Breadcrumbs sep='arrow' className='ui-round-2nd'>
                 <Breadcrumbs.Item>
                     <Button square className='ui-fill-dark-100 ui-theme-greenYellow'>
-                        <SvgIcon as='js' src={IconHome} />
+                        <SvgIcon type='js' src={IconHome} />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
@@ -264,14 +264,14 @@ export default function () {
             <Breadcrumbs sep='arrow' className='ui-round-2nd'>
                 <Breadcrumbs.Item>
                     <Button square className='ui-fill-dark-100 ui-theme-blueGreen'>
-                        <SvgIcon as='js' src={IconHome} />
+                        <SvgIcon type='js' src={IconHome} />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
                     <Button className='ui-fill-dark-100 ui-theme-blueGreen'>
-                        <SvgIcon as='js' src={IconAngleLeft} size='xs' className='ui-hide-rtl' />
+                        <SvgIcon type='js' src={IconAngleLeft} size='xs' className='ui-hide-rtl' />
                         {text?.item2}
-                        <SvgIcon as='js' src={IconAngleLeft} size='xs' className='ui-shown-rtl' />
+                        <SvgIcon type='js' src={IconAngleLeft} size='xs' className='ui-shown-rtl' />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
@@ -287,14 +287,14 @@ export default function () {
             <Breadcrumbs sep='no' className='ui-circle-2nd'>
                 <Breadcrumbs.Item>
                     <Button square className='ui-fill-dark-100 ui-theme-purpleBlue'>
-                        <SvgIcon as='js' src={IconHome} />
+                        <SvgIcon type='js' src={IconHome} />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
                     <Button className='ui-p-20-h ui-fill-dark-100 ui-theme-purpleBlue'>
-                        <SvgIcon as='js' src={IconAngleLeft} size='xs' className='ui-hide-rtl' />
+                        <SvgIcon type='js' src={IconAngleLeft} size='xs' className='ui-hide-rtl' />
                         {text?.item2}
-                        <SvgIcon as='js' src={IconAngleLeft} size='xs' className='ui-shown-rtl' />
+                        <SvgIcon type='js' src={IconAngleLeft} size='xs' className='ui-shown-rtl' />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
@@ -309,14 +309,14 @@ export default function () {
             <Breadcrumbs sep='no' className='ui-round-2nd'>
                 <Breadcrumbs.Item>
                     <Button square className='ui-fill-dark-100 ui-theme-blueGreen'>
-                        <SvgIcon as='js' src={IconHome} />
+                        <SvgIcon type='js' src={IconHome} />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
                     <Button className='ui-fill-dark-100 ui-theme-blueGreen'>
-                        <SvgIcon as='js' src={IconAngleLeft} size='xs' className='ui-hide-rtl' />
+                        <SvgIcon type='js' src={IconAngleLeft} size='xs' className='ui-hide-rtl' />
                         {text?.item2}
-                        <SvgIcon as='js' src={IconAngleLeft} size='xs' className='ui-shown-rtl' />
+                        <SvgIcon type='js' src={IconAngleLeft} size='xs' className='ui-shown-rtl' />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
@@ -332,13 +332,13 @@ export default function () {
             <Breadcrumbs sep='arrow' className='ui-round-2nd'>
                 <Breadcrumbs.Item>
                     <Button square className='ui-fill-dark-100 ui-theme-yellowOrange'>
-                        <SvgIcon as='js' src={IconHome} />
+                        <SvgIcon type='js' src={IconHome} />
                     </Button>
                 </Breadcrumbs.Item>
                 <Breadcrumbs.Item>
                     <Dropdown className='ui-round-1st'>
                         <Button square ghost>
-                            <SvgIcon as='js' src={IconEllipsisH} />
+                            <SvgIcon type='js' src={IconEllipsisH} />
                         </Button>
                         <Dropdown.Menu className='ui-shadow-lg'>
                             <Dropdown.Item>{text?.item2}</Dropdown.Item>
@@ -359,7 +359,7 @@ export default function () {
 {`<Breadcrumbs microdata sep='arrow'>
     // with icon
     <Breadcrumbs.Item microdata pos='1' to='#'>
-        <SvgIcon as='js' src={IconHome} />
+        <SvgIcon type='js' src={IconHome} />
     </Breadcrumbs.Item>
 
     // with texts

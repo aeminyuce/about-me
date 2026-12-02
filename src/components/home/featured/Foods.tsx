@@ -24,31 +24,31 @@ export default function () {
                 <Item as='p' className='ui-font-ellipsis ui-p-5-v'>{foods?.food}</Item>
             </Card.Side>
             <Card.Side className='ui-icons-no-opacity ui-icons-lg'>
-                <Button.Wrapper type='holder' as='div' ease='1st' className='ui-m-2-b ui-round-t-1st'>
+                <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-m-2-b ui-round-t-1st'>
                     <Button noease multi vertical gap={5} className='ui-p-10'>
-                        <SvgIcon as='js' src={IconChef} className='ui-text' />
+                        <SvgIcon type='js' src={IconChef} className='ui-text' />
                         {foods?.foodBtn1}
                     </Button>
                     <Button noease multi vertical gap={5} className='ui-p-10'>
-                        <SvgIcon as='js' src={IconPlate} className='ui-text' />
+                        <SvgIcon type='js' src={IconPlate} className='ui-text' />
                         <Item as='span'>{foods?.foodBtn2}</Item>
                     </Button>
                     <Button noease multi vertical gap={5} className='ui-p-10'>
-                        <SvgIcon as='js' src={IconCup} className='ui-text' />
+                        <SvgIcon type='js' src={IconCup} className='ui-text' />
                         {foods?.foodBtn3}
                     </Button>
                 </Button.Wrapper>
-                <Button.Wrapper type='holder' as='div' ease='1st' className='ui-round-b-1st'>
+                <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-b-1st'>
                     <Button noease multi vertical gap={5} className='ui-p-10'>
-                        <SvgIcon as='js' src={IconCoffee} className='ui-text' />
+                        <SvgIcon type='js' src={IconCoffee} className='ui-text' />
                         {foods?.foodBtn4}
                     </Button>
                     <Button noease multi vertical gap={5} className='ui-p-10'>
-                        <SvgIcon as='js' src={IconForkKnife} className='ui-text' />
+                        <SvgIcon type='js' src={IconForkKnife} className='ui-text' />
                         {foods?.foodBtn5}
                     </Button>
                     <Button noease multi vertical gap={5} className='ui-p-10'>
-                        <SvgIcon as='js' src={IconMitten} className='ui-text' />
+                        <SvgIcon type='js' src={IconMitten} className='ui-text' />
                         {foods?.foodBtn6}
                     </Button>
                 </Button.Wrapper>

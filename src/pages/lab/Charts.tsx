@@ -408,7 +408,7 @@ export default function () {
                     <Dropdown toggle alignMenu='l' className='ui-item-r ui-round-1st'>
                         <Button ghost gap={10}>
                             <Item as='span'>{currentYear}</Item>
-                            <SvgIcon toggle as='js' src={IconAngleDown} />
+                            <SvgIcon toggle type='js' src={IconAngleDown} />
                         </Button>
                         <Dropdown.Menu className='ui-shadow-lg'>
                             <Dropdown.Item active selected className='ui-tab'>

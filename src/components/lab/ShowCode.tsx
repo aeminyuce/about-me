@@ -25,7 +25,7 @@ export default function (props: ShowCodeProps) {
         <Tooltip id={randomId}>Show Code Usage</Tooltip>
         <Button square ghost className={classes}
             data={{ 'tooltip': 'l', 'id': randomId, 'only': 'desktop' }} onClick={() => scrollToHash(id)}>
-            <SvgIcon as='js' src={IconCode} />
+            <SvgIcon type='js' src={IconCode} />
         </Button>
         </>
     )

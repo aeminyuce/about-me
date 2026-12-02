@@ -19,7 +19,7 @@ export default function () {
         <Card className={`home-race ui-round ui-shadow ${themeB}`}>
             <Card.Side className='ui-set-relative'>
                 <Item as='span' className='ui-color-white ui-p-10-v ui-p-15-h ui-m-20 ui-round ui-set-absolute ui-set-b ui-fill-light-200 ui-bg-blur'>
-                    <SvgIcon as='js' src={IconTrophyStar} size='md' r={10} />
+                    <SvgIcon type='js' src={IconTrophyStar} size='md' r={10} />
                     {race?.winner}
                 </Item>
                 <Image lazy fluid='all' src={race?.img} aspect='landscape' className='ui-round-t' />

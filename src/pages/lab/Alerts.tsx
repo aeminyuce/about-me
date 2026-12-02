@@ -88,7 +88,7 @@ export default function () {
         }}>
             <Item as='div' alignSelf='c' className='ui-alerts-dialog ui-demo ui-round ui-shadow-lg ui-show ui-show-ease ui-set-relative' style={{ width: 'clamp(280px, 50%, 450px)', top: '0', left: '0', transform: 'none', zIndex: 'unset' }}>
                 <button className='ui-dialog-close ui-ease-layout'>
-                    <SvgIcon as='js' src={IconRemove} />
+                    <SvgIcon type='js' src={IconRemove} />
                 </button>
                 <Item as='div' className='ui-dialog-txt'>{text?.remove}</Item>
                 <Item as='div' className='ui-dialog-buttons ui-ease-dialog-buttons'>
@@ -114,7 +114,7 @@ export default function () {
         }}>
             <Item as='div' alignSelf='c' className='ui-alerts-dialog ui-demo ui-round ui-shadow-lg ui-show ui-show-ease ui-set-relative' style={{ width: 'clamp(280px, 50%, 492px)', top: '0', left: '0', transform: 'none', zIndex: 'unset' }}>
                 <button className='ui-dialog-close ui-ease-layout'>
-                    <SvgIcon as='js' src={IconRemove} />
+                    <SvgIcon type='js' src={IconRemove} />
                 </button>
                 <Item as='div' className='ui-dialog-txt'>{text?.download}</Item>
                 <Item as='div' className='ui-dialog-buttons ui-ease-dialog-buttons'>
@@ -141,7 +141,7 @@ export default function () {
         }}>
             <Item as='div' alignSelf='c' className='ui-alerts-dialog ui-demo ui-round ui-shadow-lg ui-show ui-show-ease ui-set-relative' style={{ width: 'clamp(280px, 50%, 280px)', top: '0', left: '0', transform: 'none', zIndex: 'unset' }}>
                 <button className='ui-dialog-close ui-ease-layout'>
-                    <SvgIcon as='js' src={IconRemove} />
+                    <SvgIcon type='js' src={IconRemove} />
                 </button>
                 <Item as='div' className='ui-dialog-txt'>{text?.alert}</Item>
                 <Item as='div' className='ui-dialog-buttons ui-ease-dialog-buttons'>

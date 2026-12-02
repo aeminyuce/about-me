@@ -16,7 +16,7 @@ export default function () {
         <Sidebar pos='r' className='ui-round'>
             <Sidebar.Title className='ui-border-b ui-border-soft'>
                 <Button square ghost title='Close' className='ui-sidebar-close ui-round'>
-                    <SvgIcon as='js' src={IconAngleRight} />
+                    <SvgIcon type='js' src={IconAngleRight} />
                 </Button>
                 <Heading as='h3' className='ui-font-bold ui-m-10-t'>
                     {api?.lab?.sidebarTitle}

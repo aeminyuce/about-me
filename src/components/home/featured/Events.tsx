@@ -27,7 +27,7 @@ export default function () {
                 <Tooltip id='eventsTooltip'>{calendar?.title}</Tooltip>
                 <Dropdown alignMenu='l' className='ui-item-r ui-round-1st'>
                     <Button square ghost data={{ 'tooltip': 'l', 'id': 'eventsTooltip', 'only': 'desktop' }}>
-                        <SvgIcon as='js' src={IconEllipsisH} />
+                        <SvgIcon type='js' src={IconEllipsisH} />
                     </Button>
                     <Dropdown.Menu className='ui-color-black ui-shadow-lg ui-cursor-pointer'>
 

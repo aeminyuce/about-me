@@ -111,11 +111,11 @@ export default function () {
                 </Carousel.Slider>
                 <Carousel.Nav className='ui-no-m-t'>
                     <Carousel.Prev ghost square className='ui-circle'>
-                        <SvgIcon as='js' src={IconAngleLeft} />
+                        <SvgIcon type='js' src={IconAngleLeft} />
                     </Carousel.Prev>
                     <Carousel.Dots />
                     <Carousel.Next ghost square className='ui-circle'>
-                        <SvgIcon as='js' src={IconAngleRight} />
+                        <SvgIcon type='js' src={IconAngleRight} />
                     </Carousel.Next>
                 </Carousel.Nav>
             </Carousel>

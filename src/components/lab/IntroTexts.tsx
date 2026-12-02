@@ -15,7 +15,7 @@ export const LeadText = () => {
             <Item as='p' className='ui-font-xl ui-font-relax ui-m-25-b'>
                 {api?.lab?.intro?.leadText}
             </Item>
-            <SvgIcon as='js' src={IconSoundwave} size='xxl' v={30} />
+            <SvgIcon type='js' src={IconSoundwave} size='xxl' v={30} />
         </Item>
     )
 }

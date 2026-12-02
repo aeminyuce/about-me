@@ -142,11 +142,11 @@ export default function () {
                 </Carousel.Slider>
                 <Carousel.Nav>
                     <Carousel.Prev ghost square className='ui-circle'>
-                        <SvgIcon as='js' src={IconAngleLeft} />
+                        <SvgIcon type='js' src={IconAngleLeft} />
                     </Carousel.Prev>
                     <Carousel.Dots />
                     <Carousel.Next ghost square className='ui-circle'>
-                        <SvgIcon as='js' src={IconAngleRight} />
+                        <SvgIcon type='js' src={IconAngleRight} />
                     </Carousel.Next>
                 </Carousel.Nav>
             </Carousel>
@@ -249,11 +249,11 @@ export default function () {
                 </Carousel.Slider>
                 <Carousel.Nav>
                     <Carousel.Prev ghost square className='ui-circle'>
-                        <SvgIcon as='js' src={IconAngleLeft} />
+                        <SvgIcon type='js' src={IconAngleLeft} />
                     </Carousel.Prev>
                     <Carousel.Dots />
                     <Carousel.Next ghost square className='ui-circle'>
-                        <SvgIcon as='js' src={IconAngleRight} />
+                        <SvgIcon type='js' src={IconAngleRight} />
                     </Carousel.Next>
                 </Carousel.Nav>
             </Carousel>
@@ -274,11 +274,11 @@ export default function () {
     </Carousel.Slider>
     <Carousel.Nav>
         <Carousel.Prev square>
-            <SvgIcon as='js' src={IconAngleLeft} />
+            <SvgIcon type='js' src={IconAngleLeft} />
         </Carousel.Prev>
         <Carousel.Dots />
         <Carousel.Next square>
-            <SvgIcon as='js' src={IconAngleRight} />
+            <SvgIcon type='js' src={IconAngleRight} />
         </Carousel.Next>
     </Carousel.Nav>
 </Carousel>
@@ -362,11 +362,11 @@ export default function () {
                 </Carousel.Slider>
                 <Carousel.Nav>
                     <Carousel.Prev ghost square className='ui-circle'>
-                        <SvgIcon as='js' src={IconAngleLeft} />
+                        <SvgIcon type='js' src={IconAngleLeft} />
                     </Carousel.Prev>
                     <Carousel.Dots />
                     <Carousel.Next ghost square className='ui-circle'>
-                        <SvgIcon as='js' src={IconAngleRight} />
+                        <SvgIcon type='js' src={IconAngleRight} />
                     </Carousel.Next>
                 </Carousel.Nav>
             </Carousel>
@@ -402,11 +402,11 @@ export default function () {
                 </Carousel.Slider>
                 <Carousel.Nav>
                     <Carousel.Prev ghost square className='ui-circle'>
-                        <SvgIcon as='js' src={IconAngleLeft} />
+                        <SvgIcon type='js' src={IconAngleLeft} />
                     </Carousel.Prev>
                     <Carousel.Dots />
                     <Carousel.Next ghost square className='ui-circle'>
-                        <SvgIcon as='js' src={IconAngleRight} />
+                        <SvgIcon type='js' src={IconAngleRight} />
                     </Carousel.Next>
                 </Carousel.Nav>
             </Carousel>
@@ -429,11 +429,11 @@ export default function () {
     </Carousel.Slider>
     <Carousel.Nav>
         <Carousel.Prev square>
-            <SvgIcon as='js' src={IconAngleLeft} />
+            <SvgIcon type='js' src={IconAngleLeft} />
         </Carousel.Prev>
         <Carousel.Dots />
         <Carousel.Next square>
-            <SvgIcon as='js' src={IconAngleRight} />
+            <SvgIcon type='js' src={IconAngleRight} />
         </Carousel.Next>
     </Carousel.Nav>
 </Carousel>

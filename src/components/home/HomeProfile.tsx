@@ -30,7 +30,7 @@ export default function () {
                     {general?.jobTitle}
                 </Heading>
 
-                <SvgIcon as='js' src={IconMarker} size='sm' r={5} />
+                <SvgIcon type='js' src={IconMarker} size='sm' r={5} />
                 <Item as='span' className='ui-inline-block'>{api?.home?.aboutMe?.location}</Item>
 
                 <PersonalSkills />

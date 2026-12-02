@@ -32,7 +32,7 @@ export const People = () => {
 
                 <Tooltip id='peopleTooltip'>{people?.addPeople?.title}</Tooltip>
                 <Button ghost square alignSelf='r' className='ui-round' data={{ 'tooltip': 'l', 'id': 'peopleTooltip', 'only': 'desktop' }}>
-                    <SvgIcon as='js' src={IconUserPlus} />
+                    <SvgIcon type='js' src={IconUserPlus} />
                 </Button>
             </Box>
 
@@ -62,7 +62,7 @@ export const People = () => {
                                     <Item as='span' className='ui-font-ellipsis ui-m-3-v ui-block'>{jobTitle}</Item>
                                     <Item as='span' className='ui-color-black-25'>{item.description}</Item>
 
-                                    <SvgIcon as='js' src={IconAngleRight} className='ui-listgroup-icon' />
+                                    <SvgIcon type='js' src={IconAngleRight} className='ui-listgroup-icon' />
                                 </Button>
                             </ListGroup.Item>
                         )

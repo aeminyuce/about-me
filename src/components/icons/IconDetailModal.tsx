@@ -15,7 +15,7 @@ export default function (props: IconDetailsProps) {
         <Grid.Static fluid='sm'>
             <Grid.Row gap='no'>
                 <Grid.Col size={12}>
-                    <SvgIcon as='sprite' fluid src={list} symbolId={name} opacity='no' className='icon-detail' />
+                    <SvgIcon type='sprite' fluid src={list} symbolId={name} opacity='no' className='icon-detail' />
                 </Grid.Col>
             </Grid.Row>
             <Grid.Col size={400} order={{ when: 'sm', pos: 'first' }} className='ui-p-30 ui-no-p-r ui-sm-no-p-l ui-sm-no-p-t'>
@@ -51,7 +51,7 @@ export default function (props: IconDetailsProps) {
                     <Grid.Col as='dd' size={6}>SVGO</Grid.Col>
                 </Grid.Row>
 
-                <Button.Wrapper type='holder' as='div' ease='1st' className='ui-round-1st ui-theme-purpleBlue'>
+                <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-1st ui-theme-purpleBlue'>
                     <Button noease onClick={(e: any) => togglePoints(e.target)} className='toggle-points ui-fill-dark-100'>
                         Toggle points
                     </Button>
