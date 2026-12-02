@@ -17,7 +17,7 @@ export default function () {
         <Grid.Row>
             <Grid.Col xl={{ size: 8, push: 2 }} lg={{ size: 8, push: 2 }} size={12} className='ui-p-30-v'>
                 <Item as='section' className='blog-archive'>
-                    <Button.Wrapper vertical as='div' ease='2nd' className='ui-round-2nd'>
+                    <Button.Wrapper vertical gap={15} ease='2nd' className='ui-round-2nd'>
 
                         {archives && Object.entries(archives).sort((a, b) => Number(b[0]) - Number(a[0]))
                             .map(([name, value]: [string, any], index: number) => {
@@ -33,8 +33,8 @@ export default function () {
 
                                 return (
                                     <Item key={name} as='article'>
-                                        <Button noease ghost multi
-                                        vertical={isFirst} fullWidth={isFirst} gap={isFirst ? 30 : 15} alignItems={isFirst ? undefined : 'l'}
+                                        <Button noease ghost multi fullWidth
+                                        vertical={isFirst} gap={isFirst ? 30 : 15} alignItems={isFirst ? undefined : 'l'}
                                         to={`/blog?post=${name}`} className={classes} data-discover='true'>
 
                                             <Image lazy fluid={isFirst ? 'all' : undefined} src={image?.url} alt={image?.alt} aspect='photo' className={imgClasses} />

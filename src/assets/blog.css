@@ -52,11 +52,7 @@
                     .ui-btn { padding: 30px; margin-bottom: 30px; }
                 }
                 &:not(:first-child) {
-                    .ui-btn {
-                        width: 100%;
-                        padding: 15px;
-                        margin-bottom: 15px;
-                    }
+                    .ui-btn { padding: 15px; }
                 }
             }
         }
