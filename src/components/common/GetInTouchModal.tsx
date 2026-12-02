@@ -11,7 +11,7 @@ export default function () {
     const getInTouch = api?.header?.getInTouch;
 
     if (getInTouch) return (
-        <Modal as='div' id='getInTouchModal'>
+        <Modal id='getInTouchModal'>
             <Modal.Container>
                 <Grid.Static fluid='no'>
                     <Grid.Col size={133} className='ui-p-10'>
