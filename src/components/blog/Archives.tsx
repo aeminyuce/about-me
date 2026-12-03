@@ -17,7 +17,7 @@ export default function () {
         <Grid.Row>
             <Grid.Col xl={{ size: 8, push: 2 }} lg={{ size: 8, push: 2 }} size={12} className='ui-p-30-v'>
                 <Item as='section' className='blog-archive'>
-                    <Button.Wrapper gap={15} ease='2nd' className='ui-round-2nd'>
+                    <Button.Wrapper type='list' gap={15} ease='2nd' className='ui-round-2nd'>
 
                         {archives && Object.entries(archives).sort((a, b) => Number(b[0]) - Number(a[0]))
                             .map(([name, value]: [string, any], index: number) => {

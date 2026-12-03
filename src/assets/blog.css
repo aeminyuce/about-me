@@ -49,7 +49,7 @@
         .blog-archive {
             article {
                 &:first-child {
-                    .ui-btn { padding: 30px; margin-bottom: 30px; }
+                    .ui-btn { padding: 30px; }
                 }
                 &:not(:first-child) {
                     .ui-btn { padding: 15px; }
