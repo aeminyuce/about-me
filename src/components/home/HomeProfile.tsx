@@ -1,3 +1,4 @@
+import Box from '@ui/Box';
 import Grid from '@ui/Grid';
 import Heading from '@ui/Heading';
 import Item from '@ui/Item';
@@ -30,8 +31,10 @@ export default function () {
                     {general?.jobTitle}
                 </Heading>
 
-                <SvgIcon type='js' src={IconMarker} size='sm' r={5} />
-                <Item as='span' className='ui-inline-block'>{api?.home?.aboutMe?.location}</Item>
+                <Box gap={5} alignItems='l'>
+                    <SvgIcon type='js' src={IconMarker} size='sm' />
+                    <Item as='span' className='ui-inline-block'>{api?.home?.aboutMe?.location}</Item>
+                </Box>
 
                 <PersonalSkills />
                 <GetInTouchButton />

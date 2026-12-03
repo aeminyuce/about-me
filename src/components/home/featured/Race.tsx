@@ -1,4 +1,5 @@
 import Button from '@ui/Button';
+import Box from '@ui/Box';
 import Card from '@ui/Card';
 import Image from '@ui/Image';
 import Item from '@ui/Item';
@@ -18,10 +19,10 @@ export default function () {
     return (
         <Card className={`home-race ui-round ui-shadow ${themeB}`}>
             <Card.Side className='ui-set-relative'>
-                <Item as='span' className='ui-color-white ui-p-10-v ui-p-15-h ui-m-20 ui-round ui-set-absolute ui-set-b ui-fill-light-200 ui-bg-blur'>
-                    <SvgIcon type='js' src={IconTrophyStar} size='md' r={10} />
+                <Box as='span' gap={10} className='ui-color-white ui-p-10-v ui-p-20-h ui-m-20 ui-round ui-set-absolute ui-set-b ui-fill-light-200 ui-bg-blur'>
+                    <SvgIcon type='js' src={IconTrophyStar} size='lg' />
                     {race?.winner}
-                </Item>
+                </Box>
                 <Image lazy fluid='all' src={race?.img} aspect='landscape' className='ui-round-t' />
             </Card.Side>
             <Card.Side className='ui-color-black-50 ui-p-15 ui-m-3-b'>

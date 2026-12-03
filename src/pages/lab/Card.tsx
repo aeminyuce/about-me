@@ -93,10 +93,10 @@ export default function () {
                 <Grid.Col size={420} className='ui-p-10 ui-round-1st ui-shadow-lg-1st ui-theme-orangeRed'>
                     <Card className='ui-items-l'>
                         <Card.Side className='ui-set-relative'>
-                            <Item as='span' className='ui-color-white ui-p-10-v ui-p-20-h ui-m-30 ui-round ui-set-absolute ui-set-b ui-fill-light-200 ui-bg-blur'>
-                                <SvgIcon type='js' src={IconTrophyStar} size='lg' r={10} />
+                            <Box as='span' gap={10} className='ui-color-white ui-p-10-v ui-p-20-h ui-m-20 ui-round ui-set-absolute ui-set-b ui-fill-light-200 ui-bg-blur'>
+                                <SvgIcon type='js' src={IconTrophyStar} size='lg' />
                                 {text?.raceWinner}
-                            </Item>
+                            </Box>
                             <Image lazy fluid='all' src={img[1]} aspect='landscape' className='ui-round-t' />
                         </Card.Side>
                         <Card.Side className='ui-p-10-h ui-p-15-v'>
