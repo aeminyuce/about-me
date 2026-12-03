@@ -105,7 +105,7 @@ export const ReportsList = () => {
                         const text = name.charAt(0).toUpperCase() + name.slice(1);
 
                         return (
-                            <Button active={isActive} key={name} square className={classes} onClick={() => setTabs(values => [...values, index])}>
+                            <Button key={name} noease square active={isActive} className={classes} onClick={() => setTabs(values => [...values, index])}>
                                 {text}
                             </Button>
                         )
