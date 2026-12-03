@@ -13,21 +13,21 @@ export default function () {
     if (getInTouch) return (
         <Modal id='getInTouchModal'>
             <Modal.Container>
-                <Grid.Static fluid='no'>
-                    <Grid.Col size={133} className='ui-p-10'>
+
+                <Grid.Template leftSide={133} gap='no'>
+                    <Item as='div' className='ui-p-10'>
                         <Image lazy fetchPriority='low' fluid='all' src={getInTouch?.qrCodeImage} aspect='square' />
-                    </Grid.Col>
-                    <Grid.Row>
-                        <Grid.Col size={12}>
-                            <Item as='b' className='ui-font-xl'>{getInTouch?.title}</Item>
-                            <Item as='p' className='ui-m-10-t'>
-                                {getInTouch?.messageStart}
-                                <Item as='b'>{getInTouch?.messageHighlight}</Item>
-                                {getInTouch?.messageEnd}
-                            </Item>
-                        </Grid.Col>
-                    </Grid.Row>
-                </Grid.Static>
+                    </Item>
+                    <Item as='div' className='ui-p-10'>
+                        <Item as='b' className='ui-font-xl'>{getInTouch?.title}</Item>
+                        <Item as='p' className='ui-m-10-t'>
+                            {getInTouch?.messageStart}
+                            <Item as='b'>{getInTouch?.messageHighlight}</Item>
+                            {getInTouch?.messageEnd}
+                        </Item>
+                    </Item>
+                </Grid.Template>
+
             </Modal.Container>
         </Modal>
     )

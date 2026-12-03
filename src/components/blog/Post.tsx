@@ -28,8 +28,8 @@ export default function () {
 
     return (
         <PageTitle title={`${pageTitle} | Blog`}>
-            <Grid.Row>
-                <Grid.Col xl={{ size: 8, push: 2 }} lg={{ size: 8, push: 2 }} size={12} className='blog-post ui-p-30-v'>
+            <Grid.Template lg={{ cols: 6 }}>
+                <Grid.Item lg={{ xStart: 2, xEnd: 6 }} className='blog-post ui-p-30-v'>
 
                     <Item as='article'>
                         {post && blog[post]?.map((item: any) => {
@@ -64,8 +64,8 @@ export default function () {
                         })}
                     </Item>
 
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </PageTitle>
     )
 }

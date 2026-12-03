@@ -48,14 +48,10 @@ const Report = (props: any) => {
 
 export const Reports = () => {
     return (
-        <Grid.Row hGap='xxs' vGap='no' fluid='no' className='ui-highlight'>
-            <Grid.Col size={6}>
-                <Report type='l' />
-            </Grid.Col>
-            <Grid.Col size={6}>
-                <Report type='r' />
-            </Grid.Col>
-        </Grid.Row>
+        <Grid.Template size={{ cols: 2 }} gap='xs' className='ui-highlight'>
+            <Report type='l' />
+            <Report type='r' />
+        </Grid.Template>
     )
 }
 

@@ -12,30 +12,19 @@ import ThemeChanger from './ThemeChanger';
 
 export default function () {
     return (
-        <Grid.Row className='home-nav ui-no-m-h ui-m-15-b ui-border-b ui-border-soft ui-set-sticky'>
-            <Grid.Static fluid='no' className='ui-set-relative'>
-                <Grid.Row>
-                    <Grid.Col size={12} className='ui-hide-sm'>
+        <Grid.Template rightSide={75} gap='md' className='home-nav ui-p-10 ui-m-15-b ui-border-b ui-border-soft ui-set-sticky'>
+            <Item as='nav' aria-label='Home page desktop navigation' className='ui-ease-1st-btn ui-round-1st ui-hide-sm'>
+                <NavDesktopLinks />
+            </Item>
+            <Item as='nav' aria-label='Home page mobile navigation' className='ui-shown-sm'>
+                <NavMobileLinks />
+            </Item>
 
-                        <Item as='nav' aria-label='Home page desktop navigation' className='ui-ease-1st-btn ui-round-1st'>
-                            <NavDesktopLinks />
-                        </Item>
-
-                    </Grid.Col>
-                    <Grid.Col size={12} className='ui-ease-1st-btn ui-shown-sm'>
-
-                        <Item as='nav' aria-label='Home page mobile navigation'>
-                            <NavMobileLinks />
-                        </Item>
-
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={85} className='ui-p-10-v'>
-                    <ThemeChanger type='a' />
-                    <ThemeChanger type='b' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+            <Item as='div'>
+                <ThemeChanger type='a' />
+                <ThemeChanger type='b' />
+            </Item>
+        </Grid.Template>
     )
 }
 

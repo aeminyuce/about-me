@@ -14,8 +14,8 @@ export default function () {
     const archives = blog?.archives;
 
     return (
-        <Grid.Row>
-            <Grid.Col xl={{ size: 8, push: 2 }} lg={{ size: 8, push: 2 }} size={12} className='ui-p-30-v'>
+        <Grid.Template lg={{ cols: 6 }}>
+            <Grid.Item lg={{ xStart: 2, xEnd: 6 }} className='ui-p-30-v'>
                 <Item as='section' className='blog-archive'>
                     <Button.Wrapper type='list' gap={15} ease='2nd' className='ui-round-2nd'>
 
@@ -52,7 +52,7 @@ export default function () {
 
                     </Button.Wrapper>
                 </Item>
-            </Grid.Col>
-        </Grid.Row>
+            </Grid.Item>
+        </Grid.Template>
     )
 }

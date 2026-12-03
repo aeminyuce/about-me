@@ -8,8 +8,8 @@ export default function () {
     const { api } = useStoreContext();
 
     return (
-        <Grid.Row fluid='sm' className='ui-m-15-b ui-m-10-t'>
-            <Grid.Col xl={9} lg={9} size={10} className='ui-round-1st'>
+        <Grid.Template size={{ cols: 6 }} sm={{ cols: 1 }} fluid='sm' className='ui-m-25-b ui-m-20-t'>
+            <Grid.Item pos={{ xStart: 1, xEnd: 5 }} className='ui-round-1st'>
 
                 {api?.home?.aboutMe?.personalSkills?.map((name: string) => (
                     <Button noease as='span' size='xs' key={name} className='ui-m-1'>
@@ -17,7 +17,7 @@ export default function () {
                     </Button>
                 ))}
 
-            </Grid.Col>
-        </Grid.Row>
+            </Grid.Item>
+        </Grid.Template>
     )
 }

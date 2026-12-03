@@ -8,12 +8,12 @@ export default function (props: DescriptionProps) {
     const { children } = props;
 
     return (
-        <Grid.Row>
-            <Grid.Col xl={10} lg={10} size={12}>
+        <Grid.Template lg={{ cols: 6 }}>
+            <Grid.Item lg={{ xStart: 1, xEnd: 6 }}>
                 <Item as='p' className='ui-color-black-50 ui-font-lg ui-font-relax ui-m-10-b'>
                     {children}
                 </Item>
-            </Grid.Col>
-        </Grid.Row>
+            </Grid.Item>
+        </Grid.Template>
     )
 }
