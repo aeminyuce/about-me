@@ -24,7 +24,7 @@ const Report = (props: any) => {
 
     return (
         <Card className={`ui-p-15 ui-shadow ui-round-${type}`}>
-            <Box as='div' className='ui-font-tight ui-m-10-v'>
+            <Box className='ui-font-tight ui-m-10-v'>
                 <Item as='span' className='ui-font-multi'>
                     {getData?.name}
                 </Item>

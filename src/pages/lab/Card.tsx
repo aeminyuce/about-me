@@ -191,7 +191,7 @@ export default function () {
                 <Grid.Col lg={3} size={6}>
                     <Card className='ui-theme-yellowOrange'>
                         <Card.Side className='ui-p-15 ui-border-b ui-border-soft'>
-                            <Box as='span' alignItems='l' gap={10}>
+                            <Box alignItems='l' gap={10}>
                                 <SvgIcon type='js' src={IconTicket} className='ui-text' />
                                 <Heading as='h4'>{text?.ticketTitle1}</Heading>
                             </Box>
@@ -200,7 +200,7 @@ export default function () {
                             {text?.ticket1}
                         </Card.Side>
                         <Card.Side className='ui-p-15 ui-border-v ui-border-soft'>
-                            <Box as='span' alignItems='l' gap={10}>
+                            <Box alignItems='l' gap={10}>
                                 <SvgIcon type='js' src={IconStore} className='ui-text' />
                                 <Heading as='h4'>{text?.ticketTitle2}</Heading>
                             </Box>
@@ -218,7 +218,7 @@ export default function () {
                 <Grid.Col lg={3} size={6}>
                     <Card>
                         <Card.Side className='ui-p-15 ui-round-t ui-theme-yellowOrange ui-fill-light-100 ui-text'>
-                            <Box as='span' alignItems='l' gap={10}>
+                            <Box alignItems='l' gap={10}>
                                 <SvgIcon type='js' src={IconTicket} />
                                 <Heading as='h4'>{text?.ticketTitle1}</Heading>
                             </Box>
@@ -227,7 +227,7 @@ export default function () {
                             {text?.ticket1}
                         </Card.Side>
                         <Card.Side className='ui-p-15 ui-theme-yellowOrange ui-fill-light-100 ui-text'>
-                            <Box as='span' alignItems='l' gap={10}>
+                            <Box alignItems='l' gap={10}>
                                 <SvgIcon type='js' src={IconStore} />
                                 <Heading as='h4'>{text?.ticketTitle2}</Heading>
                             </Box>

@@ -19,7 +19,7 @@ export default function () {
 
     return (
         <Card className='ui-full-h ui-p-15 ui-round ui-shadow'>
-            <Box as='div' className='ui-p-10-b'>
+            <Box className='ui-p-10-b'>
                 <Heading as='h3' className='ui-no-m-b'>
                     {calendar?.cardTitle}
                 </Heading>

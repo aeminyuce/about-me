@@ -62,7 +62,7 @@ export default function (props: any) {
 
             {iconsList.map((item: IconsListProps) => (
                 <Fragment key={item.category}>
-                    <Box as='div' alignItems='c' className='title'>
+                    <Box alignItems='c' className='title'>
                         <Heading as='h2'>{item.category} {iconsSuffix}</Heading>
                         <Button as='span' size='xs' className='ui-m-10-l ui-p-10-h ui-circle'>
                             {item.length} {iconsSuffix}

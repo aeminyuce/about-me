@@ -25,7 +25,7 @@ export const People = () => {
 
     return (
         <Card className='home-people-list ui-p-15-t ui-p-15-h ui-round ui-shadow'>
-            <Box as='div' className='ui-p-10-b'>
+            <Box className='ui-p-10-b'>
                 <Heading as='h3' className='ui-no-m-b'>
                     {people?.cardTitle}
                 </Heading>

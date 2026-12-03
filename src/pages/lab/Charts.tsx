@@ -402,7 +402,7 @@ export default function () {
         <Preview>
             <Tab.Holder dataClasses='ui-font-bold'>
 
-                <Box as='div' className='ui-p-10-b'>
+                <Box className='ui-p-10-b'>
                     <Heading as='h4' className='ui-no-m-b'>{text?.lineMonthly}</Heading>
 
                     <Dropdown toggle alignMenu='l' className='ui-item-r ui-round-1st'>

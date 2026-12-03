@@ -28,7 +28,7 @@ export default function () {
         <Card className='ui-full-h ui-p-15 ui-round ui-shadow'>
             <Tab.Holder dataClasses='ui-font-bold'>
 
-                <Box as='div' className='ui-p-10-b'>
+                <Box className='ui-p-10-b'>
                     <Heading as='h3' className='ui-no-m-b'>{salesProfits?.title}</Heading>
 
                     <Dropdown toggle alignMenu='l' className='ui-item-r ui-round-1st'>
