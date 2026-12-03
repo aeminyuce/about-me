@@ -38,7 +38,9 @@ const Report = (props: any) => {
             </Item>
 
             <ProgressBar className={`ui-round ${theme}`}>
-                <ProgressBar.Item percent={getData?.progressPercent} className='ui-fill-dark-100'/>
+                <ProgressBar.Item percent={getData?.progressPercent / 3} className='ui-fill-dark-300'/>
+                <ProgressBar.Item percent={getData?.progressPercent / 3} className='ui-fill-dark-200'/>
+                <ProgressBar.Item percent={getData?.progressPercent / 3} className='ui-fill-dark-100'/>
             </ProgressBar>
         </Card>
     )
