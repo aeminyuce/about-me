@@ -37,7 +37,6 @@
     /* preview */
     .preview {
         background-color: var(--ui-preview-bg-mode);
-        display: flow-root;
 
         &:not([class*="ui-items-"]) {
             text-align: center; justify-content: center;
