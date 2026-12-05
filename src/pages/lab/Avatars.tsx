@@ -1,6 +1,6 @@
 import Avatar from '@ui/Avatar';
 import Button from '@ui/Button';
-import Grid from '@ui/Grid';
+import Box from '@ui/Box';
 import Heading from '@ui/Heading';
 import Image from '@ui/Image';
 import Item from '@ui/Item';
@@ -37,20 +37,12 @@ export default function () {
         <BreadcrumbsWrapper>{title?.h1}</BreadcrumbsWrapper>
         <Heading as='h1'>{title?.h1}</Heading>
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[0]}>
-                            {title?.h3[0]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='variants' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[0]}>
+                {title?.h3[0]}
+            </Heading>
+            <ShowCode id='variants' />
+        </Box>
 
         <Description>{desc?.circle}</Description>
         <Preview>
@@ -362,20 +354,12 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[1]}>
-                            {title?.h3[1]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='groups' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[1]}>
+                {title?.h3[1]}
+            </Heading>
+            <ShowCode id='groups' />
+        </Box>
 
         <Description>{desc?.group}</Description>
         <Preview>

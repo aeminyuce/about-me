@@ -1,4 +1,5 @@
 import Button from '@ui/Button';
+import Box from '@ui/Box';
 import Carousel from '@ui/Carousel';
 import Grid from '@ui/Grid';
 import Heading from '@ui/Heading';
@@ -34,20 +35,12 @@ export default function () {
         <BreadcrumbsWrapper>{title?.h1}</BreadcrumbsWrapper>
         <Heading as='h1'>{title?.h1}</Heading>
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[0]}>
-                            {title?.h3[0]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='html' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[0]}>
+                {title?.h3[0]}
+            </Heading>
+            <ShowCode id='html' />
+        </Box>
 
         <Description>{desc?.html}</Description>
         <Preview>
@@ -293,20 +286,12 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[1]}>
-                            {title?.h3[1]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='image' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[1]}>
+                {title?.h3[1]}
+            </Heading>
+            <ShowCode id='image' />
+        </Box>
 
         <Description>{desc?.img}</Description>
         <Preview>

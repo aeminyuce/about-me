@@ -41,20 +41,12 @@ export default function () {
         <BreadcrumbsWrapper>{title?.h1}</BreadcrumbsWrapper>
         <Heading as='h1'>{title?.h1}</Heading>
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[0]}>
-                            {title?.h3[0]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='line' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[0]}>
+                {title?.h3[0]}
+            </Heading>
+            <ShowCode id='line' />
+        </Box>
 
         <Description>{desc?.lineGrids}</Description>
         <Preview>

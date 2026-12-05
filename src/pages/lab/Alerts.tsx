@@ -1,5 +1,5 @@
 import Alerts from '@ui/Alerts';
-import Grid from '@ui/Grid';
+import Box from '@ui/Box';
 import Heading from '@ui/Heading';
 import Item from '@ui/Item';
 import Spacer from '@ui/Spacer';
@@ -30,20 +30,12 @@ export default function () {
         <BreadcrumbsWrapper>{title?.h1}</BreadcrumbsWrapper>
         <Heading as='h1'>{title?.h1}</Heading>
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[0]}>
-                            {title?.h3[0]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='dialogs' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[0]}>
+                {title?.h3[0]}
+            </Heading>
+            <ShowCode id='dialogs' />
+        </Box>
 
         <Description>{desc?.dlg_simple}</Description>
         <Preview playPos='tr' play={() => {
@@ -173,20 +165,12 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[1]}>
-                            {title?.h3[1]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='messages' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[1]}>
+                {title?.h3[1]}
+            </Heading>
+            <ShowCode id='messages' />
+        </Box>
 
         <Description>{desc?.msg_default}</Description>
         <Preview playPos='br' play={() => {

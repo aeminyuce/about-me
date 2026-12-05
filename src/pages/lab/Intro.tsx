@@ -13,8 +13,8 @@ export default function () {
     const intro = api?.lab?.intro;
 
     return (
-        <Grid.Row>
-            <Grid.Col xl={{ size: 10, push: 1 }} lg={{ size: 10, push: 1 }} size={12} className='ui-items-c ui-p-30-v'>
+        <Grid.Template lg={{ cols: 8 }}>
+            <Grid.Item lg={{ xStart: 2, xEnd: 8 }} className='ui-items-c ui-p-30-v'>
 
                 {intro?.title &&
                     <>
@@ -31,7 +31,7 @@ export default function () {
                     {(intro?.textPart1 || intro?.textPart2 || intro?.textPart3) && <Paragraphs />}
                 </Item>
 
-            </Grid.Col>
-        </Grid.Row>
+            </Grid.Item>
+        </Grid.Template>
     )
 }

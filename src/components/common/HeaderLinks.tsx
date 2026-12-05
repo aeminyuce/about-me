@@ -21,7 +21,7 @@ export default function () {
                     const isModal = item.modal ? () => showGetInTouch() : undefined;
 
                     return (
-                        <Button key={item.name} ghost noease gap={5} to={item.to} data={{ 'close': item.modal }} onClick={isModal} className='ui-md-no-m'>
+                        <Button key={item.name} ghost noease gap={5} alignItems='l' to={item.to} data={{ 'close': item.modal }} onClick={isModal} className='ui-md-no-m'>
                             {item.to === '/icons' &&
                                 <>
                                 I<SvgIcon type='js' src={IconHeart} size='xs' opacity='no' className='love-icon' />

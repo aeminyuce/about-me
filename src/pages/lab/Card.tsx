@@ -48,20 +48,12 @@ export default function () {
         <BreadcrumbsWrapper>{title?.h1}</BreadcrumbsWrapper>
         <Heading as='h1'>{title?.h1}</Heading>
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[0]}>
-                            {title?.h3[0]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='examples' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[0]}>
+                {title?.h3[0]}
+            </Heading>
+            <ShowCode id='examples' />
+        </Box>
 
         <Description>{desc?.examples}</Description>
         <Preview>
@@ -170,20 +162,12 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[1]}>
-                            {title?.h3[1]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='sides' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[1]}>
+                {title?.h3[1]}
+            </Heading>
+            <ShowCode id='sides' />
+        </Box>
 
         <Description>{desc?.sides}</Description>
         <Preview>
@@ -293,20 +277,12 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[2]}>
-                            {title?.h3[2]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='grids' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[2]}>
+                {title?.h3[2]}
+            </Heading>
+            <ShowCode id='grids' />
+        </Box>
 
         <Description>{desc?.grids}</Description>
         <Preview>
@@ -378,20 +354,12 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[3]}>
-                            {title?.h3[3]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='alerts' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[3]}>
+                {title?.h3[3]}
+            </Heading>
+            <ShowCode id='alerts' />
+        </Box>
 
         <Description>{desc?.alerts}</Description>
         <Preview className='ui-items-l ui-round-1st'>
@@ -443,20 +411,12 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[4]}>
-                            {title?.h3[4]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='messages' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[4]}>
+                {title?.h3[4]}
+            </Heading>
+            <ShowCode id='messages' />
+        </Box>
 
         <Description>{desc?.messages}</Description>
         <Preview>

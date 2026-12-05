@@ -1,7 +1,7 @@
 import Breadcrumbs from '@ui/Breadcrumbs';
 import Button from '@ui/Button';
+import Box from '@ui/Box';
 import Dropdown from '@ui/Dropdown';
-import Grid from '@ui/Grid';
 import Heading from '@ui/Heading';
 import Item from '@ui/Item';
 import Spacer from '@ui/Spacer';
@@ -34,18 +34,10 @@ export default function () {
         <>
         <BreadcrumbsWrapper>{title?.h1}</BreadcrumbsWrapper>
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h1'>{title?.h1}</Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42} className='ui-p-2-v'>
-                    <ShowCode id='variants' className='ui-m-5-t' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box vAlignItems='t'>
+            <Heading as='h1'>{title?.h1}</Heading>
+            <ShowCode id='variants' />
+        </Box>
 
         <Description>{desc?.simple}</Description>
         <Preview>

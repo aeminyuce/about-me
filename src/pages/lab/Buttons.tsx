@@ -1,4 +1,5 @@
 import Button from '@ui/Button';
+import Box from '@ui/Box';
 import Dropdown from '@ui/Dropdown';
 import Grid from '@ui/Grid';
 import Heading from '@ui/Heading';
@@ -39,20 +40,12 @@ export default function () {
         <BreadcrumbsWrapper>{title?.h1}</BreadcrumbsWrapper>
         <Heading as='h1'>{title?.h1}</Heading>
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[0]}>
-                            {title?.h3[0]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='variants' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[0]}>
+                {title?.h3[0]}
+            </Heading>
+            <ShowCode id='variants' />
+        </Box>
 
         <Description>{desc?.noStyle}</Description>
         <Preview>
@@ -63,169 +56,105 @@ export default function () {
 
         <Description>{desc?.style}</Description>
         <Preview>
-            <Grid.Row fluid='xs' className='ui-full-w-2nd ui-ease-2nd-btn'>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease>{text?.default}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease className='ui-round'>{text?.default}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease className='ui-circle'>{text?.default}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease className='ui-circle ui-border ui-border-2x'>{text?.default}</Button>
-                </Grid.Col>
+            <Grid.Template lg={{ cols: 4 }} size={{ cols: 2 }} fluid='xs' className='ui-ease-1st-btn'>
+                <Button noease>{text?.default}</Button>
+                <Button noease className='ui-round'>{text?.default}</Button>
+                <Button noease className='ui-circle'>{text?.default}</Button>
+                <Button noease className='ui-circle ui-border ui-border-2x'>{text?.default}</Button>
 
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost>{text?.ghost}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-border-l ui-border-lg'>{text?.ghost}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-border-b ui-border-2x'>{text?.ghost}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-border-b ui-border-lg'>{text?.ghost}</Button>
-                </Grid.Col>
+                <Button noease ghost>{text?.ghost}</Button>
+                <Button noease ghost className='ui-border-l ui-border-lg'>{text?.ghost}</Button>
+                <Button noease ghost className='ui-border-b ui-border-2x'>{text?.ghost}</Button>
+                <Button noease ghost className='ui-border-b ui-border-lg'>{text?.ghost}</Button>
 
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-round ui-border'>{text?.ghost}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-circle ui-border ui-border-2x'>{text?.ghost}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-border'>{text?.ghost}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease className='ui-round ui-border'>{text?.default}</Button>
-                </Grid.Col>
-            </Grid.Row>
+                <Button noease ghost className='ui-round ui-border'>{text?.ghost}</Button>
+                <Button noease ghost className='ui-circle ui-border ui-border-2x'>{text?.ghost}</Button>
+                <Button noease ghost className='ui-border'>{text?.ghost}</Button>
+                <Button noease className='ui-round ui-border'>{text?.default}</Button>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.theme}</Description>
         <Preview>
-            <Grid.Row fluid='xs' className='ui-full-w-2nd ui-ease-2nd-btn'>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease className='ui-fill-dark-100 ui-theme-red'>
-                        {text?.default}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease className='ui-round ui-fill-dark-100 ui-theme-orange'>
-                        {text?.default}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease className='ui-circle ui-fill-dark-100 ui-theme-yellow'>
-                        {text?.default}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease className='ui-circle ui-border ui-border-2x ui-fill-dark-100 ui-stroke ui-theme-blue'>
-                        {text?.default}
-                    </Button>
-                </Grid.Col>
+            <Grid.Template lg={{ cols: 4 }} size={{ cols: 2 }} fluid='xs' className='ui-ease-1st-btn'>
+                <Button noease className='ui-fill-dark-100 ui-theme-red'>
+                    {text?.default}
+                </Button>
+                <Button noease className='ui-round ui-fill-dark-100 ui-theme-orange'>
+                    {text?.default}
+                </Button>
+                <Button noease className='ui-circle ui-fill-dark-100 ui-theme-yellow'>
+                    {text?.default}
+                </Button>
+                <Button noease className='ui-circle ui-border ui-border-2x ui-fill-dark-100 ui-stroke ui-theme-blue'>
+                    {text?.default}
+                </Button>
 
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-text ui-theme-green'>
-                        {text?.ghost}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-border-l ui-border-lg ui-fill-light-100 ui-stroke ui-theme-blueGreen'>
-                        {text?.ghost}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-border-b ui-border-2x ui-fill-light-100 ui-stroke ui-theme-purpleBlue'>
-                        {text?.ghost}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-border-b ui-border-lg ui-fill-dark-100 ui-stroke ui-theme-green'>
-                        {text?.ghost}
-                    </Button>
-                </Grid.Col>
+                <Button noease ghost className='ui-text ui-theme-green'>
+                    {text?.ghost}
+                </Button>
+                <Button noease ghost className='ui-border-l ui-border-lg ui-fill-light-100 ui-stroke ui-theme-blueGreen'>
+                    {text?.ghost}
+                </Button>
+                <Button noease ghost className='ui-border-b ui-border-2x ui-fill-light-100 ui-stroke ui-theme-purpleBlue'>
+                    {text?.ghost}
+                </Button>
+                <Button noease ghost className='ui-border-b ui-border-lg ui-fill-dark-100 ui-stroke ui-theme-green'>
+                    {text?.ghost}
+                </Button>
 
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-round ui-border ui-fill-dark-100 ui-theme-orange'>
-                        {text?.ghost}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-circle ui-border ui-border-2x ui-text ui-stroke ui-theme-yellow'>
-                        {text?.ghost}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease ghost className='ui-border ui-fill-light-100 ui-stroke ui-theme-purple'>
-                        {text?.ghost}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease className='ui-round ui-border ui-fill-dark-100 ui-stroke ui-theme-greenYellow'>
-                        {text?.default}
-                    </Button>
-                </Grid.Col>
-            </Grid.Row>
+                <Button noease ghost className='ui-round ui-border ui-fill-dark-100 ui-theme-orange'>
+                    {text?.ghost}
+                </Button>
+                <Button noease ghost className='ui-circle ui-border ui-border-2x ui-text ui-stroke ui-theme-yellow'>
+                    {text?.ghost}
+                </Button>
+                <Button noease ghost className='ui-border ui-fill-light-100 ui-stroke ui-theme-purple'>
+                    {text?.ghost}
+                </Button>
+                <Button noease className='ui-round ui-border ui-fill-dark-100 ui-stroke ui-theme-greenYellow'>
+                    {text?.default}
+                </Button>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.size}</Description>
         <Preview>
-            <Grid.Row fluid='xs' className='ui-full-w-2nd ui-ease-2nd-btn'>
-                <Grid.Col size={6}>
-                    <Button noease ghost size='lg' alignItems='l' className='ui-circle ui-border'>
-                        <SvgIcon type='js' src={IconAi} />
-                        {text?.lg}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button noease ghost alignItems='l' className='ui-circle ui-border'>
-                        <SvgIcon type='js' src={IconAi} />
-                        {text?.default}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button noease ghost alignItems='l' size='sm' className='ui-circle ui-border'>
-                        <SvgIcon type='js' src={IconAi} />
-                        {text?.sm}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button noease ghost alignItems='l' size='xs' className='ui-circle ui-border'>
-                        <SvgIcon type='js' src={IconAi} />
-                        {text?.xs}
-                    </Button>
-                </Grid.Col>
+            <Grid.Template size={{ cols: 2 }} fluid='xs' className='ui-ease-1st-btn'>
+                <Button noease ghost size='lg' alignItems='l' className='ui-circle ui-border'>
+                    <SvgIcon type='js' src={IconAi} />
+                    {text?.lg}
+                </Button>
+                <Button noease ghost alignItems='l' className='ui-circle ui-border'>
+                    <SvgIcon type='js' src={IconAi} />
+                    {text?.default}
+                </Button>
+                <Button noease ghost alignItems='l' size='sm' className='ui-circle ui-border'>
+                    <SvgIcon type='js' src={IconAi} />
+                    {text?.sm}
+                </Button>
+                <Button noease ghost alignItems='l' size='xs' className='ui-circle ui-border'>
+                    <SvgIcon type='js' src={IconAi} />
+                    {text?.xs}
+                </Button>
 
-                <Grid.Col size={6}>
-                    <Button noease size='lg' alignItems='l' className='ui-round'>
-                        <SvgIcon type='js' src={IconFolder} />
-                        {text?.lg}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button noease alignItems='l' className='ui-round'>
-                        <SvgIcon type='js' src={IconFolder} />
-                        {text?.default}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button noease size='sm' alignItems='l' className='ui-round'>
-                        <SvgIcon type='js' src={IconFolder} />
-                        {text?.sm}
-                    </Button>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button noease size='xs' alignItems='l' className='ui-round'>
-                        <SvgIcon type='js' src={IconFolder} />
-                        {text?.xs}
-                    </Button>
-                </Grid.Col>
-            </Grid.Row>
+                <Button noease size='lg' alignItems='l' className='ui-round'>
+                    <SvgIcon type='js' src={IconFolder} />
+                    {text?.lg}
+                </Button>
+                <Button noease alignItems='l' className='ui-round'>
+                    <SvgIcon type='js' src={IconFolder} />
+                    {text?.default}
+                </Button>
+                <Button noease size='sm' alignItems='l' className='ui-round'>
+                    <SvgIcon type='js' src={IconFolder} />
+                    {text?.sm}
+                </Button>
+                <Button noease size='xs' alignItems='l' className='ui-round'>
+                    <SvgIcon type='js' src={IconFolder} />
+                    {text?.xs}
+                </Button>
+        </Grid.Template>
         </Preview>
 
         <Description>{desc?.square}</Description>
@@ -254,81 +183,65 @@ export default function () {
 
         <Description>{desc?.block}</Description>
         <Preview>
-            <Grid.Row className='ui-round-2nd ui-ease-2nd-btn'>
-                <Grid.Col size={6}>
+            <Grid.Template size={{ cols: 2 }} fluid='sm' className='ui-round-2nd ui-ease-2nd-btn'>
+                <Grid.Item>
                     <Button noease fluid='xs' className='ui-theme-yellow ui-fill-dark-100'>{text?.resSm}</Button>
-                </Grid.Col>
-                <Grid.Col size={6}>
+                </Grid.Item>
+                <Grid.Item>
                     <Button noease fullWidth className='ui-theme-yellowOrange ui-fill-dark-100'>{text?.block}</Button>
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.activePassive}</Description>
         <Preview>
-            <Grid.Row fluid='xs' className='ui-full-w-2nd ui-circle-2nd ui-ease-2nd-btn'>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease active href='#'>{text?.active1}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease active>{text?.active2}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button active as='input' type='button' value={text?.active3} />
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button active as='input' type='submit' value={text?.active4} />
-                </Grid.Col>
+            <Grid.Template lg={{ cols: 4 }} size={{ cols: 2 }} fluid='xs' className='ui-circle-1st ui-ease-1st-btn'>
+                <Button noease active href='#'>{text?.active1}</Button>
+                <Button noease active>{text?.active2}</Button>
+                <Button active as='input' type='button' value={text?.active3} />
+                <Button active as='input' type='submit' value={text?.active4} />
 
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease passive href='#'>{text?.passive1}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease passive>{text?.passive2}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button passive as='input' type='button' value={text?.passive3} />
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button passive as='input' type='submit' value={text?.passive4} />
-                </Grid.Col>
-            </Grid.Row>
+                <Button noease passive href='#'>{text?.passive1}</Button>
+                <Button noease passive>{text?.passive2}</Button>
+                <Button passive as='input' type='button' value={text?.passive3} />
+                <Button passive as='input' type='submit' value={text?.passive4} />
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.multi}</Description>
         <Preview>
-            <Grid.Row fluid='xs' className='ui-full-w-2nd ui-round-2nd ui-ease-2nd-btn ui-theme-green'>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease multi size='lg' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease multi className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease multi size='sm' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
-                    <Button noease multi size='xs' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Col>
-            </Grid.Row>
+            <Grid.Template lg={{ cols: 4 }} size={{ cols: 2 }} fluid='xs' className='ui-round-2nd ui-ease-2nd-btn ui-theme-green'>
+                <Grid.Item>
+                    <Button noease multi size='lg' className='ui-fill-dark-100'>{text?.lipsum}</Button>
+                </Grid.Item>
+                <Grid.Item>
+                    <Button noease multi className='ui-fill-dark-100'>{text?.lipsum}</Button>
+                </Grid.Item>
+                <Grid.Item>
+                    <Button noease multi size='sm' className='ui-fill-dark-100'>{text?.lipsum}</Button>
+                </Grid.Item>
+                <Grid.Item>
+                    <Button noease multi size='xs' className='ui-fill-dark-100'>{text?.lipsum}</Button>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.multiCon}</Description>
         <Preview>
-            <Grid.Row fluid='xs' className='ui-full-w-2nd ui-round-2nd ui-ease-2nd-btn ui-theme-purple'>
-                <Grid.Col xl={3} lg={3} size={6}>
+            <Grid.Template lg={{ cols: 4 }} size={{ cols: 2 }} fluid='xs' className='ui-round-2nd ui-ease-2nd-btn ui-theme-purple'>
+                <Grid.Item>
                     <Button noease multi size='lg' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
+                </Grid.Item>
+                <Grid.Item>
                     <Button noease multi className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
+                </Grid.Item>
+                <Grid.Item>
                     <Button noease multi size='sm' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Col>
-                <Grid.Col xl={3} lg={3} size={6}>
+                </Grid.Item>
+                <Grid.Item>
                     <Button noease multi size='xs' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <CodePanel type='react' id='variants'>
@@ -391,127 +304,111 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[1]}>
-                            {title?.h3[1]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='list' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[1]}>
+                {title?.h3[1]}
+            </Heading>
+            <ShowCode id='list' />
+        </Box>
 
         <Description>{desc?.list}</Description>
         <Preview>
-            <Grid.Row fluid='xs'>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='list' gap={2} alignItems='l' ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-greenYellow'>
-                        <Button noease>
-                            <SvgIcon type='js' src={IconShield} className='ui-text' />
-                            {text?.listA}
-                        </Button>
-                        <Button noease>
-                            <SvgIcon type='js' src={IconClock} className='ui-text' />
-                            {text?.listB}
-                        </Button>
-                        <Button noease>
-                            <SvgIcon type='js' src={IconSettings} className='ui-text' />
-                            {text?.listC}
-                        </Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='list' gap={2} ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-purpleBlue'>
-                        <Button noease className='ui-fill-dark-100'>
-                            {text?.listA}
-                            <SvgIcon type='js' src={IconShield} alignSelf='r' />
-                        </Button>
-                        <Button noease className='ui-fill-dark-100'>
-                            {text?.listB}
-                            <SvgIcon type='js' src={IconClock} alignSelf='r' />
-                        </Button>
-                        <Button noease className='ui-fill-dark-100'>
-                            {text?.listC}
-                            <SvgIcon type='js' src={IconSettings} alignSelf='r' />
-                        </Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-            </Grid.Row>
+            <Grid.Template size={{ cols: 2 }} fluid='xs'>
+                <Button.Wrapper type='list' gap={2} alignItems='l' ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-greenYellow'>
+                    <Button noease>
+                        <SvgIcon type='js' src={IconShield} className='ui-text' />
+                        {text?.listA}
+                    </Button>
+                    <Button noease>
+                        <SvgIcon type='js' src={IconClock} className='ui-text' />
+                        {text?.listB}
+                    </Button>
+                    <Button noease>
+                        <SvgIcon type='js' src={IconSettings} className='ui-text' />
+                        {text?.listC}
+                    </Button>
+                </Button.Wrapper>
+
+                <Button.Wrapper type='list' gap={2} ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-purpleBlue'>
+                    <Button noease className='ui-fill-dark-100'>
+                        {text?.listA}
+                        <SvgIcon type='js' src={IconShield} alignSelf='r' />
+                    </Button>
+                    <Button noease className='ui-fill-dark-100'>
+                        {text?.listB}
+                        <SvgIcon type='js' src={IconClock} alignSelf='r' />
+                    </Button>
+                    <Button noease className='ui-fill-dark-100'>
+                        {text?.listC}
+                        <SvgIcon type='js' src={IconSettings} alignSelf='r' />
+                    </Button>
+                </Button.Wrapper>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.listBorder}</Description>
         <Preview>
-            <Grid.Row fluid='xs'>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='list' alignItems='l' ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-greenYellow'>
-                        <Button noease className='ui-border-b'>
-                            <SvgIcon type='js' src={IconShield} className='ui-text' />
-                            {text?.listA}
-                        </Button>
-                        <Button noease className='ui-border-b'>
-                            <SvgIcon type='js' src={IconClock} className='ui-text' />
-                            {text?.listB}
-                        </Button>
-                        <Button noease className='ui-border-b'>
-                            <SvgIcon type='js' src={IconSettings} className='ui-text' />
-                            {text?.listC}
-                        </Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='list' alignItems='l' ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-greenYellow'>
-                        <Button noease ghost className='ui-border'>
-                            <SvgIcon type='js' src={IconShield} className='ui-text' />
-                            {text?.listA}
-                        </Button>
-                        <Button noease ghost className='ui-border'>
-                            <SvgIcon type='js' src={IconClock} className='ui-text' />
-                            {text?.listB}
-                        </Button>
-                        <Button noease ghost className='ui-border'>
-                            <SvgIcon type='js' src={IconSettings} className='ui-text' />
-                            {text?.listC}
-                        </Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='list' alignItems='l' ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-purpleBlue'>
-                        <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
-                            {text?.listA}
-                            <SvgIcon type='js' src={IconShield} alignSelf='r' className='ui-text' />
-                        </Button>
-                        <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
-                            {text?.listB}
-                            <SvgIcon type='js' src={IconClock} alignSelf='r' className='ui-text' />
-                        </Button>
-                        <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
-                            {text?.listC}
-                            <SvgIcon type='js' src={IconSettings} alignSelf='r' className='ui-text' />
-                        </Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='list' ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-purpleBlue'>
-                        <Button noease ghost className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
-                            {text?.listA}
-                            <SvgIcon type='js' src={IconShield} alignSelf='r' className='ui-text' />
-                        </Button>
-                        <Button noease ghost className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
-                            {text?.listB}
-                            <SvgIcon type='js' src={IconClock} alignSelf='r' className='ui-text' />
-                        </Button>
-                        <Button noease ghost className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
-                            {text?.listC}
-                            <SvgIcon type='js' src={IconSettings} alignSelf='r' className='ui-text' />
-                        </Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-            </Grid.Row>
+            <Grid.Template size={{ cols: 2 }} fluid='xs'>
+                <Button.Wrapper type='list' alignItems='l' ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-greenYellow'>
+                    <Button noease className='ui-border-b'>
+                        <SvgIcon type='js' src={IconShield} className='ui-text' />
+                        {text?.listA}
+                    </Button>
+                    <Button noease className='ui-border-b'>
+                        <SvgIcon type='js' src={IconClock} className='ui-text' />
+                        {text?.listB}
+                    </Button>
+                    <Button noease className='ui-border-b'>
+                        <SvgIcon type='js' src={IconSettings} className='ui-text' />
+                        {text?.listC}
+                    </Button>
+                </Button.Wrapper>
+
+                <Button.Wrapper type='list' alignItems='l' ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-greenYellow'>
+                    <Button noease ghost className='ui-border'>
+                        <SvgIcon type='js' src={IconShield} className='ui-text' />
+                        {text?.listA}
+                    </Button>
+                    <Button noease ghost className='ui-border'>
+                        <SvgIcon type='js' src={IconClock} className='ui-text' />
+                        {text?.listB}
+                    </Button>
+                    <Button noease ghost className='ui-border'>
+                        <SvgIcon type='js' src={IconSettings} className='ui-text' />
+                        {text?.listC}
+                    </Button>
+                </Button.Wrapper>
+
+                <Button.Wrapper type='list' alignItems='l' ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-purpleBlue'>
+                    <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
+                        {text?.listA}
+                        <SvgIcon type='js' src={IconShield} alignSelf='r' className='ui-text' />
+                    </Button>
+                    <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
+                        {text?.listB}
+                        <SvgIcon type='js' src={IconClock} alignSelf='r' className='ui-text' />
+                    </Button>
+                    <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
+                        {text?.listC}
+                        <SvgIcon type='js' src={IconSettings} alignSelf='r' className='ui-text' />
+                    </Button>
+                </Button.Wrapper>
+
+                <Button.Wrapper type='list' ease='1st' className='ui-round-1st ui-icons-no-opacity ui-theme-purpleBlue'>
+                    <Button noease ghost className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
+                        {text?.listA}
+                        <SvgIcon type='js' src={IconShield} alignSelf='r' className='ui-text' />
+                    </Button>
+                    <Button noease ghost className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
+                        {text?.listB}
+                        <SvgIcon type='js' src={IconClock} alignSelf='r' className='ui-text' />
+                    </Button>
+                    <Button noease ghost className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>
+                        {text?.listC}
+                        <SvgIcon type='js' src={IconSettings} alignSelf='r' className='ui-text' />
+                    </Button>
+                </Button.Wrapper>
+            </Grid.Template>
         </Preview>
 
         <CodePanel type='react' id='list'>
@@ -534,101 +431,83 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[2]}>
-                            {title?.h3[2]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='holder' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[2]}>
+                {title?.h3[2]}
+            </Heading>
+            <ShowCode id='holder' />
+        </Box>
 
         <Description>{desc?.holder}</Description>
         <Preview>
-            <Grid.Row fluid='sm'>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-1st'>
-                        <Button noease>{text?.num1}</Button>
-                        <Button noease>{text?.num2}</Button>
-                        <Button noease>{text?.num3}</Button>
-                        <Button noease>{text?.num4}</Button>
-                        <Button noease>{text?.num5}</Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-1st ui-theme-blue'>
-                        <Button noease className='ui-fill-dark-100'>{text?.num1}</Button>
-                        <Button noease className='ui-fill-dark-100'>{text?.num2}</Button>
-                        <Button noease className='ui-fill-dark-100'>{text?.num3}</Button>
-                        <Button noease className='ui-fill-dark-100'>{text?.num4}</Button>
-                        <Button noease className='ui-fill-dark-100'>{text?.num5}</Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-1st'>
-                        <Button noease>{text?.one}</Button>
-                        <Button noease>{text?.two}</Button>
-                        <Button noease>{text?.three}</Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-1st ui-theme-blue'>
-                        <Button noease className='ui-fill-dark-100'>{text?.one}</Button>
-                        <Button noease className='ui-fill-dark-100'>{text?.two}</Button>
-                        <Button noease className='ui-fill-dark-100'>{text?.three}</Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-            </Grid.Row>
+            <Grid.Template size={{ cols: 2 }} fluid='sm'>
+                <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-1st'>
+                    <Button noease>{text?.num1}</Button>
+                    <Button noease>{text?.num2}</Button>
+                    <Button noease>{text?.num3}</Button>
+                    <Button noease>{text?.num4}</Button>
+                    <Button noease>{text?.num5}</Button>
+                </Button.Wrapper>
+
+                <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-1st ui-theme-blue'>
+                    <Button noease className='ui-fill-dark-100'>{text?.num1}</Button>
+                    <Button noease className='ui-fill-dark-100'>{text?.num2}</Button>
+                    <Button noease className='ui-fill-dark-100'>{text?.num3}</Button>
+                    <Button noease className='ui-fill-dark-100'>{text?.num4}</Button>
+                    <Button noease className='ui-fill-dark-100'>{text?.num5}</Button>
+                </Button.Wrapper>
+
+                <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-1st'>
+                    <Button noease>{text?.one}</Button>
+                    <Button noease>{text?.two}</Button>
+                    <Button noease>{text?.three}</Button>
+                </Button.Wrapper>
+
+                <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-1st ui-theme-blue'>
+                    <Button noease className='ui-fill-dark-100'>{text?.one}</Button>
+                    <Button noease className='ui-fill-dark-100'>{text?.two}</Button>
+                    <Button noease className='ui-fill-dark-100'>{text?.three}</Button>
+                </Button.Wrapper>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.holderBorder}</Description>
         <Preview>
-            <Grid.Row fluid='sm'>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='holder' ease='1st' className='ui-round-1st'>
-                        <Button noease className='ui-border-r'>{text?.num1}</Button>
-                        <Button noease className='ui-border-r'>{text?.num2}</Button>
-                        <Button noease className='ui-border-r'>{text?.num3}</Button>
-                        <Button noease className='ui-border-r'>{text?.num4}</Button>
-                        <Button noease className='ui-border-r'>{text?.num5}</Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='holder' ease='1st' className='ui-round-1st ui-theme-yellow'>
-                        <Button noease className='ui-border ui-stroke ui-fill-light-100'>{text?.num1}</Button>
-                        <Button noease className='ui-border ui-stroke ui-fill-light-100'>{text?.num2}</Button>
-                        <Button noease className='ui-border ui-stroke ui-fill-light-100'>{text?.num3}</Button>
-                        <Button noease className='ui-border ui-stroke ui-fill-light-100'>{text?.num4}</Button>
-                        <Button noease className='ui-border ui-stroke ui-fill-light-100'>{text?.num5}</Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='holder' ease='1st' className='ui-round-1st'>
-                        <Button noease className='ui-border'>{text?.one}</Button>
-                        <Button noease className='ui-border'>{text?.two}</Button>
-                        <Button noease className='ui-border'>{text?.three}</Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6}>
-                    <Button.Wrapper type='holder' ease='1st' className='ui-round-1st ui-theme-yellowOrange'>
-                        <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>{text?.one}</Button>
-                        <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>{text?.two}</Button>
-                        <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>{text?.three}</Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-            </Grid.Row>
+            <Grid.Template size={{ cols: 2 }} fluid='sm'>
+                <Button.Wrapper type='holder' ease='1st' className='ui-round-1st'>
+                    <Button noease className='ui-border-r'>{text?.num1}</Button>
+                    <Button noease className='ui-border-r'>{text?.num2}</Button>
+                    <Button noease className='ui-border-r'>{text?.num3}</Button>
+                    <Button noease className='ui-border-r'>{text?.num4}</Button>
+                    <Button noease className='ui-border-r'>{text?.num5}</Button>
+                </Button.Wrapper>
+
+                <Button.Wrapper type='holder' ease='1st' className='ui-round-1st ui-theme-yellow'>
+                    <Button noease className='ui-border ui-stroke ui-fill-light-100'>{text?.num1}</Button>
+                    <Button noease className='ui-border ui-stroke ui-fill-light-100'>{text?.num2}</Button>
+                    <Button noease className='ui-border ui-stroke ui-fill-light-100'>{text?.num3}</Button>
+                    <Button noease className='ui-border ui-stroke ui-fill-light-100'>{text?.num4}</Button>
+                    <Button noease className='ui-border ui-stroke ui-fill-light-100'>{text?.num5}</Button>
+                </Button.Wrapper>
+
+                <Button.Wrapper type='holder' ease='1st' className='ui-round-1st'>
+                    <Button noease className='ui-border'>{text?.one}</Button>
+                    <Button noease className='ui-border'>{text?.two}</Button>
+                    <Button noease className='ui-border'>{text?.three}</Button>
+                </Button.Wrapper>
+
+                <Button.Wrapper type='holder' ease='1st' className='ui-round-1st ui-theme-yellowOrange'>
+                    <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>{text?.one}</Button>
+                    <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>{text?.two}</Button>
+                    <Button noease className='ui-border ui-border-2x ui-stroke ui-fill-light-100'>{text?.three}</Button>
+                </Button.Wrapper>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.holderRes}</Description>
         <Preview>
-            <Grid.Row fluid='sm'>
-                <Grid.Col size={6} offset={3}>
+            <Grid.Template size={{ cols: 4 }} fluid='xs'>
+                <Grid.Item pos={{ xStart: 2, xEnd: 4 }}>
                     <Button.Wrapper type='holder' gap={2} ease='1st' fluid='sm' className='ui-round-1st'>
                         <Button noease>{text?.num1}</Button>
                         <Button noease>{text?.num2}</Button>
@@ -636,23 +515,21 @@ export default function () {
                         <Button noease>{text?.num4}</Button>
                         <Button noease>{text?.num5}</Button>
                     </Button.Wrapper>
-                </Grid.Col>
-            </Grid.Row>
-            <Grid.Row fluid='xs'>
-                <Grid.Col size={6} offset={3}>
+                </Grid.Item>
+                <Grid.Item pos={{ xStart: 2, xEnd: 4 }}>
                     <Button.Wrapper type='holder' gap={2} ease='1st' fluid='xs' className='ui-round-1st'>
                         <Button noease>{text?.one}</Button>
                         <Button noease>{text?.two}</Button>
                         <Button noease>{text?.three}</Button>
                     </Button.Wrapper>
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.holderDrop}</Description>
         <Preview>
-            <Grid.Row fluid='xs'>
-                <Grid.Col size={6} offset={3}>
+            <Grid.Template size={{ cols: 4 }} fluid='xs'>
+                <Grid.Item pos={{ xStart: 2, xEnd: 4 }}>
                     <Button.Wrapper type='holder' gap={2} ease='1st' fluid='xs' className='ui-round-1st'>
                         <Dropdown className='ui-round-1st'>
                             <Button>
@@ -668,8 +545,8 @@ export default function () {
                         <Button noease>{text?.two}</Button>
                         <Button noease>{text?.three}</Button>
                     </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6} offset={3}>
+                </Grid.Item>
+                <Grid.Item pos={{ xStart: 2, xEnd: 4 }}>
                     <Button.Wrapper type='holder' ease='1st' fluid='xs' className='ui-round-1st'>
                         <Button noease className='ui-border-r'>{text?.one}</Button>
                         <Dropdown className='ui-round-1st'>
@@ -685,8 +562,8 @@ export default function () {
                         </Dropdown>
                         <Button noease className='ui-border-r'>{text?.three}</Button>
                     </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6} offset={3}>
+                </Grid.Item>
+                <Grid.Item pos={{ xStart: 2, xEnd: 4 }}>
                     <Button.Wrapper type='holder' ease='1st' fluid='xs' className='ui-round-1st'>
                         <Button noease className='ui-border'>{text?.one}</Button>
                         <Button noease className='ui-border'>{text?.two}</Button>
@@ -702,8 +579,8 @@ export default function () {
                             </Dropdown.Menu>
                         </Dropdown>
                     </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={6} offset={3}>
+                </Grid.Item>
+                <Grid.Item pos={{ xStart: 2, xEnd: 4 }}>
                     <Button.Wrapper type='holder' ease='1st' fluid='xs' className='ui-round-1st'>
                         <Button noease className='ui-border ui-border-2x'>{text?.one}</Button>
                         <Button noease className='ui-border ui-border-2x'>{text?.two}</Button>
@@ -719,8 +596,8 @@ export default function () {
                             </Dropdown.Menu>
                         </Dropdown>
                     </Button.Wrapper>
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <CodePanel type='react' id='holder'>
@@ -734,20 +611,12 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[3]}>
-                            {title?.h3[3]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='pagination' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[3]}>
+                {title?.h3[3]}
+            </Heading>
+            <ShowCode id='pagination' />
+        </Box>
 
         <Description>{desc?.paging}</Description>
         <Preview>
@@ -823,71 +692,63 @@ export default function () {
                 </Button>
             </Button.Wrapper>
 
-            <Grid.Row fluid='xs'>
-                <Grid.Col size={6} offset={3}>
-                    <Button.Wrapper paging gap={2} ease='1st' className='ui-round-1st ui-theme-redPurple'>
-                        <Button noease pagingPrev>
-                            <SvgIcon type='js' src={IconArrowLeft} />
-                        </Button>
-                        <Button noease active className='ui-fill-dark-100'>{text?.num1}</Button>
-                        <Button noease>{text?.num2}</Button>
-                        <Button noease>{text?.num3}</Button>
-                        <Button noease>{text?.num4}</Button>
-                        <Button noease>{text?.num5}</Button>
-                        <Button noease passive>
-                            <SvgIcon type='js' src={IconEllipsisH} />
-                        </Button>
-                        <Button noease>{text?.num10}</Button>
-                        <Button noease pagingNext>
-                            <SvgIcon type='js' src={IconArrowRight} />
-                        </Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={4} offset={4}>
-                    <Button.Wrapper paging gap={2} ease='1st' className='ui-round-1st ui-theme-redPurple'>
-                        <Button noease pagingPrev>
-                            <SvgIcon type='js' src={IconArrowLeft} />
-                        </Button>
-                        <Button noease active className='ui-fill-dark-100'>{text?.num1}</Button>
-                        <Dropdown className='ui-round-1st'>
-                            <Button>
-                                <SvgIcon type='js' src={IconEllipsisH} />
-                            </Button>
-                            <Dropdown.Menu className='ui-shadow-lg'>
-                                <Dropdown.Item>{text?.num3}</Dropdown.Item>
-                                <Dropdown.Item>{text?.num2}</Dropdown.Item>
-                                <Dropdown.Item>{text?.num4}</Dropdown.Item>
-                                <Dropdown.Item>{text?.num5}</Dropdown.Item>
-                            </Dropdown.Menu>
-                        </Dropdown>
-                        <Button noease pagingNext>
-                            <SvgIcon type='js' src={IconArrowRight} />
-                        </Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-                <Grid.Col size={2} offset={5}>
-                    <Button.Wrapper paging gap={2} ease='1st' className='ui-round-1st ui-theme-redPurple'>
-                        <Button noease ghost pagingPrev>
-                            <SvgIcon type='js' src={IconArrowLeft} />
-                        </Button>
-                        <Button noease ghost active className='ui-fill-dark-100'>{text?.num1}</Button>
-                        <Dropdown className='ui-round-1st'>
-                            <Button ghost>
-                                <SvgIcon type='js' src={IconEllipsisH} />
-                            </Button>
-                            <Dropdown.Menu className='ui-shadow-lg'>
-                                <Dropdown.Item>{text?.num3}</Dropdown.Item>
-                                <Dropdown.Item>{text?.num2}</Dropdown.Item>
-                                <Dropdown.Item>{text?.num4}</Dropdown.Item>
-                                <Dropdown.Item>{text?.num5}</Dropdown.Item>
-                            </Dropdown.Menu>
-                        </Dropdown>
-                        <Button noease ghost pagingNext>
-                            <SvgIcon type='js' src={IconArrowRight} />
-                        </Button>
-                    </Button.Wrapper>
-                </Grid.Col>
-            </Grid.Row>
+            <Button.Wrapper paging gap={2} ease='1st' className='ui-round-1st ui-theme-redPurple'>
+                <Button noease pagingPrev>
+                    <SvgIcon type='js' src={IconArrowLeft} />
+                </Button>
+                <Button noease active className='ui-fill-dark-100'>{text?.num1}</Button>
+                <Button noease>{text?.num2}</Button>
+                <Button noease>{text?.num3}</Button>
+                <Button noease>{text?.num4}</Button>
+                <Button noease>{text?.num5}</Button>
+                <Button noease passive>
+                    <SvgIcon type='js' src={IconEllipsisH} />
+                </Button>
+                <Button noease>{text?.num10}</Button>
+                <Button noease pagingNext>
+                    <SvgIcon type='js' src={IconArrowRight} />
+                </Button>
+            </Button.Wrapper>
+            <Button.Wrapper paging gap={2} ease='1st' className='ui-round-1st ui-theme-redPurple'>
+                <Button noease pagingPrev>
+                    <SvgIcon type='js' src={IconArrowLeft} />
+                </Button>
+                <Button noease active className='ui-fill-dark-100'>{text?.num1}</Button>
+                <Dropdown className='ui-round-1st'>
+                    <Button>
+                        <SvgIcon type='js' src={IconEllipsisH} />
+                    </Button>
+                    <Dropdown.Menu className='ui-shadow-lg'>
+                        <Dropdown.Item>{text?.num3}</Dropdown.Item>
+                        <Dropdown.Item>{text?.num2}</Dropdown.Item>
+                        <Dropdown.Item>{text?.num4}</Dropdown.Item>
+                        <Dropdown.Item>{text?.num5}</Dropdown.Item>
+                    </Dropdown.Menu>
+                </Dropdown>
+                <Button noease pagingNext>
+                    <SvgIcon type='js' src={IconArrowRight} />
+                </Button>
+            </Button.Wrapper>
+            <Button.Wrapper paging gap={2} ease='1st' className='ui-round-1st ui-theme-redPurple'>
+                <Button noease ghost pagingPrev>
+                    <SvgIcon type='js' src={IconArrowLeft} />
+                </Button>
+                <Button noease ghost active className='ui-fill-dark-100'>{text?.num1}</Button>
+                <Dropdown className='ui-round-1st'>
+                    <Button ghost>
+                        <SvgIcon type='js' src={IconEllipsisH} />
+                    </Button>
+                    <Dropdown.Menu className='ui-shadow-lg'>
+                        <Dropdown.Item>{text?.num3}</Dropdown.Item>
+                        <Dropdown.Item>{text?.num2}</Dropdown.Item>
+                        <Dropdown.Item>{text?.num4}</Dropdown.Item>
+                        <Dropdown.Item>{text?.num5}</Dropdown.Item>
+                    </Dropdown.Menu>
+                </Dropdown>
+                <Button noease ghost pagingNext>
+                    <SvgIcon type='js' src={IconArrowRight} />
+                </Button>
+            </Button.Wrapper>
         </Preview>
 
         <CodePanel type='react' id='pagination'>

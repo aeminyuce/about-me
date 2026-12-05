@@ -1,3 +1,4 @@
+import Box from '@ui/Box';
 import Calendar from '@ui/Calendar';
 import CalendarPicker from '@ui/CalendarPicker';
 import Grid from '@ui/Grid';
@@ -29,37 +30,29 @@ export default function () {
         <BreadcrumbsWrapper>{title?.h1}</BreadcrumbsWrapper>
         <Heading as='h1'>{title?.h1}</Heading>
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[0]}>
-                            {title?.h3[0]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='styles' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[0]}>
+                {title?.h3[0]}
+            </Heading>
+            <ShowCode id='styles' />
+        </Box>
 
         <Description>{desc?.styles}</Description>
         <Preview>
-            <Grid.Row className='ui-round-2nd'>
-                <Grid.Col lg={{ size: 5, offset: 1 }} size={12}>
+            <Grid.Template lg={{ cols: 10 }} className='ui-round-2nd'>
+                <Grid.Item lg={{ xStart: 2, xEnd: 6 }}>
                     <Calendar className='ui-shadow' />
-                </Grid.Col>
-                <Grid.Col lg={{ size: 5 }} size={12}>
+                </Grid.Item>
+                <Grid.Item lg={{ xStart: 6, xEnd: 10 }}>
                     <Calendar className='ui-shadow ui-theme-blue' />
-                </Grid.Col>
-                <Grid.Col lg={{ size: 5, offset: 1 }} size={12}>
+                </Grid.Item>
+                <Grid.Item lg={{ xStart: 2, xEnd: 6 }}>
                     <Calendar className='ui-border ui-theme-redPurple' />
-                </Grid.Col>
-                <Grid.Col lg={{ size: 5 }} size={12}>
+                </Grid.Item>
+                <Grid.Item lg={{ xStart: 6, xEnd: 10 }}>
                     <Calendar className='ui-theme-blueGreen ui-fill-light-100' />
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <CodePanel type='react' id='styles'>
@@ -69,49 +62,41 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[1]}>
-                            {title?.h3[1]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='predefined' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[1]}>
+                {title?.h3[1]}
+            </Heading>
+            <ShowCode id='predefined' />
+        </Box>
 
         <Description>{desc?.details}</Description>
         <Preview>
-            <Grid.Row className='ui-round-2nd'>
-                <Grid.Col lg={{ size: 5, offset: 1 }} size={12}>
+            <Grid.Template lg={{ cols: 10 }} className='ui-round-2nd'>
+                <Grid.Item lg={{ xStart: 2, xEnd: 6 }}>
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>
                         {`${text?.prev}'${dates?.defined1}'`}
                     </Item>
                     <Calendar className='ui-shadow' data={{ date: dates?.defined1 }} />
-                </Grid.Col>
-                <Grid.Col lg={{ size: 5 }} size={12}>
+                </Grid.Item>
+                <Grid.Item lg={{ xStart: 6, xEnd: 10 }}>
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>
                         {`${text?.next}'${dates?.defined2}'`}
                     </Item>
                     <Calendar className='ui-shadow' data={{ date: dates?.defined2 }} />
-                </Grid.Col>
-                <Grid.Col lg={{ size: 5, offset: 1 }} size={12}>
+                </Grid.Item>
+                <Grid.Item lg={{ xStart: 2, xEnd: 6 }}>
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>
                         {`${text?.month}'${dates?.defined3}'`}
                     </Item>
                     <Calendar className='ui-shadow' data={{ date: dates?.defined3 }} />
-                </Grid.Col>
-                <Grid.Col lg={{ size: 5 }} size={12}>
+                </Grid.Item>
+                <Grid.Item lg={{ xStart: 6, xEnd: 10 }}>
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>
                         {`${text?.yearMonth}'${dates?.defined4}'`}
                     </Item>
                     <Calendar className='ui-shadow' data={{ date: dates?.defined4 }} />
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <CodePanel type='react' id='predefined'>
@@ -130,28 +115,20 @@ export default function () {
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[2]}>
-                            {title?.h3[2]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='details' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[2]}>
+                {title?.h3[2]}
+            </Heading>
+            <ShowCode id='details' />
+        </Box>
 
         <Description>{desc?.details}</Description>
         <Preview>
-            <Grid.Row>
-                <Grid.Col lg={{ size: 6, offset: 3 }} size={12}>
+            <Grid.Template lg={{ cols: 8 }}>
+                <Grid.Item lg={{ xStart: 3, xEnd: 7 }}>
                     <Calendar className='ui-round ui-shadow ui-theme-purpleBlue' data={{ date: dates?.details }} json={details} />
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <CodePanel type='react' id='details'>
@@ -176,38 +153,28 @@ const json = [
 
         <Spacer size={30} className='ui-m-30-v' />
 
-        <Grid.Row>
-            <Grid.Static fluid='no'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Heading as='h3' id={title?.hash[3]}>
-                            {title?.h3[3]}
-                        </Heading>
-                    </Grid.Col>
-                </Grid.Row>
-                <Grid.Col size={42}>
-                    <ShowCode id='pickers' />
-                </Grid.Col>
-            </Grid.Static>
-        </Grid.Row>
+        <Box>
+            <Heading as='h3' id={title?.hash[3]}>
+                {title?.h3[3]}
+            </Heading>
+            <ShowCode id='pickers' />
+        </Box>
 
         <Description>{desc?.pickers}</Description>
         <Preview>
-            <Grid.Row>
-                <Grid.Col size={12} className='ui-round-1st'>
-                    <CalendarPicker inline='always' className='ui-m-20-r ui-sm-no-m' />
-                    <Spacer size={10} className='ui-shown-sm' />
-                    <CalendarPicker inline='always' defaultValue={dates?.picker} />
-                </Grid.Col>
-            </Grid.Row>
-            <Grid.Row className='ui-round-2nd'>
-                <Grid.Col lg={{ size: 5, offset: 1 }} size={12}>
-                    <CalendarPicker />
-                </Grid.Col>
-                <Grid.Col lg={{ size: 5 }} size={12}>
-                    <CalendarPicker defaultValue={dates?.picker} />
-                </Grid.Col>
-            </Grid.Row>
+            <Grid.Template size={{ cols: 8 }} fluid='xs' className='ui-highlight ui-round-2nd'>
+                <Grid.Item pos={{ xStart: 2, xEnd: 5 }} className='ui-items-r'>
+                    <CalendarPicker inline='xs' />
+                </Grid.Item>
+                <Grid.Item pos={{ xStart: 5, xEnd: 8 }} className='ui-items-l'>
+                    <CalendarPicker inline='xs' defaultValue={dates?.picker} />
+                </Grid.Item>
+            </Grid.Template>
+
+            <Grid.Template size={{ cols: 2 }} fluid='md' className='ui-round-1st'>
+                <CalendarPicker />
+                <CalendarPicker defaultValue={dates?.picker} />
+            </Grid.Template>
         </Preview>
 
         <CodePanel type='react' id='pickers'>
