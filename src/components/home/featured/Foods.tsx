@@ -31,7 +31,7 @@ export default function () {
                     </Button>
                     <Button noease multi vertical gap={5} className='ui-p-10'>
                         <SvgIcon type='js' src={IconPlate} className='ui-text' />
-                        <Item as='span'>{foods?.foodBtn2}</Item>
+                        {foods?.foodBtn2}
                     </Button>
                     <Button noease multi vertical gap={5} className='ui-p-10'>
                         <SvgIcon type='js' src={IconCup} className='ui-text' />
