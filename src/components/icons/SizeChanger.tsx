@@ -10,8 +10,8 @@ export default function () {
     const { api } = useStoreContext();
 
     return (
-        <Grid.Row>
-            <Grid.Col size={4} offset={4}>
+        <Grid.Template size={{ cols: 6 }} fluid='md'>
+            <Grid.Item pos={{ xStart: 3, xEnd: 5 }}>
                 <Button.Wrapper type='holder' gap={2} ease='1st' className='iconslist-tabs ui-round-1st ui-theme-purpleBlue'>
 
                     {api?.icons?.sizes?.map((item: SizeListProps) => {
@@ -25,7 +25,7 @@ export default function () {
                     })}
 
                 </Button.Wrapper>
-            </Grid.Col>
-        </Grid.Row>
+            </Grid.Item>
+        </Grid.Template>
     )
 }

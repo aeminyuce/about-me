@@ -12,44 +12,40 @@ export default function (props: IconDetailsProps) {
     const { name, category, list } = props;
 
     return (
-        <Grid.Static fluid='sm'>
-            <Grid.Row gap='no'>
-                <Grid.Col size={12}>
-                    <SvgIcon type='sprite' fluid src={list} symbolId={name} opacity='no' className='icon-detail' />
-                </Grid.Col>
-            </Grid.Row>
-            <Grid.Col size={400} order={{ when: 'sm', pos: 'first' }} className='ui-p-30 ui-no-p-r ui-sm-no-p-l ui-sm-no-p-t'>
+        <Grid.Template leftSide={400} fluid='sm'>
+            <SvgIcon type='sprite' fluid src={list} symbolId={name} opacity='no' className='icon-detail' />
+            <Item as='div' className='ui-p-30-v ui-sm-no-p-v'>
 
                 <Heading as='h2'>SVG Icon Details</Heading>
 
-                <Grid.Row as='dl' fluid='no' hGap='no' vGap='md' className='ui-m-30-v'>
-                    <Grid.Col as='dt' size={6} className='ui-color-black-50'>Icon name</Grid.Col>
-                    <Grid.Col as='dd' size={6}>{name}</Grid.Col>
+                <Grid.Template as='dl' size={{ cols: 3 }} sm={{ cols: 2 }} className='ui-m-30-v'>
+                    <Grid.Item as='dt' pos={{ xStart: 1, xEnd: 2 }} className='ui-color-black-50'>Icon name</Grid.Item>
+                    <Grid.Item as='dd' pos={{ xStart: 2, xEnd: -1 }}>{name}</Grid.Item>
 
-                    <Grid.Col as='dt' size={6} className='ui-color-black-50'>Category name</Grid.Col>
-                    <Grid.Col as='dd' size={6}>{category}</Grid.Col>
+                    <Grid.Item as='dt' pos={{ xStart: 1, xEnd: 2 }} className='ui-color-black-50'>Category name</Grid.Item>
+                    <Grid.Item as='dd' pos={{ xStart: 2, xEnd: -1 }}>{category}</Grid.Item>
 
-                    <Grid.Col as='dt' size={6} className='ui-color-black-50'>Points count</Grid.Col>
-                    <Grid.Col as='dd' size={6}>
+                    <Grid.Item as='dt' pos={{ xStart: 1, xEnd: 2 }} className='ui-color-black-50'>Points count</Grid.Item>
+                    <Grid.Item as='dd' pos={{ xStart: 2, xEnd: -1 }}>
                         <Item as='span' className='paths-count'></Item> points
-                    </Grid.Col>
+                    </Grid.Item>
 
-                    <Grid.Col as='dt' size={6} className='ui-color-black-50'>File size</Grid.Col>
-                    <Grid.Col as='dd' size={6}>
+                    <Grid.Item as='dt' pos={{ xStart: 1, xEnd: 2 }} className='ui-color-black-50'>File size</Grid.Item>
+                    <Grid.Item as='dd' pos={{ xStart: 2, xEnd: -1 }}>
                         <Item as='span' className='icon-size'></Item>kb
-                    </Grid.Col>
+                    </Grid.Item>
 
-                    <Grid.Col as='dt' size={6} className='ui-color-black-50'>Canvas size</Grid.Col>
-                    <Grid.Col as='dd' size={6}>
+                    <Grid.Item as='dt' pos={{ xStart: 1, xEnd: 2 }} className='ui-color-black-50'>Canvas size</Grid.Item>
+                    <Grid.Item as='dd' pos={{ xStart: 2, xEnd: -1 }}>
                         <Item as='span' className='icon-canvas'></Item>px
-                    </Grid.Col>
+                    </Grid.Item>
 
-                    <Grid.Col as='dt' size={6} className='ui-color-black-50'>Designed with</Grid.Col>
-                    <Grid.Col as='dd' size={6}>Figma</Grid.Col>
+                    <Grid.Item as='dt' pos={{ xStart: 1, xEnd: 2 }} className='ui-color-black-50'>Designed with</Grid.Item>
+                    <Grid.Item as='dd' pos={{ xStart: 2, xEnd: -1 }}>Figma</Grid.Item>
 
-                    <Grid.Col as='dt' size={6} className='ui-color-black-50'>Optimized wih</Grid.Col>
-                    <Grid.Col as='dd' size={6}>SVGO</Grid.Col>
-                </Grid.Row>
+                    <Grid.Item as='dt' pos={{ xStart: 1, xEnd: 2 }} className='ui-color-black-50'>Optimized wih</Grid.Item>
+                    <Grid.Item as='dd' pos={{ xStart: 2, xEnd: -1 }}>SVGO</Grid.Item>
+                </Grid.Template>
 
                 <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-1st ui-theme-purpleBlue'>
                     <Button noease onClick={(e: any) => togglePoints(e.target)} className='toggle-points ui-fill-dark-100'>
@@ -60,7 +56,7 @@ export default function (props: IconDetailsProps) {
                     </Button>
                 </Button.Wrapper>
 
-            </Grid.Col>
-        </Grid.Static>
+            </Item>
+        </Grid.Template>
     )
 }

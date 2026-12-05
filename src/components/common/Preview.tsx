@@ -32,9 +32,9 @@ export default function (props: PreviewProps) {
         <Item as='div' className={classes}>
             {children}
             {play &&
-                <Button size='sm' className={buttonClasses} onClick={play}>
+                <Button size='sm' gap={5} className={buttonClasses} onClick={play}>
                     <SvgIcon type='js' src={IconPlay} size='xs' />
-                    <Item as='span' className='ui-inline-block'>Play</Item>
+                    Play
                 </Button>
             }
         </Item>

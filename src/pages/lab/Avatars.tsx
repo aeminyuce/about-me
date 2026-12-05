@@ -535,7 +535,7 @@ export default function () {
 
         <Description>{desc?.ref}</Description>
         <Preview>
-            <Item as='span' className='ui-m-25-r ui-inline-block'>
+            <Item as='span' className='ui-m-25-r'>
                 {text?.refPrefix}
             </Item>
             <Avatar.Holder as='span' ease='1st' className='ui-hover-scale-more-1st ui-hover-shadow-1st ui-p-5 ui-circle ui-circle-1st'>

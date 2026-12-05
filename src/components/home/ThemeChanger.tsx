@@ -20,7 +20,7 @@ export default function (props: any) {
     return (
         <Dropdown alignMenu='l'>
             <Button noease className={`ui-p-10-h ${round}`}>
-                <Item as='span' className={`ui-block ui-circle ${theme} ui-fill-dark-100`} />
+                <Item as='span' className={`ui-circle ${theme} ui-fill-dark-100`} />
             </Button>
             <Dropdown.Menu className='ui-round ui-shadow-lg ui-cursor-pointer'>
 

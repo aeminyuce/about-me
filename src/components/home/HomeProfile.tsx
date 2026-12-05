@@ -26,13 +26,13 @@ export default function () {
                 <Heading as='h1' className='ui-font-2xl ui-font-bold'>
                     {general?.fullName}
                 </Heading>
-                <Heading as='h2' className='ui-font-regular ui-m-5-b ui-block'>
+                <Heading as='h2' className='ui-font-regular ui-m-5-b'>
                     {general?.jobTitle}
                 </Heading>
 
                 <Box gap={5} alignItems='l' className='ui-sm-items-c'>
                     <SvgIcon type='js' src={IconMarker} size='sm' />
-                    <Item as='span' className='ui-inline-block'>{api?.home?.aboutMe?.location}</Item>
+                    {api?.home?.aboutMe?.location}
                 </Box>
 
                 <PersonalSkills />

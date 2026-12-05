@@ -10,16 +10,15 @@ export default function IntroImages() {
     const { api } = useStoreContext();
 
     return (
-        <Grid.Row fluid='no' gap='sm' className='images ui-item-c ui-p-30-t ui-m-30-v ui-block-2nd ui-round-2nd ui-shadow-2nd ui-hover-shadow-2nd ui-hover-scale-more-2nd ui-ease-2nd-layout'>
+        <Grid.Template size={{ rows: 4, cols: 7 }} xs={{ rows: 7, cols: 4 }} gap='sm'
+        className='images ui-item-c ui-p-30-t ui-m-30-v ui-round-1st ui-shadow-1st ui-hover-shadow-1st ui-hover-scale-more-1st ui-ease-1st-layout'>
 
             {api?.lab?.intro?.images?.map((item: IntroImagesProps) => (
-                <Grid.Col key={item.img} size={'7x'} sm={3} xs={3}>
-                    <Button noease nostyle href={`https://dribbble.com/shots/${item.url}`} target='_blank'>
-                        <Image lazy fluid='all' src={`lab/aeminyuce-${item.img}`} aspect='landscape' />
-                    </Button>
-                </Grid.Col>
+                <Button key={item.img} noease nostyle href={`https://dribbble.com/shots/${item.url}`} target='_blank'>
+                    <Image lazy fluid='all' src={`lab/aeminyuce-${item.img}`} aspect='landscape' />
+                </Button>
             ))}
 
-        </Grid.Row>
+        </Grid.Template>
     )
 }

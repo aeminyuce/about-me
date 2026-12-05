@@ -88,25 +88,25 @@ export default function () {
         <Preview>
             <Grid.Row className='ui-round-2nd'>
                 <Grid.Col lg={{ size: 5, offset: 1 }} size={12}>
-                    <Item as='b' className='ui-m-5-b ui-inline-block'>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>
                         {`${text?.prev}'${dates?.defined1}'`}
                     </Item>
                     <Calendar className='ui-shadow' data={{ date: dates?.defined1 }} />
                 </Grid.Col>
                 <Grid.Col lg={{ size: 5 }} size={12}>
-                    <Item as='b' className='ui-m-5-b ui-inline-block'>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>
                         {`${text?.next}'${dates?.defined2}'`}
                     </Item>
                     <Calendar className='ui-shadow' data={{ date: dates?.defined2 }} />
                 </Grid.Col>
                 <Grid.Col lg={{ size: 5, offset: 1 }} size={12}>
-                    <Item as='b' className='ui-m-5-b ui-inline-block'>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>
                         {`${text?.month}'${dates?.defined3}'`}
                     </Item>
                     <Calendar className='ui-shadow' data={{ date: dates?.defined3 }} />
                 </Grid.Col>
                 <Grid.Col lg={{ size: 5 }} size={12}>
-                    <Item as='b' className='ui-m-5-b ui-inline-block'>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>
                         {`${text?.yearMonth}'${dates?.defined4}'`}
                     </Item>
                     <Calendar className='ui-shadow' data={{ date: dates?.defined4 }} />

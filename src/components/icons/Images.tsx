@@ -9,13 +9,9 @@ export default function () {
     const info = api?.icons?.info;
 
     return (
-        <Grid.Row fluid='sm' className='iconslist-images ui-item-c ui-m-20-b ui-squircle-2nd ui-shadow-lg-2nd'>
-            <Grid.Col size={6}>
-                <Image fluid='all' fetchPriority='high' src={info?.image1} aspect='square' />
-            </Grid.Col>
-            <Grid.Col size={6}>
-                <Image fluid='all' fetchPriority='high' src={info?.image2} aspect='square' />
-            </Grid.Col>
-        </Grid.Row>
+        <Grid.Template size={{ cols: 2 }} fluid='xs' className='iconslist-images ui-item-c ui-m-20-b ui-squircle-1st ui-shadow-lg-1st'>
+            <Image fluid='all' fetchPriority='high' src={info?.image1} aspect='square' />
+            <Image fluid='all' fetchPriority='high' src={info?.image2} aspect='square' />
+        </Grid.Template>
     )
 }

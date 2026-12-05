@@ -61,7 +61,7 @@ export default function () {
             <Grid.Row vGap='lg' hGap='no'>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineNoGridRoot}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineNoGridRoot}</Item>
                     <LineChart.Holder x={value?.linexDays}>
                         <LineChart.Line>
                             <LineChart.Items y={value?.liney1} />
@@ -71,7 +71,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineRoot}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineRoot}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
                         <LineChart.Line colorIndex={1}>
                             <LineChart.Items y={value?.liney1} />
@@ -81,7 +81,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineGrid}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineGrid}</Item>
                     <LineChart.Holder grids x={value?.linexDays}>
                         <LineChart.Line colorIndex={2}>
                             <LineChart.Items y={value?.liney1} />
@@ -91,7 +91,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineGridRoot}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineGridRoot}</Item>
                     <LineChart.Holder roots grids x={value?.linexDays}>
                         <LineChart.Line colorIndex={3}>
                             <LineChart.Items y={value?.liney1} />
@@ -107,7 +107,7 @@ export default function () {
             <Grid.Row vGap='lg' hGap='no'>
                 <Grid.Col lg={4} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineRows8x20}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineRows8x20}</Item>
                     <LineChart.Holder roots grids x={value?.linexDays} size={{ rows: 10, rowsHeight: 20 }}>
                         <LineChart.Line colorIndex={4}>
                             <LineChart.Items y={value?.liney1} />
@@ -117,7 +117,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={4} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineRows4x50}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineRows4x50}</Item>
                     <LineChart.Holder roots grids x={value?.linexDays} size={{ rows: 4, rowsHeight: 50 }}>
                         <LineChart.Line colorIndex={5}>
                             <LineChart.Items y={value?.liney1} />
@@ -127,7 +127,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={4} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineRows1x200}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineRows1x200}</Item>
                     <LineChart.Holder roots grids x={value?.linexDays} size={{ rows: 1, rowsHeight: 200 }}>
                         <LineChart.Line colorIndex={6}>
                             <LineChart.Items y={value?.liney1} />
@@ -143,7 +143,7 @@ export default function () {
             <Grid.Row vGap='lg' hGap='no'>
                 <Grid.Col lg={4} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.linePrefixSuffix}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.linePrefixSuffix}</Item>
                     <LineChart.Holder roots x={value?.linexDays} prefix='€' suffix='m' size={{ rows: 5, rowsHeight: 40 }}>
                         <LineChart.Line colorIndex={7}>
                             <LineChart.Items y={value?.liney1} />
@@ -153,7 +153,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={4} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineSepDot}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineSepDot}</Item>
                     <LineChart.Holder roots x={value?.linexDays} prefix='$' sep='.' size={{ rows: 5, rowsHeight: 40 }}>
                         <LineChart.Line colorIndex={8}>
                             <LineChart.Items y={value?.lineyDollars} />
@@ -163,7 +163,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={4} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineNeg}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineNeg}</Item>
                     <LineChart.Holder roots x={value?.linexDays} size={{ rows: 5, rowsHeight: 40 }}>
                         <LineChart.Line colorIndex={9}>
                             <LineChart.Items y={value?.lineyNeg} />
@@ -173,7 +173,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={4} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineNegPos}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineNegPos}</Item>
                     <LineChart.Holder roots x={value?.linexDays} size={{ rows: 5, rowsHeight: 40 }}>
                         <LineChart.Line colorIndex={10}>
                             <LineChart.Items y={value?.lineyNegPos} />
@@ -183,7 +183,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={4} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineZeroRep}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineZeroRep}</Item>
                     <LineChart.Holder roots x={value?.linexDays} size={{ rows: 5, rowsHeight: 40 }}>
                         <LineChart.Line>
                             <LineChart.Items y={value?.lineyZeroRep} />
@@ -193,7 +193,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={4} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineZeroAll}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineZeroAll}</Item>
                     <LineChart.Holder roots x={value?.linexDays} size={{ rows: 5, rowsHeight: 40 }}>
                         <LineChart.Line colorIndex={1}>
                             <LineChart.Items y={value?.lineyZeroAll} />
@@ -245,7 +245,7 @@ export default function () {
             <Grid.Row vGap='lg' hGap='no'>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineLines}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineLines}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
                         <LineChart.Line dotted colorIndex={3}>
                             <LineChart.Items y={value?.liney2} />
@@ -261,7 +261,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineCurved}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineCurved}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
                         <LineChart.Line dotted curved colorIndex={3}>
                             <LineChart.Items y={value?.lineyNeg} />
@@ -283,7 +283,7 @@ export default function () {
             <Grid.Row vGap='lg' hGap='no'>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineCircleNo}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineCircleNo}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
                         <LineChart.Line dashed filled curved noCircles>
                             <LineChart.Items y={value?.liney1} />
@@ -299,7 +299,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineNoRepeat}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineNoRepeat}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
                         <LineChart.Line dashed noRepeatedCircles>
                             <LineChart.Items y={value?.lineyRep1} />
@@ -318,7 +318,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineRepeatOnly}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineRepeatOnly}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
                         <LineChart.Line filled onlyRepeatedLines>
                             <LineChart.Items y={value?.lineyRep5} />
@@ -343,7 +343,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineCircleUrl}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineCircleUrl}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
                         <LineChart.Line filled curved>
                             <LineChart.Items y={value?.liney2} url='#' />
@@ -362,7 +362,7 @@ export default function () {
             <Grid.Row vGap='lg' hGap='no'>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineToggle1}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineToggle1}</Item>
                     <LineChart.Holder roots grids infos x={value?.linexDays}>
                         <LineChart.Line filled name={text?.lineInfo1} colorIndex={5}>
                             <LineChart.Items y={value?.liney2} />
@@ -375,7 +375,7 @@ export default function () {
                 </Grid.Col>
                 <Grid.Col lg={6} size={12}>
 
-                    <Item as='b' className='ui-m-5-b ui-nline-block'>{text?.lineToggle2}</Item>
+                    <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineToggle2}</Item>
                     <LineChart.Holder roots grids infos x={value?.linexDays}>
                         <LineChart.Line filled hidden name={text?.lineInfo1} colorIndex={5}>
                             <LineChart.Items y={value?.liney2} />

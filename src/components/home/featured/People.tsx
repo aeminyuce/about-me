@@ -59,7 +59,7 @@ export const People = () => {
                                         </Avatar>
                                     }
 
-                                    <Item as='span' className='ui-font-ellipsis ui-m-3-v ui-block'>{jobTitle}</Item>
+                                    <Item as='span' className='ui-font-ellipsis ui-m-3-v'>{jobTitle}</Item>
                                     <Item as='span' className='ui-color-black-25'>{item.description}</Item>
 
                                     <SvgIcon type='js' src={IconAngleRight} className='ui-listgroup-icon' />

@@ -43,7 +43,7 @@ export default function () {
                                     );
 
                                 case 'postDate':
-                                    return <Item key={name} as='time' className='ui-block'>{item?.data?.text}</Item>;
+                                    return <Item key={name} as='time'>{item?.data?.text}</Item>;
 
                                 case 'postImage':
                                     return (
