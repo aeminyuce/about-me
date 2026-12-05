@@ -10,13 +10,13 @@
         .ui-box { gap: 2px; }
 
         .ui-btn-multi {
-            color: var(--ui-dribbble-mode);
+            color: light-dark(var(--ui-dribbble-color), var(--ui-white));
             min-width: 172px;
             padding: 10px 0;
             gap: 5px;
 
             span {
-                color: var(--ui-black-50-mode);
+                color: light-dark(var(--ui-black-50), var(--ui-white-50));
                 font-size: 13px;
             }
         }
@@ -24,7 +24,8 @@
 
     /* detail */
     .icon-detail {
-        color: var(--ui-dribbble-mode); overflow: visible;
+        color: light-dark(var(--ui-dribbble-color), var(--ui-white));
+        overflow: visible;
 
         circle {
             fill: oklch(100% 0 0);
