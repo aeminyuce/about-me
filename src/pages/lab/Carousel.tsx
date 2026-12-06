@@ -45,91 +45,59 @@ export default function () {
         <Description>{desc?.html}</Description>
         <Preview>
             <Carousel col={1}>
-                <Carousel.Slider>
+                <Carousel.Slider className='ui-ease-slow'>
 
                     <Carousel.Content>
-                        <Grid.Static fluid='lg'>
-                            <Grid.Col size={425} className='ui-p-10'>
-
-                                <Grid.Row fluid='no' gap='xs'>
-                                    <Grid.Col size={6}>
-                                        <Image lazy fluid='all' src={img[14]} aspect='landscape' className='ui-round-l ui-no-round-bl' />
-                                    </Grid.Col>
-                                    <Grid.Col size={6}>
-                                        <Image lazy fluid='all' src={img[10]} aspect='landscape' className='ui-round-r ui-no-round-br' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[7]} aspect='landscape' className='ui-round-l ui-no-round-tl' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[8]} aspect='landscape' className='ui-no-round' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[6]} aspect='landscape' className='ui-round-r ui-no-round-tr' />
-                                    </Grid.Col>
-                                </Grid.Row>
-
-                            </Grid.Col>
-                            <Grid.Row fluid='sm'>
-                                <Grid.Col size={12}>
-
-                                    <Item as='div' className='ui-items-l ui-xs-items-c ui-p-10-t'>
-                                        <Heading as='h3'>{text?.travelTitle}</Heading>
-                                        <Item as='p' className='ui-color-black-50 ui-font-relax ui-m-25-b'>
-                                            {text?.travelText1}
-                                            <Spacer size={10} />
-                                            {text?.travelText1}
-                                        </Item>
-                                        <Button fluid='xs' className='ui-circle'>{text?.more}</Button>
-                                    </Item>
-
-                                </Grid.Col>
-                            </Grid.Row>
-                        </Grid.Static>
+                        <Grid.Template leftSide={500} fluid='lg' className='ui-p-10'>
+                            <Grid.Template size={{ cols: 6 }} gap='xs'>
+                                <Grid.Item pos={{ xStart: 1, xEnd: 4 }}>
+                                    <Image lazy fluid='all' src={img[14]} aspect='landscape' className='ui-round-l ui-no-round-bl' />
+                                </Grid.Item>
+                                <Grid.Item pos={{ xStart: 4, xEnd: -1 }}>
+                                    <Image lazy fluid='all' src={img[10]} aspect='landscape' className='ui-round-r ui-no-round-br' />
+                                </Grid.Item>
+                                <Grid.Item pos={{ xStart: 1, xEnd: 3 }}>
+                                    <Image lazy fluid='all' src={img[7]} aspect='landscape' className='ui-round-l ui-no-round-tl' />
+                                </Grid.Item>
+                                <Grid.Item pos={{ xStart: 3, xEnd: 5 }}>
+                                    <Image lazy fluid='all' src={img[8]} aspect='landscape' className='ui-no-round' />
+                                </Grid.Item>
+                                <Grid.Item pos={{ xStart: 5, xEnd: -1 }}>
+                                    <Image lazy fluid='all' src={img[6]} aspect='landscape' className='ui-round-r ui-no-round-tr' />
+                                </Grid.Item>
+                            </Grid.Template>
+                            <Item as='div' className='ui-p-10-t ui-xs-items-c ui-items-l'>
+                                <Heading as='h3'>{text?.travelTitle}</Heading>
+                                <Item as='p' className='ui-color-black-50 ui-font-relax ui-m-25-b'>
+                                    {text?.travelText1}
+                                    <Spacer size={10} />
+                                    {text?.travelText1}
+                                </Item>
+                                <Button fluid='xs' className='ui-circle'>{text?.more}</Button>
+                            </Item>
+                        </Grid.Template>
                     </Carousel.Content>
 
                     <Carousel.Content>
-                        <Grid.Static fluid='lg'>
-                            <Grid.Col size={425} className='ui-p-10'>
-
-                                <Grid.Row fluid='no' gap='xs'>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[1]} aspect='square' className='ui-round-l ui-no-round-bl' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[2]} aspect='square' className='ui-no-round' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[3]} aspect='square' className='ui-round-rui-no-round-br' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[4]} aspect='square' className='ui-round-l ui-no-round-tl' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[5]} aspect='square' className='ui-no-round' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[6]} aspect='square' className='ui-round-r ui-no-round-tr' />
-                                    </Grid.Col>
-                                </Grid.Row>
-
-                            </Grid.Col>
-                            <Grid.Row fluid='sm'>
-                                <Grid.Col size={12}>
-
-                                    <Item as='div' className='ui-items-l ui-xs-items-c ui-p-10-t'>
-                                        <Heading as='h3'>{text?.friendsTitle}</Heading>
-                                        <Item as='p' className='ui-color-black-50 ui-font-relax ui-m-25-b'>
-                                            {text?.friendsText1}
-                                            <Spacer size={10} />
-                                            {text?.friendsText2}
-                                        </Item>
-                                        <Button fluid='xs' className='ui-circle'>{text?.more}</Button>
-                                    </Item>
-
-                                </Grid.Col>
-                            </Grid.Row>
-                        </Grid.Static>
+                        <Grid.Template leftSide={470} fluid='lg' className='ui-p-10'>
+                            <Grid.Template size={{ cols: 3 }} gap='xs'>
+                                <Image lazy fluid='all' src={img[0]} aspect='square' className='ui-round-l ui-no-round-bl' />
+                                <Image lazy fluid='all' src={img[1]} aspect='square' className='ui-no-round' />
+                                <Image lazy fluid='all' src={img[2]} aspect='square' className='ui-round-r ui-no-round-br' />
+                                <Image lazy fluid='all' src={img[3]} aspect='square' className='ui-round-l ui-no-round-tl' />
+                                <Image lazy fluid='all' src={img[4]} aspect='square' className='ui-no-round' />
+                                <Image lazy fluid='all' src={img[5]} aspect='square' className='ui-round-r ui-no-round-tr' />
+                            </Grid.Template>
+                            <Item as='div' className='ui-p-10-t ui-xs-items-c ui-items-l'>
+                                <Heading as='h3'>{text?.friendsTitle}</Heading>
+                                <Item as='p' className='ui-color-black-50 ui-font-relax ui-m-25-b'>
+                                    {text?.friendsText1}
+                                    <Spacer size={10} />
+                                    {text?.friendsText2}
+                                </Item>
+                                <Button fluid='xs' className='ui-circle'>{text?.more}</Button>
+                            </Item>
+                        </Grid.Template>
                     </Carousel.Content>
 
                 </Carousel.Slider>
@@ -151,92 +119,56 @@ export default function () {
                 <Carousel.Slider className='ui-ease-slow'>
 
                     <Carousel.Content animate={200}>
-                        <Grid.Static fluid='lg'>
-                            <Grid.Col size={425} className='ui-p-10'>
-
-                                <Grid.Row fluid='no' gap='xs' className='ui-ease-2nd-layout ui-ease-2nd-slow ui-ease-2nd-in-out'>
-                                    <Grid.Col size={6}>
-                                        <Image lazy fluid='all' src={img[14]} aspect='landscape' className='ui-round-l ui-no-round-bl ui-bring-back' />
-                                    </Grid.Col>
-                                    <Grid.Col size={6}>
-                                        <Image lazy fluid='all' src={img[10]} aspect='landscape' className='ui-round-r ui-no-round-br ui-bring-front' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[7]} aspect='landscape' className='ui-round-l ui-no-round-tl ui-bring-l' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[8]} aspect='landscape' className='ui-no-round ui-bring-b' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[6]} aspect='landscape' className='ui-round-r ui-no-round-tr ui-bring-r' />
-                                    </Grid.Col>
-                                </Grid.Row>
-
-                            </Grid.Col>
-                            <Grid.Row fluid='sm'>
-                                <Grid.Col size={12}>
-
-                                    <Item as='div' className='ui-bring-r ui-ease-slow'>
-                                        <Item as='div' className='ui-items-l ui-xs-items-c ui-p-10-t'>
-                                            <Heading as='h3'>{text?.travelTitle}</Heading>
-                                            <Item as='p' className='ui-color-black-50 ui-font-relax ui-m-25-b'>
-                                                {text?.travelText1}
-                                                <Spacer size={10} />
-                                                {text?.travelText1}
-                                            </Item>
-                                            <Button fluid='xs' className='ui-circle'>{text?.more}</Button>
-                                        </Item>
-                                    </Item>
-
-                                </Grid.Col>
-                            </Grid.Row>
-                        </Grid.Static>
+                        <Grid.Template leftSide={500} fluid='lg' className='ui-p-10'>
+                            <Grid.Template size={{ cols: 6 }} gap='xs' className='ui-ease-2nd-layout ui-ease-2nd-slow ui-ease-2nd-in-out'>
+                                <Grid.Item pos={{ xStart: 1, xEnd: 4 }}>
+                                    <Image lazy fluid='all' src={img[14]} aspect='landscape' className='ui-round-l ui-no-round-bl ui-bring-back' />
+                                </Grid.Item>
+                                <Grid.Item pos={{ xStart: 4, xEnd: -1 }}>
+                                    <Image lazy fluid='all' src={img[10]} aspect='landscape' className='ui-round-r ui-no-round-br ui-bring-front' />
+                                </Grid.Item>
+                                <Grid.Item pos={{ xStart: 1, xEnd: 3 }}>
+                                    <Image lazy fluid='all' src={img[7]} aspect='landscape' className='ui-round-l ui-no-round-tl ui-bring-l' />
+                                </Grid.Item>
+                                <Grid.Item pos={{ xStart: 3, xEnd: 5 }}>
+                                    <Image lazy fluid='all' src={img[8]} aspect='landscape' className='ui-no-round ui-bring-b' />
+                                </Grid.Item>
+                                <Grid.Item pos={{ xStart: 5, xEnd: -1 }}>
+                                    <Image lazy fluid='all' src={img[6]} aspect='landscape' className='ui-round-r ui-no-round-tr ui-bring-r' />
+                                </Grid.Item>
+                            </Grid.Template>
+                            <Item as='div' className='ui-p-10-t ui-xs-items-c ui-items-l ui-ease-slow ui-bring-r'>
+                                <Heading as='h3'>{text?.travelTitle}</Heading>
+                                <Item as='p' className='ui-color-black-50 ui-font-relax ui-m-25-b'>
+                                    {text?.travelText1}
+                                    <Spacer size={10} />
+                                    {text?.travelText1}
+                                </Item>
+                                <Button fluid='xs' className='ui-circle'>{text?.more}</Button>
+                            </Item>
+                        </Grid.Template>
                     </Carousel.Content>
 
                     <Carousel.Content animate={200}>
-                        <Grid.Static fluid='lg'>
-                            <Grid.Col size={425} className='ui-p-10'>
-
-                                <Grid.Row fluid='no' gap='xs' className='ui-ease-2nd-layout ui-ease-2nd-slow ui-ease-2nd-in-out'>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[1]} aspect='square' className='ui-round-l ui-no-round-bl ui-bring-back' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[2]} aspect='square' className='ui-no-round ui-bring-front' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[3]} aspect='square' className='ui-round-r ui-no-round-br ui-bring-back' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[4]} aspect='square' className='ui-round-l ui-no-round-tl ui-bring-front' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[5]} aspect='square' className='ui-no-round ui-bring-back' />
-                                    </Grid.Col>
-                                    <Grid.Col size={4}>
-                                        <Image lazy fluid='all' src={img[6]} aspect='square' className='ui-round-r ui-no-round-tr ui-bring-front' />
-                                    </Grid.Col>
-                                </Grid.Row>
-
-                            </Grid.Col>
-                            <Grid.Row fluid='sm'>
-                                <Grid.Col size={12}>
-
-                                    <Item as='div' className='ui-bring-r ui-ease-slow'>
-                                        <Item as='div' className='ui-items-l ui-xs-items-c ui-p-10-t'>
-                                            <Heading as='h3'>{text?.friendsTitle}</Heading>
-                                            <Item as='div' className='ui-color-black-50 ui-font-relax ui-m-25-b'>
-                                                {text?.friendsText1}
-                                                <Spacer size={10} />
-                                                {text?.friendsText2}
-                                            </Item>
-                                            <Button fluid='xs' className='ui-circle'>{text?.more}</Button>
-                                        </Item>
-                                    </Item>
-
-                                </Grid.Col>
-                            </Grid.Row>
-                        </Grid.Static>
+                        <Grid.Template leftSide={470} fluid='lg' className='ui-p-10'>
+                            <Grid.Template size={{ cols: 3 }} gap='xs' className='ui-ease-1st-layout ui-ease-1st-slow ui-ease-1st-in-out'>
+                                <Image lazy fluid='all' src={img[0]} aspect='square' className='ui-round-l ui-no-round-bl ui-bring-back' />
+                                <Image lazy fluid='all' src={img[1]} aspect='square' className='ui-no-round ui-bring-front' />
+                                <Image lazy fluid='all' src={img[2]} aspect='square' className='ui-round-r ui-no-round-br ui-bring-back' />
+                                <Image lazy fluid='all' src={img[3]} aspect='square' className='ui-round-l ui-no-round-tl ui-bring-front' />
+                                <Image lazy fluid='all' src={img[4]} aspect='square' className='ui-no-round ui-bring-back' />
+                                <Image lazy fluid='all' src={img[5]} aspect='square' className='ui-round-r ui-no-round-tr ui-bring-front' />
+                            </Grid.Template>
+                            <Item as='div' className='ui-p-10-t ui-xs-items-c ui-items-l ui-ease-slow ui-bring-r'>
+                                <Heading as='h3'>{text?.friendsTitle}</Heading>
+                                <Item as='div' className='ui-color-black-50 ui-font-relax ui-m-25-b'>
+                                    {text?.friendsText1}
+                                    <Spacer size={10} />
+                                    {text?.friendsText2}
+                                </Item>
+                                <Button fluid='xs' className='ui-circle'>{text?.more}</Button>
+                            </Item>
+                        </Grid.Template>
                     </Carousel.Content>
 
                 </Carousel.Slider>

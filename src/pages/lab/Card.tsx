@@ -57,32 +57,28 @@ export default function () {
 
         <Description>{desc?.examples}</Description>
         <Preview>
-            <Grid.Static fluid='lg'>
-                <Grid.Row>
-                    <Grid.Col size={12}>
-                        <Card className='ui-round ui-shadow-lg'>
-                            <Card.Side className='ui-p-30'>
-                                <Heading as='h2'>{text?.forestTitle}</Heading>
-                                <Item as='p' className='ui-font-lg ui-font-light ui-font-relax'>{text?.forest}</Item>
-                            </Card.Side>
-                            <Card.Side className='ui-set-relative ui-theme-greenYellow'>
-                                <Image lazy fluid='all' src={img[0]} aspect='landscape' className='ui-round-b' />
-                                <Item as='div' className='ui-p-20 ui-round-more ui-set-absolute ui-set-c ui-fill-light-100 ui-bg-blur'>
-                                    <Item as='p' className='ui-color-white ui-font-lg ui-m-15-b'>
-                                        <SvgIcon type='js' src={IconTrees} size='xl' />
-                                        <Spacer size={5} />
-                                        {text?.forestImg}
-                                    </Item>
-                                    <Button fluid='sm' className='ui-round ui-fill-dark-100'>
-                                        {text?.forestMore}
-                                    </Button>
-                                </Item>
-                            </Card.Side>
-                        </Card>
-                    </Grid.Col>
-                </Grid.Row>
+            <Grid.Template rightSide={420} fluid='lg'>
+                <Card className='ui-round ui-shadow-lg'>
+                    <Card.Side className='ui-p-30'>
+                        <Heading as='h2'>{text?.forestTitle}</Heading>
+                        <Item as='p' className='ui-font-lg ui-font-light ui-font-relax'>{text?.forest}</Item>
+                    </Card.Side>
+                    <Card.Side className='ui-set-relative ui-theme-greenYellow'>
+                        <Image lazy fluid='all' src={img[0]} aspect='landscape' className='ui-round-b' />
+                        <Item as='div' className='ui-p-20 ui-round-more ui-set-absolute ui-set-c ui-fill-light-100 ui-bg-blur'>
+                            <Item as='p' className='ui-color-white ui-font-lg ui-m-15-b'>
+                                <SvgIcon type='js' src={IconTrees} size='xl' />
+                                <Spacer size={5} />
+                                {text?.forestImg}
+                            </Item>
+                            <Button fluid='sm' className='ui-round ui-fill-dark-100'>
+                                {text?.forestMore}
+                            </Button>
+                        </Item>
+                    </Card.Side>
+                </Card>
 
-                <Grid.Col size={420} className='ui-p-10 ui-round-1st ui-shadow-lg-1st ui-theme-orangeRed'>
+                <Item as='div' className='ui-round-1st ui-shadow-lg-1st ui-theme-orangeRed'>
                     <Card className='ui-items-l'>
                         <Card.Side className='ui-set-relative'>
                             <Box as='span' gap={10} className='ui-color-white ui-p-10-v ui-p-20-h ui-m-20 ui-round ui-set-absolute ui-set-b ui-fill-light-200 ui-bg-blur'>
@@ -152,8 +148,8 @@ export default function () {
                             </Button.Wrapper>
                         </Card.Side>
                     </Card>
-                </Grid.Col>
-            </Grid.Static>
+                </Item>
+            </Grid.Template>
         </Preview>
 
         <CodePanel type='react' id='examples'>
@@ -171,8 +167,8 @@ export default function () {
 
         <Description>{desc?.sides}</Description>
         <Preview>
-            <Grid.Row className='ui-items-l ui-round-2nd ui-shadow-2nd'>
-                <Grid.Col lg={3} size={6}>
+            <Grid.Template lg={{ cols: 4 }}size={{ cols: 2 }} fluid='sm' className='ui-items-l ui-round-2nd ui-shadow-2nd'>
+                <Grid.Item>
                     <Card className='ui-theme-yellowOrange'>
                         <Card.Side className='ui-p-15 ui-border-b ui-border-soft'>
                             <Box alignItems='l' gap={10}>
@@ -198,8 +194,9 @@ export default function () {
                             </Button>
                         </Card.Side>
                     </Card>
-                </Grid.Col>
-                <Grid.Col lg={3} size={6}>
+                </Grid.Item>
+
+                <Grid.Item>
                     <Card>
                         <Card.Side className='ui-p-15 ui-round-t ui-theme-yellowOrange ui-fill-light-100 ui-text'>
                             <Box alignItems='l' gap={10}>
@@ -223,8 +220,9 @@ export default function () {
                             <Button nostyle href='#' className='ui-link ui-font-underline'>{text?.ticketUrl}</Button>
                         </Card.Side>
                     </Card>
-                </Grid.Col>
-                <Grid.Col lg={3} size={6}>
+                </Grid.Item>
+
+                <Grid.Item>
                     <Card className='ui-theme-gray'>
                         <Card.Side className='ui-p-15'>
                             <Heading as='h4'>{text?.ticketTitle1}</Heading>
@@ -242,8 +240,9 @@ export default function () {
                             <Button nostyle href='#' className='ui-link ui-font-underline'>{text?.ticketUrl}</Button>
                         </Card.Side>
                     </Card>
-                </Grid.Col>
-                <Grid.Col lg={3} size={6}>
+                </Grid.Item>
+
+                <Grid.Item>
                     <Card>
                         <Card.Side className='ui-p-15'>
                             <Heading as='h4' className='ui-theme-yellowOrange ui-text'>{text?.ticketTitle1}</Heading>
@@ -261,8 +260,8 @@ export default function () {
                             <Button nostyle href='#' className='ui-link ui-font-underline'>{text?.ticketUrl}</Button>
                         </Card.Side>
                     </Card>
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <CodePanel type='react' id='sides'>
@@ -286,56 +285,44 @@ export default function () {
 
         <Description>{desc?.grids}</Description>
         <Preview>
-            <Grid.Row className='ui-round-2nd ui-shadow-lg-2nd'>
-                <Grid.Col lg={6} size={12}>
+            <Grid.Template size={{ cols: 2 }} fluid='lg' className='ui-round-1st ui-shadow-lg-1st'>
 
-                    <Card className='ui-items-l'>
-                        <Card.Side className='ui-p-15 ui-border-b ui-border-soft'>
-                            <Heading as='h4'>{text?.week}</Heading>
-                        </Card.Side>
-                        <Card.Side>
-                            <Grid.Static fluid='sm'>
-                                <Grid.Col size={196} className='ui-no-p'>
-                                    <Image lazy fluid='all' src={img[2]} aspect='portrait' className='ui-hide-sm ui-round-l ui-no-round-tl' />
-                                    <Image lazy fluid='all' src={img[2]} aspect='landscape' className='ui-shown-sm' />
-                                </Grid.Col>
-                                <Grid.Row gap='lg'>
-                                    <Grid.Col size={12}>
-                                        <Heading as='h3'>{text?.museumTitle}</Heading>
-                                        <Item as='p' className='ui-font-relax ui-m-20-b'>{text?.museum}</Item>
-                                        <Button.Wrapper gap={5} ease='1st' alignItems='l' className='ui-circle-1st'>
-                                            <Button noease as='span' size='xs' className='ui-p-10-h'>{text?.museumHash1}</Button>
-                                            <Button noease as='span' size='xs' className='ui-p-10-h'>{text?.museumHash2}</Button>
-                                        </Button.Wrapper>
-                                    </Grid.Col>
-                                </Grid.Row>
-                            </Grid.Static>
-                        </Card.Side>
-                    </Card>
+                <Card className='ui-items-l'>
+                    <Card.Side className='ui-p-15 ui-border-b ui-border-soft'>
+                        <Heading as='h4'>{text?.week}</Heading>
+                    </Card.Side>
+                    <Card.Side>
+                        <Grid.Template leftSide={196} fluid='sm' gap='no'>
+                            <Grid.Item>
+                                <Image lazy fluid='all' src={img[2]} aspect='portrait' className='ui-hide-sm ui-round-l ui-no-round-tl' />
+                                <Image lazy fluid='all' src={img[2]} aspect='landscape' className='ui-shown-sm' />
+                            </Grid.Item>
+                            <Grid.Item className='ui-p-20'>
+                                <Heading as='h3'>{text?.museumTitle}</Heading>
+                                <Item as='p' className='ui-font-relax ui-m-20-b'>{text?.museum}</Item>
+                                <Button.Wrapper gap={5} ease='1st' alignItems='l' className='ui-circle-1st'>
+                                    <Button noease as='span' size='xs' className='ui-p-10-h'>{text?.museumHash1}</Button>
+                                    <Button noease as='span' size='xs' className='ui-p-10-h'>{text?.museumHash2}</Button>
+                                </Button.Wrapper>
+                            </Grid.Item>
+                        </Grid.Template>
+                    </Card.Side>
+                </Card>
 
-                </Grid.Col>
-                <Grid.Col lg={6} size={12}>
+                <Card>
+                    <Grid.Template size={{ cols: 3 }} gap='xxs'>
+                        <Image lazy fluid='all' src={img[3]} aspect='square' className='ui-round-l ui-no-round-bl' />
+                        <Image lazy fluid='all' src={img[4]} aspect='square' className='ui-no-round' />
+                        <Image lazy fluid='all' src={img[5]} aspect='square' className='ui-round-r ui-no-round-br' />
+                    </Grid.Template>
 
-                    <Card>
-                        <Grid.Row fluid='no' gap='xxs'>
-                            <Grid.Col size={4}>
-                                <Image lazy fluid='all' src={img[3]} aspect='square' className='ui-round-l ui-no-round-bl' />
-                            </Grid.Col>
-                            <Grid.Col size={4}>
-                                <Image lazy fluid='all' src={img[4]} aspect='square' className='ui-no-round' />
-                            </Grid.Col>
-                            <Grid.Col size={4}>
-                                <Image lazy fluid='all' src={img[5]} aspect='square' className='ui-round-r ui-no-round-br' />
-                            </Grid.Col>
-                        </Grid.Row>
-                        <Grid.Row fluid='sm' gap='lg' className='ui-color-black-50 ui-font-relax'>
-                            <Grid.Col size={6}>{text?.travel1}</Grid.Col>
-                            <Grid.Col size={6} className='ui-sm-no-p-t'>{text?.travel2}</Grid.Col>
-                        </Grid.Row>
-                    </Card>
+                    <Grid.Template size={{ cols: 2 }} fluid='sm' gap='no' className='ui-color-black-50 ui-font-relax'>
+                        <Grid.Item className='ui-p-20'>{text?.travel1}</Grid.Item>
+                        <Grid.Item className='ui-p-20 ui-sm-no-p-t'>{text?.travel2}</Grid.Item>
+                    </Grid.Template>
+                </Card>
 
-                </Grid.Col>
-            </Grid.Row>
+            </Grid.Template>
         </Preview>
 
         <CodePanel type='react' id='grids'>
@@ -344,10 +331,10 @@ export default function () {
         <Heading as='h4'>Card Title</Heading>
     </Card.Side>
     <Card.Side>
-        <Grid.Row>
-            <Grid.Col size={4}>Content</Grid.Col>
-            <Grid.Col size={8}>Content</Grid.Col>
-        </Grid.Row>
+        <Grid.Teamplate size={{ cols: 2 }} fluid='md'>
+            <Grid.Item>Content</Grid.Item>
+            <Grid.Item>Content</Grid.Item>
+        </Grid.Teamplate>
     </Card.Side>
 </Card>`}
         </CodePanel>
@@ -396,14 +383,12 @@ export default function () {
 
         <CodePanel type='react' id='alerts'>
 {`<Card closable>
-    <Grid.Row>
-        <Grid.Col size={2}>
+    <Grid.Template>
+        <Box as='span' gap={25} className='ui-p-25'>
             <SvgIcon type='js' src={IconAlert} />
-        </Grid.Col>
-        <Grid.Col size={10}>
             Alert Message
-        </Grid.Col>
-    </Grid.Row>
+        </Box>
+    </Grid.Template>
 </Card>
 
 // closable         : adds close button`}
@@ -420,8 +405,8 @@ export default function () {
 
         <Description>{desc?.messages}</Description>
         <Preview>
-            <Grid.Row className='ui-items-l ui-round-2nd'>
-                <Grid.Col size={6} className='ui-shadow-1st'>
+            <Grid.Template size={{ cols: 2 }} fluid='md' className='ui-items-l ui-round-2nd'>
+                <Grid.Item className='ui-shadow-1st'>
 
                     <Card closable type='success' className='ui-p-15'>
                         <Heading as='h4'>{text?.successTitle}</Heading>
@@ -438,8 +423,8 @@ export default function () {
                         <Item as='p' className='ui-color-white-50 ui-font-relax'>{text?.danger}</Item>
                     </Card>
 
-                </Grid.Col>
-                <Grid.Col size={6}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Card closable type='success' className='ui-p-15 ui-theme-green ui-fill-light-100'>
                         <Heading as='h4' className='ui-m-10-b'>{text?.successTitle}</Heading>
@@ -456,8 +441,8 @@ export default function () {
                         <Item as='p' className='ui-color-white-50 ui-font-relax'>{text?.danger}</Item>
                     </Card>
 
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <CodePanel type='react' id='messages'>

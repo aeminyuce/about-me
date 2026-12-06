@@ -3,7 +3,6 @@ import Button from '@ui/Button';
 import Box from '@ui/Box';
 import Card from '@ui/Card';
 import Dropdown from '@ui/Dropdown';
-import Grid from '@ui/Grid';
 import Heading from '@ui/Heading';
 import Item from '@ui/Item';
 import LineChart from '@ui/LineChart';
