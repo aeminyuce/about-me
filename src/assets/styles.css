@@ -43,6 +43,9 @@
         .bg-bubbles {
             span { opacity: .145; }
         }
+
+        /* description */
+        .description { max-width: 100ch; }
     }
     @media (768 < width < 960px) {
         /* bg */
