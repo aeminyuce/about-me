@@ -2,7 +2,6 @@ import Item from '@ui/Item';
 
 // misc
 import { useStoreContext } from '@stores/StoreContext';
-import type { ThemeListProps } from '@models/Home';
 
 export default function () {
     const { themeA, themeB } = useStoreContext();
