@@ -1,7 +1,6 @@
 import Box from '@ui/Box';
 import Grid from '@ui/Grid';
 import Heading from '@ui/Heading';
-import Item from '@ui/Item';
 import SvgIcon from '@ui/SvgIcon';
 
 // misc
@@ -22,7 +21,7 @@ export default function () {
             <Grid.Item pos={{ xStart: 1, xEnd: 5 }} md={{ xEnd: 3 }} className='ui-items-r ui-sm-items-c'>
                 <MyAvatar />
             </Grid.Item>
-            <Grid.Item pos={{ xStart: 5, xEnd: -1 }} md={{ xStart: 3 }} className='ui-sm-items-c'>
+            <Grid.Item pos={{ xStart: 5, xEnd: 9 }} md={{ xStart: 3 }} className='ui-sm-items-c'>
                 <Heading as='h1' className='ui-font-2xl ui-font-bold'>
                     {general?.fullName}
                 </Heading>

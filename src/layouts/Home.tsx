@@ -25,26 +25,22 @@ export default function () {
 
         {/* main */}
         <Grid.Container as='main' aria-label='Main site content' noGutter='all'>
-            {!home ?
-                <HomeSkeleton />
-                :
-                <>
-                <Grid.Container as='div' fixed='wide'>
 
-                    {/* about me */}
-                    {home?.aboutMe &&
-                        <>
-                        <HomeProfile />
-                        <MyFocus />
-                        </>
-                    }
+            <HomeSkeleton />
+            <Grid.Container as='div' fixed='wide'>
 
-                </Grid.Container>
+                {/* about me */}
+                {home?.aboutMe &&
+                    <>
+                    <HomeProfile />
+                    <MyFocus />
+                    </>
+                }
 
-                {/* nav */}
-                {home?.nav && <HomeNav />}
-                </>
-            }
+            </Grid.Container>
+
+            {/* nav */}
+            {home?.nav && <HomeNav />}
 
             <Grid.Container as='div' fixed='wide'>
 
