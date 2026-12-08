@@ -50,8 +50,8 @@ export default function () {
 
         <Description>{desc?.lineGrids}</Description>
         <Preview>
-            <Grid.Row vGap='lg' hGap='no'>
-                <Grid.Col lg={6} size={12}>
+            <Grid.Template size={{ cols: 2 }} vGap='lg' hGap='no' fluid='lg'>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineNoGridRoot}</Item>
                     <LineChart.Holder x={value?.linexDays}>
@@ -60,8 +60,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={6} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineRoot}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
@@ -70,8 +70,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={6} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineGrid}</Item>
                     <LineChart.Holder grids x={value?.linexDays}>
@@ -80,8 +80,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={6} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineGridRoot}</Item>
                     <LineChart.Holder roots grids x={value?.linexDays}>
@@ -90,14 +90,14 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.lineRows}</Description>
         <Preview>
-            <Grid.Row vGap='lg' hGap='no'>
-                <Grid.Col lg={4} size={12}>
+            <Grid.Template lg={{ cols: 3 }} vGap='lg' hGap='no'>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineRows8x20}</Item>
                     <LineChart.Holder roots grids x={value?.linexDays} size={{ rows: 10, rowsHeight: 20 }}>
@@ -106,8 +106,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={4} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineRows4x50}</Item>
                     <LineChart.Holder roots grids x={value?.linexDays} size={{ rows: 4, rowsHeight: 50 }}>
@@ -116,8 +116,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={4} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineRows1x200}</Item>
                     <LineChart.Holder roots grids x={value?.linexDays} size={{ rows: 1, rowsHeight: 200 }}>
@@ -126,14 +126,14 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.lineVariants}</Description>
         <Preview>
-            <Grid.Row vGap='lg' hGap='no'>
-                <Grid.Col lg={4} size={12}>
+            <Grid.Template lg={{ cols: 3 }} vGap='lg' hGap='no'>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.linePrefixSuffix}</Item>
                     <LineChart.Holder roots x={value?.linexDays} prefix='€' suffix='m' size={{ rows: 5, rowsHeight: 40 }}>
@@ -142,8 +142,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={4} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineSepDot}</Item>
                     <LineChart.Holder roots x={value?.linexDays} prefix='$' sep='.' size={{ rows: 5, rowsHeight: 40 }}>
@@ -152,8 +152,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={4} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineNeg}</Item>
                     <LineChart.Holder roots x={value?.linexDays} size={{ rows: 5, rowsHeight: 40 }}>
@@ -162,8 +162,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={4} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineNegPos}</Item>
                     <LineChart.Holder roots x={value?.linexDays} size={{ rows: 5, rowsHeight: 40 }}>
@@ -172,8 +172,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={4} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineZeroRep}</Item>
                     <LineChart.Holder roots x={value?.linexDays} size={{ rows: 5, rowsHeight: 40 }}>
@@ -182,8 +182,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={4} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineZeroAll}</Item>
                     <LineChart.Holder roots x={value?.linexDays} size={{ rows: 5, rowsHeight: 40 }}>
@@ -192,14 +192,14 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.lineMulti}</Description>
         <Preview>
-            <Grid.Row vGap='lg' hGap='no'>
-                <Grid.Col lg={6} size={12}>
+            <Grid.Template lg={{ cols: 2 }} vGap='lg' hGap='no'>
+                <Grid.Item>
 
                     <LineChart.Holder roots x={value?.linexDays}>
                         <LineChart.Line>
@@ -213,8 +213,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={6} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <LineChart.Holder roots x={value?.linexDays}>
                         <LineChart.Line>
@@ -228,14 +228,14 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.lineTypes}</Description>
         <Preview>
-            <Grid.Row vGap='lg' hGap='no'>
-                <Grid.Col lg={6} size={12}>
+            <Grid.Template lg={{ cols: 2 }} vGap='lg' hGap='no'>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineLines}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
@@ -250,8 +250,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={6} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineCurved}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
@@ -266,14 +266,14 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.lineCircles}</Description>
         <Preview>
-            <Grid.Row vGap='lg' hGap='no'>
-                <Grid.Col lg={6} size={12}>
+            <Grid.Template lg={{ cols: 2 }} vGap='lg' hGap='no'>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineCircleNo}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
@@ -288,8 +288,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={6} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineNoRepeat}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
@@ -307,8 +307,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={6} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineRepeatOnly}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
@@ -332,8 +332,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={6} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineCircleUrl}</Item>
                     <LineChart.Holder roots x={value?.linexDays}>
@@ -345,14 +345,14 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.lineInfos}</Description>
         <Preview>
-            <Grid.Row vGap='lg' hGap='no'>
-                <Grid.Col lg={6} size={12}>
+            <Grid.Template lg={{ cols: 2 }} vGap='lg' hGap='no'>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineToggle1}</Item>
                     <LineChart.Holder roots grids infos x={value?.linexDays}>
@@ -364,8 +364,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-                <Grid.Col lg={6} size={12}>
+                </Grid.Item>
+                <Grid.Item>
 
                     <Item as='div' className='ui-color-black-50 ui-m-15-b'>{text?.lineToggle2}</Item>
                     <LineChart.Holder roots grids infos x={value?.linexDays}>
@@ -377,8 +377,8 @@ export default function () {
                         </LineChart.Line>
                     </LineChart.Holder>
 
-                </Grid.Col>
-            </Grid.Row>
+                </Grid.Item>
+            </Grid.Template>
         </Preview>
 
         <Description>{desc?.lineStepping}</Description>
