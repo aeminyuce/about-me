@@ -3,7 +3,7 @@ import { RouterProvider } from 'react-router';
 
 // shared assets
 import '@css/ui.css';
-import '@js/ui.js';
+import '@js/ui.ts';
 
 // styles
 import '@assets/styles.css';
