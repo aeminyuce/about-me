@@ -167,100 +167,92 @@ export default function () {
 
         <Description>{desc?.sides}</Description>
         <Preview>
-            <Grid.Template lg={{ cols: 4 }}size={{ cols: 2 }} fluid='sm' className='ui-items-l ui-round-2nd ui-shadow-2nd'>
-                <Grid.Item>
-                    <Card className='ui-theme-yellowOrange'>
-                        <Card.Side className='ui-p-15 ui-border-b ui-border-soft'>
-                            <Box alignItems='l' gap={10}>
-                                <SvgIcon type='js' src={IconTicket} className='ui-text' />
-                                <Heading as='h4'>{text?.ticketTitle1}</Heading>
-                            </Box>
-                        </Card.Side>
-                        <Card.Side className='ui-p-15'>
-                            {text?.ticket1}
-                        </Card.Side>
-                        <Card.Side className='ui-p-15 ui-border-v ui-border-soft'>
-                            <Box alignItems='l' gap={10}>
-                                <SvgIcon type='js' src={IconStore} className='ui-text' />
-                                <Heading as='h4'>{text?.ticketTitle2}</Heading>
-                            </Box>
-                        </Card.Side>
-                        <Card.Side className='ui-p-15'>
-                            {text?.ticket2}
-                        </Card.Side>
-                        <Card.Side className='ui-p-15 ui-border-t ui-border-soft'>
-                            <Button fullWidth className='ui-round ui-fill-dark-100'>
-                                {text?.ticketUrl}
-                            </Button>
-                        </Card.Side>
-                    </Card>
-                </Grid.Item>
-
-                <Grid.Item>
-                    <Card>
-                        <Card.Side className='ui-p-15 ui-round-t ui-theme-yellowOrange ui-fill-light-100 ui-text'>
-                            <Box alignItems='l' gap={10}>
-                                <SvgIcon type='js' src={IconTicket} />
-                                <Heading as='h4'>{text?.ticketTitle1}</Heading>
-                            </Box>
-                        </Card.Side>
-                        <Card.Side className='ui-p-15'>
-                            {text?.ticket1}
-                        </Card.Side>
-                        <Card.Side className='ui-p-15 ui-theme-yellowOrange ui-fill-light-100 ui-text'>
-                            <Box alignItems='l' gap={10}>
-                                <SvgIcon type='js' src={IconStore} />
-                                <Heading as='h4'>{text?.ticketTitle2}</Heading>
-                            </Box>
-                        </Card.Side>
-                        <Card.Side className='ui-p-15'>
-                            {text?.ticket2}
-                        </Card.Side>
-                        <Card.Side className='ui-items-c ui-p-15 ui-theme-gray ui-fill-light-100'>
-                            <Button nostyle href='#' className='ui-link ui-font-underline'>{text?.ticketUrl}</Button>
-                        </Card.Side>
-                    </Card>
-                </Grid.Item>
-
-                <Grid.Item>
-                    <Card className='ui-theme-gray'>
-                        <Card.Side className='ui-p-15'>
+            <Grid.Template lg={{ cols: 4 }}size={{ cols: 2 }} vAlignItems='t' fluid='sm' className='ui-items-l ui-round-1st ui-shadow-1st'>
+                <Card className='ui-theme-yellowOrange'>
+                    <Card.Side className='ui-p-15 ui-border-b ui-border-soft'>
+                        <Box alignItems='l' gap={10}>
+                            <SvgIcon type='js' src={IconTicket} className='ui-text' />
                             <Heading as='h4'>{text?.ticketTitle1}</Heading>
-                        </Card.Side>
-                        <Card.Side className='ui-p-15 ui-fill-light-100'>
-                            {text?.ticket1}
-                        </Card.Side>
-                        <Card.Side className='ui-p-15'>
+                        </Box>
+                    </Card.Side>
+                    <Card.Side className='ui-p-15'>
+                        {text?.ticket1}
+                    </Card.Side>
+                    <Card.Side className='ui-p-15 ui-border-v ui-border-soft'>
+                        <Box alignItems='l' gap={10}>
+                            <SvgIcon type='js' src={IconStore} className='ui-text' />
                             <Heading as='h4'>{text?.ticketTitle2}</Heading>
-                        </Card.Side>
-                        <Card.Side className='ui-p-15 ui-fill-light-100'>
-                            {text?.ticket2}
-                        </Card.Side>
-                        <Card.Side className='ui-items-c ui-p-15'>
-                            <Button nostyle href='#' className='ui-link ui-font-underline'>{text?.ticketUrl}</Button>
-                        </Card.Side>
-                    </Card>
-                </Grid.Item>
+                        </Box>
+                    </Card.Side>
+                    <Card.Side className='ui-p-15'>
+                        {text?.ticket2}
+                    </Card.Side>
+                    <Card.Side className='ui-p-15 ui-border-t ui-border-soft'>
+                        <Button fullWidth className='ui-round ui-fill-dark-100'>
+                            {text?.ticketUrl}
+                        </Button>
+                    </Card.Side>
+                </Card>
 
-                <Grid.Item>
-                    <Card>
-                        <Card.Side className='ui-p-15'>
-                            <Heading as='h4' className='ui-theme-yellowOrange ui-text'>{text?.ticketTitle1}</Heading>
-                        </Card.Side>
-                        <Card.Side className='ui-p-15-h'>
-                            {text?.ticket1}
-                        </Card.Side>
-                        <Card.Side className='ui-p-15'>
-                            <Heading as='h4' className='ui-theme-yellowOrange ui-text'>{text?.ticketTitle2}</Heading>
-                        </Card.Side>
-                        <Card.Side className='ui-p-15-h'>
-                            {text?.ticket2}
-                        </Card.Side>
-                        <Card.Side className='ui-items-c ui-p-15'>
-                            <Button nostyle href='#' className='ui-link ui-font-underline'>{text?.ticketUrl}</Button>
-                        </Card.Side>
-                    </Card>
-                </Grid.Item>
+                <Card>
+                    <Card.Side className='ui-p-15 ui-round-t ui-theme-yellowOrange ui-fill-light-100 ui-text'>
+                        <Box alignItems='l' gap={10}>
+                            <SvgIcon type='js' src={IconTicket} />
+                            <Heading as='h4'>{text?.ticketTitle1}</Heading>
+                        </Box>
+                    </Card.Side>
+                    <Card.Side className='ui-p-15'>
+                        {text?.ticket1}
+                    </Card.Side>
+                    <Card.Side className='ui-p-15 ui-theme-yellowOrange ui-fill-light-100 ui-text'>
+                        <Box alignItems='l' gap={10}>
+                            <SvgIcon type='js' src={IconStore} />
+                            <Heading as='h4'>{text?.ticketTitle2}</Heading>
+                        </Box>
+                    </Card.Side>
+                    <Card.Side className='ui-p-15'>
+                        {text?.ticket2}
+                    </Card.Side>
+                    <Card.Side className='ui-items-c ui-p-15 ui-theme-gray ui-fill-light-100'>
+                        <Button nostyle href='#' className='ui-link ui-font-underline'>{text?.ticketUrl}</Button>
+                    </Card.Side>
+                </Card>
+
+                <Card className='ui-theme-gray'>
+                    <Card.Side className='ui-p-15'>
+                        <Heading as='h4'>{text?.ticketTitle1}</Heading>
+                    </Card.Side>
+                    <Card.Side className='ui-p-15 ui-fill-light-100'>
+                        {text?.ticket1}
+                    </Card.Side>
+                    <Card.Side className='ui-p-15'>
+                        <Heading as='h4'>{text?.ticketTitle2}</Heading>
+                    </Card.Side>
+                    <Card.Side className='ui-p-15 ui-fill-light-100'>
+                        {text?.ticket2}
+                    </Card.Side>
+                    <Card.Side className='ui-items-c ui-p-15'>
+                        <Button nostyle href='#' className='ui-link ui-font-underline'>{text?.ticketUrl}</Button>
+                    </Card.Side>
+                </Card>
+
+                <Card>
+                    <Card.Side className='ui-p-15'>
+                        <Heading as='h4' className='ui-theme-yellowOrange ui-text'>{text?.ticketTitle1}</Heading>
+                    </Card.Side>
+                    <Card.Side className='ui-p-15-h'>
+                        {text?.ticket1}
+                    </Card.Side>
+                    <Card.Side className='ui-p-15'>
+                        <Heading as='h4' className='ui-theme-yellowOrange ui-text'>{text?.ticketTitle2}</Heading>
+                    </Card.Side>
+                    <Card.Side className='ui-p-15-h'>
+                        {text?.ticket2}
+                    </Card.Side>
+                    <Card.Side className='ui-items-c ui-p-15'>
+                        <Button nostyle href='#' className='ui-link ui-font-underline'>{text?.ticketUrl}</Button>
+                    </Card.Side>
+                </Card>
             </Grid.Template>
         </Preview>
 

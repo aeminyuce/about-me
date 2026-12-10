@@ -17,8 +17,8 @@ export default function () {
     const menu = api?.lab?.menu;
 
     return (
-        <Card className='ui-color-black-50 ui-font-md ui-p-15 ui-round ui-shadow ui-hide-md'>
-            <Item as='nav' aria-label='Lab page navigation' className='ui-set-sticky'>
+        <Card className='ui-color-black-50 ui-font-md ui-p-15 ui-round ui-shadow ui-set-sticky ui-hide-md'>
+            <Item as='nav' aria-label='Lab page navigation'>
                 <Listing type='unstyled' space={15} className='lab-menu ui-font-hoverline-2nd ui-theme-yellowOrange ui-sidebar-add-r'>
 
                     {menu.map((item: LabMenuProps) => {

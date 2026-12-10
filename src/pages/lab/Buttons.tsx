@@ -210,37 +210,21 @@ export default function () {
 
         <Description>{desc?.multi}</Description>
         <Preview>
-            <Grid.Template lg={{ cols: 4 }} size={{ cols: 2 }} fluid='xs' className='ui-round-2nd ui-ease-2nd-btn ui-theme-green'>
-                <Grid.Item>
-                    <Button noease multi size='lg' className='ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Item>
-                <Grid.Item>
-                    <Button noease multi className='ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Item>
-                <Grid.Item>
-                    <Button noease multi size='sm' className='ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Item>
-                <Grid.Item>
-                    <Button noease multi size='xs' className='ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Item>
+            <Grid.Template lg={{ cols: 4 }} size={{ cols: 2 }} fluid='xs' vAlignItems='t' className='ui-round-1st ui-ease-1st-btn ui-theme-green'>
+                <Button noease multi size='lg' className='ui-fill-dark-100'>{text?.lipsum}</Button>
+                <Button noease multi className='ui-fill-dark-100'>{text?.lipsum}</Button>
+                <Button noease multi size='sm' className='ui-fill-dark-100'>{text?.lipsum}</Button>
+                <Button noease multi size='xs' className='ui-fill-dark-100'>{text?.lipsum}</Button>
             </Grid.Template>
         </Preview>
 
         <Description>{desc?.multiCon}</Description>
         <Preview>
-            <Grid.Template lg={{ cols: 4 }} size={{ cols: 2 }} fluid='xs' className='ui-round-2nd ui-ease-2nd-btn ui-theme-purple'>
-                <Grid.Item>
-                    <Button noease multi size='lg' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Item>
-                <Grid.Item>
-                    <Button noease multi className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Item>
-                <Grid.Item>
-                    <Button noease multi size='sm' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Item>
-                <Grid.Item>
-                    <Button noease multi size='xs' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
-                </Grid.Item>
+            <Grid.Template lg={{ cols: 4 }} size={{ cols: 2 }} fluid='xs' vAlignItems='t' className='ui-round-1st ui-ease-1st-btn ui-theme-purple'>
+                <Button noease multi size='lg' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
+                <Button noease multi className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
+                <Button noease multi size='sm' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
+                <Button noease multi size='xs' className='ui-font-tight ui-fill-dark-100'>{text?.lipsum}</Button>
             </Grid.Template>
         </Preview>
 

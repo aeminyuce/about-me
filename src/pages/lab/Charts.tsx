@@ -199,36 +199,31 @@ export default function () {
         <Description>{desc?.lineMulti}</Description>
         <Preview>
             <Grid.Template lg={{ cols: 2 }} vGap='lg' hGap='no'>
-                <Grid.Item>
 
-                    <LineChart.Holder roots x={value?.linexDays}>
-                        <LineChart.Line>
-                            <LineChart.Items y={value?.liney2} />
-                        </LineChart.Line>
-                        <LineChart.Line>
-                            <LineChart.Items y={value?.liney3} />
-                        </LineChart.Line>
-                        <LineChart.Line>
-                            <LineChart.Items y={value?.liney4} />
-                        </LineChart.Line>
-                    </LineChart.Holder>
+                <LineChart.Holder roots x={value?.linexDays}>
+                    <LineChart.Line>
+                        <LineChart.Items y={value?.liney2} />
+                    </LineChart.Line>
+                    <LineChart.Line>
+                        <LineChart.Items y={value?.liney3} />
+                    </LineChart.Line>
+                    <LineChart.Line>
+                        <LineChart.Items y={value?.liney4} />
+                    </LineChart.Line>
+                </LineChart.Holder>
 
-                </Grid.Item>
-                <Grid.Item>
+                <LineChart.Holder roots x={value?.linexDays}>
+                    <LineChart.Line>
+                        <LineChart.Items y={value?.lineyNeg} />
+                    </LineChart.Line>
+                    <LineChart.Line>
+                        <LineChart.Items y={value?.liney2} />
+                    </LineChart.Line>
+                    <LineChart.Line>
+                        <LineChart.Items y={value?.liney3} />
+                    </LineChart.Line>
+                </LineChart.Holder>
 
-                    <LineChart.Holder roots x={value?.linexDays}>
-                        <LineChart.Line>
-                            <LineChart.Items y={value?.lineyNeg} />
-                        </LineChart.Line>
-                        <LineChart.Line>
-                            <LineChart.Items y={value?.liney2} />
-                        </LineChart.Line>
-                        <LineChart.Line>
-                            <LineChart.Items y={value?.liney3} />
-                        </LineChart.Line>
-                    </LineChart.Holder>
-
-                </Grid.Item>
             </Grid.Template>
         </Preview>
 

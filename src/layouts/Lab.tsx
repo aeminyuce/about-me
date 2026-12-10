@@ -23,7 +23,7 @@ export default function () {
         <Grid.Container as='main' aria-label='Main site content' noGutter='all'>
             <Grid.Container as='div' fixed='wide'>
 
-                <Grid.Template fluid='md' rightSide={272}>
+                <Grid.Template rightSide={272} fluid='md' vAlignItems='t'>
                     <Item as='div' className='lab-content ui-p-30-v'>
 
                         {/* contents */}
