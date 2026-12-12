@@ -1,7 +1,7 @@
 @layer ui-modules {
     /* home nav */
     .home-nav {
-        z-index: 88;
+        z-index: 19;
 
         &::after {
             content: "";
