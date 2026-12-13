@@ -91,11 +91,6 @@
                 "titles": null
             },
             {
-                "to": "error-pages",
-                "name": "Error Pages",
-                "titles": null
-            },
-            {
                 "to": "forms",
                 "name": "Forms",
                 "titles": null
@@ -126,11 +121,6 @@
                 "titles": null
             },
             {
-                "to": "map",
-                "name": "Map",
-                "titles": null
-            },
-            {
                 "to": "modal",
                 "name": "Modal",
                 "titles": null
@@ -146,28 +136,18 @@
                 "titles": null
             },
             {
-                "to": "pricing-tables",
-                "name": "Pricing Tables",
-                "titles": null
-            },
-            {
                 "to": "progress-bar",
                 "name": "Progress Bar",
                 "titles": null
             },
             {
-                "to": null,
+                "to": "skeleton",
                 "name": "Skeleton",
                 "titles": null
             },
             {
                 "to": "steps",
                 "name": "Steps",
-                "titles": null
-            },
-            {
-                "to": "stripes",
-                "name": "Stripes",
                 "titles": null
             },
             {

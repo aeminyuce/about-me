@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 8gRBmQOsF9nar83NtBsJtubMVDfAxlcdq0NrdLEK8q1LgQNgTXUYE1zaB75dqxc
+\restrict 59I5T7gMG7m9PsaP82dVxqyJwFV5s9rYKhuM7YwLTbxuvDodnvWGRzeMEV1BPeW
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 18.1 (Postgres.app)
@@ -677,9 +677,18 @@ CREATE FUNCTION extensions.pgrst_ddl_watch() RETURNS event_trigger
     AS $$
 DECLARE
   cmd record;
+  obj_schema text;
 BEGIN
   FOR cmd IN SELECT * FROM pg_event_trigger_ddl_commands()
   LOOP
+    -- triggers and rules have no schema of their own (schema_name is NULL),
+    -- so use the schema of the table they belong to
+    obj_schema := CASE
+      WHEN cmd.object_type IN ('trigger', 'rule')
+        THEN (pg_identify_object_as_address(cmd.classid, cmd.objid, cmd.objsubid)).object_names[1]
+      ELSE cmd.schema_name
+    END;
+
     IF cmd.command_tag IN (
       'CREATE SCHEMA', 'ALTER SCHEMA'
     , 'CREATE TABLE', 'CREATE TABLE AS', 'SELECT INTO', 'ALTER TABLE'
@@ -693,7 +702,8 @@ BEGIN
     , 'COMMENT'
     )
     -- don't notify in case of CREATE TEMP table or other objects created on pg_temp
-    AND cmd.schema_name is distinct from 'pg_temp'
+    -- also exclude any objects inside Supabase schemas
+    AND COALESCE(obj_schema, '') NOT IN ('pg_temp', 'auth', 'realtime', '_realtime', 'storage')
     THEN
       NOTIFY pgrst, 'reload schema';
     END IF;
@@ -713,9 +723,17 @@ CREATE FUNCTION extensions.pgrst_drop_watch() RETURNS event_trigger
     AS $$
 DECLARE
   obj record;
+  obj_schema text;
 BEGIN
   FOR obj IN SELECT * FROM pg_event_trigger_dropped_objects()
   LOOP
+    -- triggers and rules have no schema of their own (schema_name is NULL),
+    -- so use the schema of the table they belonged to
+    obj_schema := CASE
+      WHEN obj.object_type IN ('trigger', 'rule') THEN obj.address_names[1]
+      ELSE obj.schema_name
+    END;
+
     IF obj.object_type IN (
       'schema'
     , 'table'
@@ -728,6 +746,8 @@ BEGIN
     , 'rule'
     )
     AND obj.is_temporary IS false -- no pg_temp objects
+    -- also exclude any objects inside Supabase schemas
+    AND COALESCE(obj_schema, '') NOT IN ('pg_temp', 'auth', 'realtime', '_realtime', 'storage')
     THEN
       NOTIFY pgrst, 'reload schema';
     END IF;
@@ -1936,12 +1956,15 @@ begin
             set_config('request.jwt.claim.role', role_name, true),
             set_config('request.headers', headers, true);
 
-    -- One lookup for every probe, by the full primary key.
-    visible_ids := array(
-      select m.id
-      from realtime.messages m
-      where m.inserted_at = probe_inserted_at
-        and m.id = any(probe_ids));
+    -- One lookup for every probe, by the full primary key. Skipped without probes, so the
+    -- SELECT policies are not planned for a write.
+    if cardinality(probe_ids) > 0 then
+      visible_ids := array(
+        select m.id
+        from realtime.messages m
+        where m.inserted_at = probe_inserted_at
+          and m.id = any(probe_ids));
+    end if;
 
     read_allowed := array(
       select p.id = any(visible_ids)
@@ -2398,8 +2421,8 @@ BEGIN
   BEGIN
     generated_id := gen_random_uuid();
 
-    -- Check if payload has an 'id' key, if not, add the generated UUID
-    IF payload ? 'id' THEN
+    -- Add the generated UUID as 'id' to object payloads that don't have one
+    IF jsonb_typeof(payload) <> 'object' OR payload ? 'id' THEN
       final_payload := payload;
     ELSE
       final_payload := jsonb_set(payload, '{id}', to_jsonb(generated_id));
@@ -4842,6 +4865,8 @@ CREATE TABLE auth.custom_oauth_providers (
     created_at timestamp with time zone DEFAULT now() NOT NULL,
     updated_at timestamp with time zone DEFAULT now() NOT NULL,
     custom_claims_allowlist text[] DEFAULT '{}'::text[] NOT NULL,
+    client_auth_method text DEFAULT 'client_secret'::text NOT NULL,
+    client_assertion_audience text,
     CONSTRAINT custom_oauth_providers_authorization_url_https CHECK (((authorization_url IS NULL) OR (authorization_url ~~ 'https://%'::text))),
     CONSTRAINT custom_oauth_providers_authorization_url_length CHECK (((authorization_url IS NULL) OR (char_length(authorization_url) <= 2048))),
     CONSTRAINT custom_oauth_providers_client_id_length CHECK (((char_length(client_id) >= 1) AND (char_length(client_id) <= 512))),
@@ -5185,6 +5210,7 @@ CREATE TABLE auth.one_time_tokens (
     created_at timestamp without time zone DEFAULT now() NOT NULL,
     updated_at timestamp without time zone DEFAULT now() NOT NULL,
     expires_at timestamp with time zone,
+    link_token_hash text,
     CONSTRAINT one_time_tokens_token_hash_check CHECK ((char_length(token_hash) > 0))
 );
 
@@ -5252,6 +5278,7 @@ CREATE TABLE auth.saml_providers (
     created_at timestamp with time zone,
     updated_at timestamp with time zone,
     name_id_format text,
+    dedicated_scope boolean,
     CONSTRAINT "entity_id not empty" CHECK ((char_length(entity_id) > 0)),
     CONSTRAINT "metadata_url not empty" CHECK (((metadata_url = NULL::text) OR (char_length(metadata_url) > 0))),
     CONSTRAINT "metadata_xml not empty" CHECK ((char_length(metadata_xml) > 0))
@@ -7398,7 +7425,7 @@ COPY auth.audit_log_entries (instance_id, id, payload, created_at, ip_address) F
 -- Data for Name: custom_oauth_providers; Type: TABLE DATA; Schema: auth; Owner: supabase_auth_admin
 --
 
-COPY auth.custom_oauth_providers (id, provider_type, identifier, name, client_id, client_secret, acceptable_client_ids, scopes, pkce_enabled, attribute_mapping, authorization_params, enabled, email_optional, issuer, discovery_url, skip_nonce_check, cached_discovery, discovery_cached_at, authorization_url, token_url, userinfo_url, jwks_uri, created_at, updated_at, custom_claims_allowlist) FROM stdin;
+COPY auth.custom_oauth_providers (id, provider_type, identifier, name, client_id, client_secret, acceptable_client_ids, scopes, pkce_enabled, attribute_mapping, authorization_params, enabled, email_optional, issuer, discovery_url, skip_nonce_check, cached_discovery, discovery_cached_at, authorization_url, token_url, userinfo_url, jwks_uri, created_at, updated_at, custom_claims_allowlist, client_auth_method, client_assertion_audience) FROM stdin;
 \.
 
 
@@ -7502,7 +7529,7 @@ COPY auth.oauth_consents (id, user_id, client_id, scopes, granted_at, revoked_at
 -- Data for Name: one_time_tokens; Type: TABLE DATA; Schema: auth; Owner: supabase_auth_admin
 --
 
-COPY auth.one_time_tokens (id, user_id, token_type, token_hash, relates_to, created_at, updated_at, expires_at) FROM stdin;
+COPY auth.one_time_tokens (id, user_id, token_type, token_hash, relates_to, created_at, updated_at, expires_at, link_token_hash) FROM stdin;
 \.
 
 
@@ -7518,7 +7545,7 @@ COPY auth.refresh_tokens (instance_id, id, token, user_id, revoked, created_at, 
 -- Data for Name: saml_providers; Type: TABLE DATA; Schema: auth; Owner: supabase_auth_admin
 --
 
-COPY auth.saml_providers (id, sso_provider_id, entity_id, metadata_xml, metadata_url, attribute_mapping, created_at, updated_at, name_id_format) FROM stdin;
+COPY auth.saml_providers (id, sso_provider_id, entity_id, metadata_xml, metadata_url, attribute_mapping, created_at, updated_at, name_id_format, dedicated_scope) FROM stdin;
 \.
 
 
@@ -7617,6 +7644,9 @@ COPY auth.schema_migrations (version) FROM stdin;
 20260824000000
 20260824000001
 20260831180000
+20260911120000
+20261030120000
+20261116120000
 \.
 
 
@@ -8453,6 +8483,15 @@ COPY lab.intro_images (id, img, url) FROM stdin;
 --
 
 COPY lab.menu (id, name, "to", titles) FROM stdin;
+13	Forms	forms	\N
+14	Gallery	gallery	\N
+15	Grid	grid	\N
+16	List Group	list-group	\N
+17	Listings	listings	\N
+18	Loading Mask	loading-mask	\N
+19	Modal	modal	\N
+20	Notifier	notifier	\N
+21	Photoslide	photoslide	\N
 1	Alerts	alerts	{"\\"Dialogs\\"","\\"Messages\\""}
 2	Avatars	avatars	{"\\"Avatar Variants\\"","\\"Avatar Groups\\""}
 3	Breadcrumbs	breadcrumbs	\N
@@ -8465,28 +8504,15 @@ COPY lab.menu (id, name, "to", titles) FROM stdin;
 10	Countdown	countdown	\N
 11	Datatable	datatable	\N
 12	Dropdown	dropdown	\N
-13	Error Pages	error-pages	\N
-14	Forms	forms	\N
-15	Gallery	gallery	\N
-16	Grid	grid	\N
-17	List Group	list-group	\N
-18	Listings	listings	\N
-19	Loading Mask	loading-mask	\N
-20	Map	map	\N
-21	Modal	modal	\N
-22	Notifier	notifier	\N
-23	Photoslide	photoslide	\N
-24	Pricing Tables	pricing-tables	\N
-25	Progress Bar	progress-bar	\N
-34	Typography	typography	\N
-33	Tooltip	tooltip	\N
-32	Timeline	timeline	\N
-31	Themes	themes	\N
-30	Tab	tab	\N
-29	Tables	tables	\N
-28	Stripes	stripes	\N
-27	Steps	steps	\N
-26	Skeleton	\N	\N
+27	Themes	themes	\N
+28	Timeline	timeline	\N
+29	Tooltip	tooltip	\N
+30	Typography	typography	\N
+22	Progress Bar	progress-bar	\N
+23	Skeleton	skeleton	\N
+24	Steps	steps	\N
+25	Tables	tables	\N
+26	Tab	tab	\N
 \.
 
 
@@ -8643,6 +8669,8 @@ COPY realtime.schema_migrations (version, inserted_at) FROM stdin;
 20261027120000	2026-11-15 14:17:54
 20261029120000	2026-11-15 14:17:54
 20261103130000	2026-11-15 14:17:55
+20261111120000	2026-11-21 06:43:33
+20261107120000	2026-12-06 18:52:28
 \.
 
 
@@ -8780,6 +8808,7 @@ COPY storage.migrations (id, name, hash, executed_at) FROM stdin;
 78	noncurrent-lifecycle-archived-due-index	c82ba0e577ec5c3496b1077ff385ce4645497698	2026-11-04 18:19:50.770313
 79	lifecycle-writer-coordination	3b38458424d2099e6b2e3cb4233590060f527fe1	2026-11-04 18:19:50.771116
 80	revoke-extra-lifecycle-postgres-grants	18cfbf5c5b356469e1e95f3aa1b59ba111d82a06	2026-11-15 14:17:55.362542
+81	s3-multipart-uploads-parts-index	ffc7c8ec576435de8231e5d2f5b3f76679fde502	2026-11-27 13:45:10.960975
 \.
 
 
@@ -9170,7 +9199,7 @@ SELECT pg_catalog.setval('lab.intro_images_id_seq', 28, true);
 -- Name: menu_id_seq; Type: SEQUENCE SET; Schema: lab; Owner: postgres
 --
 
-SELECT pg_catalog.setval('lab.menu_id_seq', 14, false);
+SELECT pg_catalog.setval('lab.menu_id_seq', 31, false);
 
 
 --
@@ -10255,6 +10284,13 @@ CREATE INDEX oauth_consents_user_order_idx ON auth.oauth_consents USING btree (u
 
 
 --
+-- Name: one_time_tokens_link_token_hash_hash_idx; Type: INDEX; Schema: auth; Owner: supabase_auth_admin
+--
+
+CREATE INDEX one_time_tokens_link_token_hash_hash_idx ON auth.one_time_tokens USING hash (link_token_hash);
+
+
+--
 -- Name: one_time_tokens_relates_to_hash_idx; Type: INDEX; Schema: auth; Owner: supabase_auth_admin
 --
 
@@ -10616,6 +10652,13 @@ CREATE UNIQUE INDEX buckets_analytics_unique_name_idx ON storage.buckets_analyti
 --
 
 CREATE INDEX idx_multipart_uploads_list ON storage.s3_multipart_uploads USING btree (bucket_id, key, created_at);
+
+
+--
+-- Name: idx_multipart_uploads_parts_upload_part; Type: INDEX; Schema: storage; Owner: supabase_storage_admin
+--
+
+CREATE INDEX idx_multipart_uploads_parts_upload_part ON storage.s3_multipart_uploads_parts USING btree (upload_id, part_number);
 
 
 --
@@ -13229,5 +13272,5 @@ ALTER EVENT TRIGGER pgrst_drop_watch OWNER TO supabase_admin;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 8gRBmQOsF9nar83NtBsJtubMVDfAxlcdq0NrdLEK8q1LgQNgTXUYE1zaB75dqxc
+\unrestrict 59I5T7gMG7m9PsaP82dVxqyJwFV5s9rYKhuM7YwLTbxuvDodnvWGRzeMEV1BPeW
 
