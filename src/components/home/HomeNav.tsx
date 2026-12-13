@@ -55,7 +55,7 @@ const NavMobileLinks = () => {
     const start = mobileNavPosition(navLinks, pathname);
 
     return (
-        <Carousel start={start} sm={3} xs={2}>
+        <Carousel half start={start} sm={3} xs={2}>
             <Carousel.Slider className='ui-ease-2nd-btn ui-round-2nd'>
 
                 {navLinks?.map((item: HomeNavLinksProps) => {
