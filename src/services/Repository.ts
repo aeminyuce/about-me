@@ -12,7 +12,7 @@ export const getHomeFeaturedData = async (service: Service) => {
     return service.get(`${import.meta.env.APP_API_URL}/get_home_featured`);
 }
 
-export const getLabData = async (service: Service, page?: any) => {
+export const getLabData = async (service: Service, page?: string) => {
     const getPage = page ? `_${page}` : '';
     return service.get(`${import.meta.env.APP_API_URL}/get_lab${getPage}`);
 }
@@ -21,6 +21,6 @@ export const getIconsData = async (service: Service) => {
     return service.get(`${import.meta.env.APP_API_URL}/get_icons`);
 }
 
-export const getBlogData = async (service: Service, params?: any) => {
+export const getBlogData = async (service: Service, params?: string) => {
     return service.get(`${import.meta.env.APP_API_URL}/get_blog`, params);
 }

@@ -6,7 +6,7 @@ import Item from '@ui/Item';
 import { useStoreContext } from '@stores/StoreContext';
 import type { ThemeListProps } from '@models/Home';
 
-export default function (props: any) {
+export default function (props: Record<string, string>) {
     const { themeA, setThemeA, themeB, setThemeB, api } = useStoreContext();
 
     const { type } = props;

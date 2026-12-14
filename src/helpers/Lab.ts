@@ -18,7 +18,7 @@ export const headings = (pageName: string) => {
     const { api } = useStoreContext();
     const menu = api?.lab?.menu;
 
-    const menuItems = menu?.find((item: any) => item.to === pageName);
+    const menuItems = menu?.find((item: { to: string, name: string, titles: string }) => item.to === pageName);
     let titleHashes = menuItems?.titles?.map((item: string) => clearSpaces(item), '') || [];
 
     return {

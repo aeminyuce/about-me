@@ -48,7 +48,7 @@ export default function (props: IconDetailsProps) {
                 </Grid.Template>
 
                 <Button.Wrapper type='holder' gap={2} ease='1st' className='ui-round-1st ui-theme-purpleBlue'>
-                    <Button noease onClick={(e: any) => togglePoints(e.target)} className='toggle-points ui-fill-dark-100'>
+                    <Button noease onClick={e => togglePoints(e.currentTarget)} className='toggle-points ui-fill-dark-100'>
                         Toggle points
                     </Button>
                     <Button noease onClick={() => copyIconPath(name, category)} className='ui-fill-dark-100'>

@@ -4,7 +4,7 @@ import Item from '@ui/Item'
 import { useStoreContext } from '@stores/StoreContext';
 import type { IconsListProps } from '@models/Icons';
 
-export default function (props: any) {
+export default function (props: Record<string, any>) {
     const { api } = useStoreContext();
     const { iconsList } = props;
 

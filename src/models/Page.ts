@@ -3,7 +3,7 @@ import { ReactNode, ReactEventHandler, ElementType } from 'react';
 // Storages
 export interface SetStorageProps {
 	name: string;
-	value: any;
+	value: string;
 	jsonData?: boolean;
 }
 
@@ -19,12 +19,12 @@ export interface StoreContextProps {
     themeB: string;
     setThemeA(name: string): string;
     setThemeB(name: string): string;
-    api: any;
+    api: Record<string, any>;
 }
 
 export interface StoreProviderProps {
     children: ReactNode;
-    initialValue: any;
+    initialValue: Record<string, any>;
 }
 
 // Page Title

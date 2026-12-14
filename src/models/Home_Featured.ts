@@ -26,7 +26,7 @@ export interface ReportsListProps {
 export interface ReportsListGroupProps {
     themeA: string;
     themeB: string;
-    list: any;
+    list: Record<string, any>;
 }
 
 export interface MonthlyChartsProps {
@@ -34,5 +34,5 @@ export interface MonthlyChartsProps {
     y2: number[];
     index1: number;
     index2: number;
-    data: any;
+    data: Record<string, any>;
 }

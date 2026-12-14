@@ -13,7 +13,7 @@ import Tab from '@ui/Tab';
 import { useStoreContext } from '@stores/StoreContext';
 import type { ReportsListProps, ReportsListGroupProps } from '@models/Home_Featured';
 
-const Report = (props: any) => {
+const Report = (props: Record<string, string>) => {
     const { themeA, themeB, api } = useStoreContext();
 
     const { type } = props;

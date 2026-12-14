@@ -463,7 +463,7 @@ const size = { rows: 10, rowsHeight: 20 };
     )
 }
 
-const LineMultiTab = memo((props: any) => {
+const LineMultiTab = memo((props: Record<string, any>) => {
     // when parent tabs toggled, prevent re-rendering of the line charts
     const { x, y1, y2, name1, name2 } = props;
 

@@ -14,7 +14,7 @@ import { IconX } from '@icon/social/x';
 export default function () {
     const { api } = useStoreContext();
 
-    const socialIcons: any = Object.freeze({
+    const socialIcons: Record<string, any> = Object.freeze({
         github: IconGithub,
         dribbble: IconDribbble,
         linkedin: IconLinkedin,
@@ -24,9 +24,11 @@ export default function () {
     return (
         <>
         {api?.header?.socialLinks?.map((item: SocialLinksProps) => (
+
             <Button key={item.title} square ghost noease title={item.title} href={item.url} target='_blank' rel='nofollow'>
                 <SvgIcon type='js' src={socialIcons[item.icon as string]} />
             </Button>
+
         ))}
         </>
     )

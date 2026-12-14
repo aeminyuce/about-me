@@ -26,7 +26,7 @@ import SpriteFiles from '@sprite/files.svg?inline';
 import SpriteSocial from '@sprite/social.svg?inline';
 import SpriteBrands from '@sprite/brands.svg?inline';
 
-export default function (props: any) {
+export default function (props: Record<string, any>) {
     const { api } = useStoreContext();
     const [ details, setDetails ] = useState<IconDetailsProps>();
 

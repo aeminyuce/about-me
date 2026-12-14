@@ -3,7 +3,8 @@ const serviceHeaders = Object.freeze({
     'Content-Type': 'application/json',
 });
 
-const errorHandler = (status: any) => {
+const errorHandler = (err: unknown) => {
+    const status = typeof err === 'object' && err !== null && 'status' in err;
     const code = String(status);
 
     if (code === 'apiError' && window.location.pathname !== '/ApiError') {
@@ -20,7 +21,7 @@ const errorHandler = (status: any) => {
 }
 
 export default class Service {
-    get = async (url: string, params?: Record<string, string>) => {
+    get = async (url: string, params?: string) => {
         if (params) url += params;
 
         try {
@@ -32,13 +33,13 @@ export default class Service {
             if (!response.ok) errorHandler(response.status);
             return await response.json();
 
-        } catch (err: any) {
+        } catch (err: unknown) {
             errorHandler('apiError');
             // run error logger (optional)
         }
     }
 
-    post = async (url: string, body?: any, retries: number = 3) => {
+    post = async (url: string, body?: unknown, retries: number = 3) => {
         const headers = {
             ...serviceHeaders,
             ...{ 'Idempotency-Key': crypto.randomUUID() },
@@ -55,8 +56,10 @@ export default class Service {
                 if (!response.ok) errorHandler(response.status);
                 return await response.json();
 
-            } catch (err: any) {
-                if (attempt < retries - 1 && (err.status >= 500 || !err.status)) {
+            } catch (err: unknown) {
+                const status = typeof err === 'object' && err !== null && 'status' in err;
+
+                if (attempt < retries - 1 && ((typeof status === 'number' && status >= 500) || !status)) {
                     const backoff = 2 ** attempt * 100; // 100ms, 200ms, 400ms...
                     await new Promise((r) => setTimeout(r, backoff));
 

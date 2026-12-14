@@ -43,7 +43,7 @@ export default function (props: StoreProviderProps) {
 
     // fetch page data
     const loadPageData = () => {
-        getPageData(service).then((response: any) => {
+        getPageData(service).then((response: Record<string, any>) => {
             dispatch({
                 type: PAGE_DATA,
                 result: response?.result,
@@ -53,7 +53,7 @@ export default function (props: StoreProviderProps) {
 
     // fetch data from other pages
     const loadHomeData = () => {
-        getHomeData(service).then((response: any) => {
+        getHomeData(service).then((response: Record<string, any>) => {
             dispatch({
                 type: HOME_DATA,
                 result: response?.result,
@@ -62,7 +62,7 @@ export default function (props: StoreProviderProps) {
         scrollToTop();
     }
     const loadHomeFeaturedData = () => {
-        getHomeFeaturedData(service).then((response: any) => {
+        getHomeFeaturedData(service).then((response: Record<string, any>) => {
             dispatch({
                 type: HOME_FEATURED_DATA,
                 result: response?.result,
@@ -71,7 +71,7 @@ export default function (props: StoreProviderProps) {
         scrollToTop();
     }
     const loadLabData = (page?: string) => {
-        getLabData(service, page).then((response: any) => {
+        getLabData(service, page).then((response: Record<string, any>) => {
             dispatch({
                 type: LAB_DATA,
                 result: response?.result,
@@ -81,7 +81,7 @@ export default function (props: StoreProviderProps) {
         scrollToTop();
     }
     const loadIconsData = () => {
-        getIconsData(service).then((response: any) => {
+        getIconsData(service).then((response: Record<string, any>) => {
             dispatch({
                 type: ICONS_DATA,
                 result: response?.result,
@@ -90,9 +90,9 @@ export default function (props: StoreProviderProps) {
         scrollToTop();
     }
     const loadBlogData = (post?: string) => {
-        const params = post ? `?post=${post}` : null;
+        const params = post ? `?post=${post}` : undefined;
 
-        getBlogData(service, params).then((response: any) => {
+        getBlogData(service, params).then((response: Record<string, any>) => {
             dispatch({
                 type: BLOG_DATA,
                 result: response?.result,

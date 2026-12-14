@@ -19,7 +19,7 @@ export default function () {
     let pageTitle = 'Blog';
 
     if (post) {
-        const titleItem = blog[post]?.find((item: any) => item?.type === 'postTitle');
+        const titleItem = blog[post]?.find((item: Record<string, any>) => item?.type === 'postTitle');
 
         if (titleItem?.data?.text) {
             pageTitle = titleItem.data.text;
@@ -32,7 +32,7 @@ export default function () {
                 <Grid.Item lg={{ xStart: 2, xEnd: 6 }} className='blog-post ui-p-30-v'>
 
                     <Item as='article'>
-                        {post && blog[post]?.map((item: any) => {
+                        {post && blog[post]?.map((item: Record<string, any>) => {
                             const name = item?.type;
                             switch (name) {
                                 case 'postTitle':

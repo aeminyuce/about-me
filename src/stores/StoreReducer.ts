@@ -76,7 +76,7 @@ const updateStoreContext = (state: any, action: any) => {
 
 		}
 
-	} catch (e: any) {
+	} catch (err: unknown) {
 		// run error logger
 	}
 }

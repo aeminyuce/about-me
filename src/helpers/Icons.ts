@@ -76,18 +76,18 @@ export const copyIconPath = (text: string | undefined, category: string | undefi
 }
 
 // toggle path points
-export const togglePoints = (that: any) => {
+export const togglePoints = (that: Element) => {
     const modal = document.getElementById('iconDetailModal');
     const icon = modal?.querySelector('.icon-detail');
 
-    const val = that.name === 'hide' ? 'block' : 'none';
-    that.name = val === 'block' ? 'show' : 'hide';
+    const val = that.getAttribute('name') === 'hide' ? 'block' : 'none';
+    that.setAttribute('name', val === 'block' ? 'show' : 'hide');
 
     icon?.classList.toggle('hide-points');
 }
 
 // calculate UTF‑8 byte size of an SVG path's `d` attribute
-export const getSvgPathSize = (svg: any) => {
+export const getSvgPathSize = (svg: Element) => {
     if (!(svg instanceof SVGElement)) return;
 
     const paths = [...svg.querySelectorAll('path')];
@@ -105,13 +105,13 @@ export const getSvgPathSize = (svg: any) => {
 }
 
 // add circle elements by icon path points
-export const addCirclesToPaths = (svgSelector: any) => {
+export const addCirclesToPaths = (svgSelector: string) => {
     let pathsCount = 0;
 
     const svgs = document.querySelectorAll(svgSelector);
     svgs?.forEach(svg => {
         const paths = svg.querySelectorAll('path');
-        paths?.forEach((path: any) => {
+        paths?.forEach((path: SVGPathElement) => {
 
             const d = path.getAttribute('d');
             if (!d) return;
@@ -164,21 +164,21 @@ export const addCirclesToPaths = (svgSelector: any) => {
                     return out;
                 }
 
-                const addPoint = (x: any, y: any) => {
-                    x = parseFloat(x);
-                    y = parseFloat(y);
+                const addPoint = (x: string, y: string) => {
+                    let getx = parseFloat(x);
+                    let gety = parseFloat(y);
 
                     if (!absolute) {
-                        x += currentX;
-                        y += currentY;
+                        getx += currentX;
+                        gety += currentY;
                     }
 
-                    currentX = x;
-                    currentY = y;
+                    currentX = getx;
+                    currentY = gety;
 
                     coords.push({
-                        cx: String(x.toFixed(2)),
-                        cy: String(y.toFixed(2))
+                        cx: String(getx.toFixed(2)),
+                        cy: String(gety.toFixed(2))
                     });
                 }
 
@@ -296,7 +296,7 @@ export const addCirclesToPaths = (svgSelector: any) => {
 
             // make circles unique (remove duplicates)
             const uniqueCoords = [
-                ...new Map(coords.map((p: any) => [`${p.cx}|${p.cy}`, p])).values()
+                ...new Map(coords.map((p: { cx: string; cy: string }) => [`${p.cx}|${p.cy}`, p])).values()
             ]
 
             // group into [x,y] pairs
@@ -353,7 +353,7 @@ export const showIconDetail = () => {
 
             // get svg path size in kb
             const size = modal?.querySelector('.icon-size');
-            if (size) size.textContent = getSvgPathSize(icon) ?? null;
+            if (size && icon) size.textContent = getSvgPathSize(icon) ?? null;
 
             // get svg canvas size
             const viewBoxParts = icon?.getAttribute('viewBox')?.split(' ');
