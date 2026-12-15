@@ -4,19 +4,22 @@
 
     /* bg */
     .bg-bubbles {
+        --ui-bg-bubbles-opacity: .145;
+
         width: 100%;
         overflow: hidden;
         position: absolute;
         z-index: -1;
 
         span {
+            pointer-events: none;
             aspect-ratio: 1 / 1;
             display: block;
             position: absolute;
             transform: translateZ(0);
             filter: blur(220px);
             z-index: -1;
-            pointer-events: none;
+            opacity: var(--ui-bg-bubbles-opacity);
 
             &:nth-child(1) { width: 40vw; left: -10%; }
             &:nth-child(2) { width: 60vw; right: -40%; }
@@ -39,6 +42,7 @@
 
         &:after {
             content: "";
+            pointer-events: none;
             background-image: radial-gradient(light-dark(var(--ui-black), var(--ui-white)) var(--ui-preview-bg-dot-size), transparent var(--ui-preview-bg-dot-size));
             background-size: var(--ui-preview-bg-dot-space) var(--ui-preview-bg-dot-space);
             background-position: 0 0, calc(var(--ui-preview-bg-dot-space) / 2) calc(var(--ui-preview-bg-dot-space) / 2);
@@ -58,18 +62,13 @@
     }
 
     @media (width >= 960px) {
-        /* bg */
-        .bg-bubbles {
-            span { opacity: .145; }
-        }
-
         /* description */
         .description { max-width: 100ch; }
     }
-    @media (768 < width < 960px) {
+    @media (768px < width < 960px) {
         /* bg */
         .bg-bubbles {
-            span { opacity: .325; }
+            --ui-bg-bubbles-opacity: .325;
         }
     }
     @media (width >= 768px) {
@@ -82,9 +81,8 @@
     @media (width < 768px) {
         /* bg */
         .bg-bubbles {
+            --ui-bg-bubbles-opacity: .725;
             inset: 0;
-
-            span { opacity: .725; }
         }
 
         /* preview */
