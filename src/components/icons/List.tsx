@@ -110,7 +110,7 @@ const IconItem = memo((props: IconDetailsProps) => {
 
     return (
         <Button ghost multi noease vertical onClick={onClick}>
-            <SvgIcon type='sprite' src={list} symbolId={name} animate={spin} />
+            <SvgIcon type='sprite' src={list as string} symbolId={name} animate={spin} />
             <Item as='span'>{name}</Item>
         </Button>
     )

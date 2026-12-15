@@ -13,7 +13,7 @@ export interface IconsListProps {
 export interface IconDetailsProps {
 	name?: string;
 	category?: string;
-	list?: any;
+	list?: string;
 	spin?: string;
 	onClick?(): void;
 }

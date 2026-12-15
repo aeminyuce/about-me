@@ -13,7 +13,7 @@ export default function (props: IconDetailsProps) {
 
     return (
         <Grid.Template leftSide={400} fluid='sm'>
-            <SvgIcon type='sprite' fluid src={list} symbolId={name} opacity='no' className='icon-detail' />
+            <SvgIcon type='sprite' fluid src={list as string} symbolId={name} opacity='no' className='icon-detail' />
             <Item as='div' className='ui-p-30-v ui-sm-no-p-v'>
 
                 <Heading as='h2'>SVG Icon Details</Heading>

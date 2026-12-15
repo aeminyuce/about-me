@@ -103,7 +103,7 @@ export default function (props: StoreProviderProps) {
     }
 
     // loaders
-    const routes = matches.map((m: any) => m.loaderData?.load).filter(Boolean);
+    const routes = matches.map((m: Record<string, any>) => m.loaderData?.load).filter(Boolean);
 
     const loaders: Record<string, () => void> = Object.freeze({
         page: loadPageData,
@@ -125,7 +125,7 @@ export default function (props: StoreProviderProps) {
 
         blog: loadBlogData,
         post: () => {
-            const post = matches.map((m: any) => m.loaderData?.post).filter(Boolean)[0];
+            const post = matches.map((m: Record<string, any>) => m.loaderData?.post).filter(Boolean)[0];
 
             // check loaded posts
             if (post && !(state?.api?.blog && state.api.blog[post])) {

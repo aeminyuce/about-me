@@ -10,7 +10,7 @@ import {
 
 } from './Actions';
 
-const updateStoreContext = (state: any, action: any) => {
+const updateStoreContext = (state: any, action: Record<string, any>) => {
 	try {
 
 		if ([CURRENT_THEME_A, CURRENT_THEME_B].includes(action?.type)) {
@@ -81,7 +81,7 @@ const updateStoreContext = (state: any, action: any) => {
 	}
 }
 
-const reducer = (state: any, action: any) => {
+const reducer = (state: any, action: Record<string, any>) => {
 	return updateStoreContext(state, action);
 }
 
