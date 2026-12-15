@@ -1,10 +1,4 @@
 @layer ui-modules {
-    /* variables */
-    .preview {
-        --ui-preview-bg-light: oklch(0 0 0 / .015);
-        --ui-preview-bg-dark: oklch(47% .01 240 / .05);
-    }
-
     /* header links */
     .love-icon { color: var(--ui-dribbble-color); }
 
@@ -31,7 +25,32 @@
 
     /* preview */
     .preview {
+        --ui-preview-bg-light: oklch(0 0 0 / .015);
+        --ui-preview-bg-dark: oklch(47% .01 240 / .05);
+
+        --ui-preview-bg-dot-size: 1px;
+        --ui-preview-bg-dot-space: 20px;
+        --ui-preview-bg-dot-opacity: light-dark(.3, .2);
+
+        --ui-preview-bg-radial-size: 30%;
+        --ui-preview-bg-radial-opacity: .6;
+
         background-color: light-dark(var(--ui-preview-bg-light), var(--ui-preview-bg-dark));
+
+        &:after {
+            content: "";
+            background-image: radial-gradient(light-dark(var(--ui-black), var(--ui-white)) var(--ui-preview-bg-dot-size), transparent var(--ui-preview-bg-dot-size));
+            background-size: var(--ui-preview-bg-dot-space) var(--ui-preview-bg-dot-space);
+            background-position: 0 0, calc(var(--ui-preview-bg-dot-space) / 2) calc(var(--ui-preview-bg-dot-space) / 2);
+            mask-image: radial-gradient(circle at center, transparent var(--ui-preview-bg-radial-size), oklch(0 0 0 / var(--ui-preview-bg-radial-opacity)) 100%);
+            mask-size: 100% 100%;
+            mask-repeat: no-repeat;
+            border-radius: var(--ui-round);
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            opacity: var(--ui-preview-bg-dot-opacity);
+        }
 
         &:not([class*="ui-items-"]) {
             text-align: center; justify-content: center;
