@@ -1,12 +1,8 @@
     @layer ui-modules {
-        /* variables */
-        .blog-archive {
-            --blog-archive-cover-img-w: 720px;
-            --blog-archive-img-w: 160px;
-        }
-
         /* archive */
         .blog-archive {
+            --blog-archive-img-w: 160px;
+
             article {
                 width: 100%;
 
@@ -15,7 +11,7 @@
                         width: var(--blog-archive-img-w);
                     }
                     &.ui-img-fluid {
-                        max-width: var(--blog-archive-cover-img-w);
+                        max-width: 720px;
                     }
                 }
             }
@@ -30,7 +26,7 @@
 
         .blog-post-image {
             img {
-                max-width: var(--blog-archive-cover-img-w);
+                max-width: 720px;
                 margin: 45px auto 43px auto;
             }
             figcaption { margin-bottom: 45px; }

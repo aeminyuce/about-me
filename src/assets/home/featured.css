@@ -1,14 +1,10 @@
 @layer ui-modules {
-    /* variables */
-    .home-profile {
-        --home-profile-cover-size: 78px;
-        --home-profile-cover-m-b: 5px;
-    }
-
     /* profile */
     .home-profile {
+        --home-profile-cover-size: 78px;
+
         & > div:first-child {
-            margin-bottom: calc((var(--home-profile-cover-size) / 2) + var(--home-profile-cover-m-b));
+            margin-bottom: calc((var(--home-profile-cover-size) / 2) + 5px);
             position: relative;
 
             &,& > div { height: var(--home-profile-cover-size); }
