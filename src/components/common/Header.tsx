@@ -29,7 +29,7 @@ export default function () {
 
     return (
         <>
-        <HeaderSticky hideOnScroll aria-label='Main site header' className='ui-p-10' dataClasses='ui-shadow'>
+        <HeaderSticky hideOnScroll aria-label='Main site header' className='ui-p-10' dataClasses='ui-shadow ui-bg-blur'>
             <Grid.Template rightSide={262}>
 
                 <Button square ghost title='Toggle Nav' className='ui-sidebar-show-l ui-round ui-shown-md ui-mirror-rtl'>
