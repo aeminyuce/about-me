@@ -1,16 +1,8 @@
 @layer ui-modules {
     /* home nav */
     .home-nav {
+        background-color: light-dark(var(--ui-body-bg-light), var(--ui-body-bg-dark));
         z-index: 19;
-
-        &::after {
-            content: "";
-            background-color: var(--ui-backdrop-bg);
-            backdrop-filter: blur(var(--ui-backdrop-blur));
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-        }
     }
 }
 
