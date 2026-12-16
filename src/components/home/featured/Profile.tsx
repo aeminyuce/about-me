@@ -20,7 +20,7 @@ export default function () {
         <Card className={`home-profile ui-full-h ui-round ui-shadow ${themeA}`}>
             <Item as='div' className='ui-items-c ui-round-t ui-border-b'>
                 <Item as='div' className='ui-round-t'>
-                    <Image lazy src={info?.cover} aspect='photo' />
+                    {/* <Image lazy src={info?.cover} aspect='photo' /> */}
                 </Item>
                 <Notifier dataVal='Idle'>
                     <Avatar>
