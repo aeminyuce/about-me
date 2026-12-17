@@ -9,14 +9,17 @@
 
             &,& > div { height: var(--home-profile-cover-size); }
             & > div {
+                --ui-profile-bg-100: light-dark(oklch(from var(--ui-light-100) calc(l + .12) c h / 1), var(--ui-dark-100));
+                --ui-profile-bg-200: light-dark(oklch(from var(--ui-light-300) calc(l + .12) c h / 1), var(--ui-dark-200));
+
                 --ui-profile-bg-size: 52px;
 
                 width: 100%;
                 background-image:
-                    radial-gradient(25% 25% at 25% 25%, var(--ui-dark-100) 99%, transparent 101%),
-                    radial-gradient(25% 25% at 25% 25%, var(--ui-dark-100) 99%, transparent 101%),
-                    radial-gradient(50% 50%, var(--ui-dark-200) 98%, transparent),
-                    repeating-conic-gradient(var(--ui-dark-200) 0 25%, var(--ui-dark-100) 0 50%);
+                    radial-gradient(25% 25% at 25% 25%, var(--ui-profile-bg-100) 99%, transparent 101%),
+                    radial-gradient(25% 25% at 25% 25%, var(--ui-profile-bg-100) 99%, transparent 101%),
+                    radial-gradient(50% 50%, var(--ui-profile-bg-200) 98%, transparent),
+                    repeating-conic-gradient(var(--ui-profile-bg-200) 0 25%, var(--ui-profile-bg-100) 0 50%);
                 background-position:
                     calc(var(--ui-profile-bg-size) / 2) calc(var(--ui-profile-bg-size) / 2),
                     0 0, 0 0, calc(var(--ui-profile-bg-size) / 4) 0;

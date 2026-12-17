@@ -11,17 +11,15 @@ import { useStoreContext } from '@stores/StoreContext';
 import type { UserActivityProps } from '@models/Home_Featured';
 
 export default function () {
-    const { themeA, api } = useStoreContext();
+    const { themeA, themeB, api } = useStoreContext();
 
     const profile = api?.home_featured?.profile;
     const info = profile?.info;
 
     return (
-        <Card className={`home-profile ui-full-h ui-round ui-shadow ${themeA}`}>
+        <Card className='home-profile ui-full-h ui-round ui-shadow'>
             <Item as='div' className='ui-items-c ui-round-t ui-border-b'>
-                <Item as='div' className='ui-round-t'>
-                    {/* <Image lazy src={info?.cover} aspect='photo' /> */}
-                </Item>
+                <Item as='div' className={`ui-round-t ${themeA}`} />
                 <Notifier dataVal='Idle'>
                     <Avatar>
                         <Image lazy src={info?.avatar} aspect='square' className='ui-squircle' />
@@ -35,14 +33,14 @@ export default function () {
                     {info?.email}
                 </Item>
                 <Item as='div' className='ui-font-xs ui-m-10-b'>
-                    <Button as='span' size='xs' className='ui-p-10-h ui-squircle ui-fill-dark-100'>
+                    <Button as='span' size='xs' className={`ui-p-10-h ui-squircle ${themeB} ui-fill-dark-100`}>
                         {info?.type}
                     </Button>
                 </Item>
             </Item>
 
             <ListGroup noScrollBg className='ui-round-b'>
-                <ListGroup.List avatarSize='xs'>
+                <ListGroup.List avatarSize='xs' className={themeA}>
 
                     {profile?.userActivity?.map((item: UserActivityProps, index: number) => (
                         <ListGroup.Item key={`uac-${index}`}>
