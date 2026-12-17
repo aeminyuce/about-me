@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 59I5T7gMG7m9PsaP82dVxqyJwFV5s9rYKhuM7YwLTbxuvDodnvWGRzeMEV1BPeW
+\restrict 6tZdtXR4R1uv0GRaKPHmKEaZcwDdpcXPzK4XUxas9QOPHv56nsDd5vdadaBUglk
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 18.1 (Postgres.app)
@@ -507,7 +507,7 @@ COMMENT ON FUNCTION auth.uid() IS 'Deprecated. Use auth.jwt() -> ''sub'' instead
 
 CREATE FUNCTION extensions.grant_pg_cron_access() RETURNS event_trigger
     LANGUAGE plpgsql
-    SET search_path TO ''
+    SET search_path TO 'pg_catalog', 'pg_temp'
     AS $$
 BEGIN
   IF EXISTS (
@@ -555,7 +555,7 @@ COMMENT ON FUNCTION extensions.grant_pg_cron_access() IS 'Grants access to pg_cr
 
 CREATE FUNCTION extensions.grant_pg_graphql_access() RETURNS event_trigger
     LANGUAGE plpgsql
-    SET search_path TO ''
+    SET search_path TO 'pg_catalog', 'pg_temp'
     AS $_$
 begin
     if not exists (
@@ -612,7 +612,7 @@ COMMENT ON FUNCTION extensions.grant_pg_graphql_access() IS 'Grants access to pg
 
 CREATE FUNCTION extensions.grant_pg_net_access() RETURNS event_trigger
     LANGUAGE plpgsql
-    SET search_path TO ''
+    SET search_path TO 'pg_catalog', 'pg_temp'
     AS $$
 BEGIN
   IF EXISTS (
@@ -673,7 +673,7 @@ COMMENT ON FUNCTION extensions.grant_pg_net_access() IS 'Grants access to pg_net
 
 CREATE FUNCTION extensions.pgrst_ddl_watch() RETURNS event_trigger
     LANGUAGE plpgsql
-    SET search_path TO ''
+    SET search_path TO 'pg_catalog', 'pg_temp'
     AS $$
 DECLARE
   cmd record;
@@ -719,7 +719,7 @@ ALTER FUNCTION extensions.pgrst_ddl_watch() OWNER TO supabase_admin;
 
 CREATE FUNCTION extensions.pgrst_drop_watch() RETURNS event_trigger
     LANGUAGE plpgsql
-    SET search_path TO ''
+    SET search_path TO 'pg_catalog', 'pg_temp'
     AS $$
 DECLARE
   obj record;
@@ -763,7 +763,7 @@ ALTER FUNCTION extensions.pgrst_drop_watch() OWNER TO supabase_admin;
 
 CREATE FUNCTION extensions.set_graphql_placeholder() RETURNS event_trigger
     LANGUAGE plpgsql
-    SET search_path TO ''
+    SET search_path TO 'pg_catalog', 'pg_temp'
     AS $_$
     DECLARE
     graphql_is_dropped bool;
@@ -5958,8 +5958,7 @@ CREATE TABLE home_featured.profile_info (
     avatar text,
     name text,
     email text,
-    type text,
-    cover text
+    type text
 );
 
 
@@ -7864,8 +7863,8 @@ COPY home_featured.peoplemore_list (id, "avatarText", "jobTitle", avatar) FROM s
 -- Data for Name: profile_info; Type: TABLE DATA; Schema: home_featured; Owner: postgres
 --
 
-COPY home_featured.profile_info (id, avatar, name, email, type, cover) FROM stdin;
-1	profile-image6.jpg	Claire	claire@yourdomain.com	Licensed User	cover-image2.jpg
+COPY home_featured.profile_info (id, avatar, name, email, type) FROM stdin;
+1	profile-image6.jpg	Claire	claire@yourdomain.com	Licensed User
 \.
 
 
@@ -13272,5 +13271,5 @@ ALTER EVENT TRIGGER pgrst_drop_watch OWNER TO supabase_admin;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 59I5T7gMG7m9PsaP82dVxqyJwFV5s9rYKhuM7YwLTbxuvDodnvWGRzeMEV1BPeW
+\unrestrict 6tZdtXR4R1uv0GRaKPHmKEaZcwDdpcXPzK4XUxas9QOPHv56nsDd5vdadaBUglk
 
