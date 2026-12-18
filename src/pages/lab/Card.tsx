@@ -258,9 +258,9 @@ export default function () {
 
         <CodePanel type='react' id='sides'>
 {`<Card as='span'>
-    <Card.Side as='span'>Header</Card.Side>
-    <Card.Side as='span'>Content</Card.Side>
-    <Card.Side as='span'>Footer</Card.Side>
+    <Card.Side>Header</Card.Side>
+    <Card.Side>Content</Card.Side>
+    <Card.Side>Footer</Card.Side>
 </Card>
 
 // as               : div | span`}

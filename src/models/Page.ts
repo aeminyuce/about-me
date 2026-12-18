@@ -1,4 +1,4 @@
-import { ReactNode, ReactEventHandler, ElementType } from 'react';
+import { ComponentProps, ReactNode, ReactEventHandler, ElementType } from 'react';
 
 // Storages
 export interface SetStorageProps {
@@ -46,22 +46,14 @@ export interface SocialLinksProps {
     icon: ElementType;
 }
 
-// Description
-export interface DescriptionProps {
-    children: ReactNode;
-}
-
 // Preview
-export interface PreviewProps {
-    children: ReactNode;
+export interface PreviewProps extends ComponentProps<'div'> {
     playPos?: 'tl' | 'tr' | 'br' | 'bl';
     play?: ReactEventHandler;
     className?: string;
 }
 
 // Code Panel
-export interface CodePanelProps {
-    children: ReactNode;
-    id?: string;
+export interface CodePanelProps extends ComponentProps<'div'> {
     type: 'js' | 'react' | 'css';
 }

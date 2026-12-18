@@ -1,9 +1,7 @@
+import { ComponentProps } from 'react';
 import Item from '@ui/Item';
 
-// misc
-import type { DescriptionProps } from '@models/Page';
-
-export default function (props: DescriptionProps) {
+export default function (props: ComponentProps<'p'>) {
     const { children } = props;
 
     return (

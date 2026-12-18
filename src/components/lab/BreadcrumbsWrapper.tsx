@@ -1,9 +1,7 @@
+import { ComponentProps } from 'react';
 import Breadcrumbs from '@ui/Breadcrumbs';
 
-// misc
-import type { BreadcrumbsWrapperProps } from '@models/Lab';
-
-export default function (props: BreadcrumbsWrapperProps) {
+export default function (props: ComponentProps<'ul'>) {
     const { children } = props;
 
     return (
