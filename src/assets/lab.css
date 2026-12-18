@@ -29,7 +29,7 @@
     }
 }
 
-@layer overrides {
+@layer ui-overrides {
     /* menu */
     .ui-set-sticky:has(.lab-menu) {
         top: 20px;
