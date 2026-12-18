@@ -1,4 +1,5 @@
 // misc
+import type { StoreContextProps } from '@models/Page';
 import { setStorage } from './Storages';
 import {
 
@@ -10,7 +11,7 @@ import {
 
 } from './Actions';
 
-const updateStoreContext = (state: any, action: Record<string, any>) => {
+const updateStoreContext = (state: StoreContextProps, action: Record<string, any>): StoreContextProps => {
 	try {
 
 		if ([CURRENT_THEME_A, CURRENT_THEME_B].includes(action?.type)) {
@@ -77,11 +78,12 @@ const updateStoreContext = (state: any, action: Record<string, any>) => {
 		}
 
 	} catch (err: unknown) {
-		// run error logger
+		return state;
+		// run error logger (optional)
 	}
 }
 
-const reducer = (state: any, action: Record<string, any>) => {
+const reducer = (state: StoreContextProps, action: Record<string, any>) => {
 	return updateStoreContext(state, action);
 }
 

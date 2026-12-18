@@ -22,7 +22,7 @@ export const StoreContext = createContext({} as StoreContextProps);
 
 export default function (props: StoreProviderProps) {
     const { children, initialValue } = props;
-    const [state, dispatch] = useReducer(reducer, initialValue);
+    const [state, dispatch] = useReducer(reducer, initialValue as StoreContextProps);
 
     const service = new Service();
     const matches = useMatches();
@@ -33,12 +33,16 @@ export default function (props: StoreProviderProps) {
             type: CURRENT_THEME_A,
             themeA: name,
         });
+
+        return name;
     }
     const setThemeB = (name: string) => {
         dispatch({
             type: CURRENT_THEME_B,
             themeB: name,
         });
+
+        return name;
     }
 
     // fetch page data
@@ -156,6 +160,10 @@ export default function (props: StoreProviderProps) {
     // export state and actions
     const contextValue: StoreContextProps =  {
         ...state,
+
+        themeA: state.themeA ?? '',
+        themeB: state.themeB ?? '',
+
         setThemeA,
         setThemeB,
     }
