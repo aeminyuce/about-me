@@ -110,8 +110,8 @@ export default function () {
                 </button>
                 <Item as='div' className='ui-dialog-txt'>{text?.download}</Item>
                 <Item as='div' className='ui-dialog-buttons ui-ease-dialog-buttons'>
-                    <button className='ui-dialog-custom ui-theme-purpleBlue ui-fill-light-100 ui-hover' value='0'>{text?.maybe}</button>
-                    <button className='ui-dialog-custom ui-theme-purpleBlue ui-fill-light-100 ui-hover' value='1'>{text?.later}</button>
+                    <button className='ui-dialog-custom ui-theme-purpleBlue ui-fill-light-200 ui-hover' value='0'>{text?.maybe}</button>
+                    <button className='ui-dialog-custom ui-theme-purpleBlue ui-fill-light-200 ui-hover' value='1'>{text?.later}</button>
                     <Item as='div'>
                         <button className='ui-dialog-success' value='success'>{text?.downloadNow}</button>
                         <button className='ui-dialog-error' value='error'>{text?.notDownload}</button>
@@ -126,7 +126,7 @@ export default function () {
                 msg: text?.alert,
                 success: text?.alertNow,
                 error: text?.notAlert,
-                callback: (value) => {
+                callback: (value: string) => {
                     alert(value);
                 }
             });
