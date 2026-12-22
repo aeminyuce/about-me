@@ -131,11 +131,6 @@
                 "titles": null
             },
             {
-                "to": "photoslide",
-                "name": "Photoslide",
-                "titles": null
-            },
-            {
                 "to": "progress-bar",
                 "name": "Progress Bar",
                 "titles": null

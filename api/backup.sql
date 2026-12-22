@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 6tZdtXR4R1uv0GRaKPHmKEaZcwDdpcXPzK4XUxas9QOPHv56nsDd5vdadaBUglk
+\restrict 63UZuKm1DuGCooprC3oeq6snu9yUROlOP6n2yuWHnAsmdou2lyScbEHvb5lNT1W
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 18.1 (Postgres.app)
@@ -1574,9 +1574,8 @@ declare
     working_role regrole;
     working_selected_columns text[];
     claimed_role regrole;
-    claims jsonb;
 
-    subscription_id uuid;
+    sub realtime.subscription;
     subscription_has_access bool;
     visible_to_subscription_ids uuid[] = '{}';
 
@@ -1602,8 +1601,8 @@ declare
     role_record record;
     -- Loop record for iterating unique selected_columns within a role (inner loop)
     cols_record record;
-    -- Subscription ids visible at the role level (before fanning out by selected_columns)
-    visible_role_sub_ids uuid[] = '{}';
+    -- Subscriptions visible at the role level (before fanning out by selected_columns)
+    visible_role_subs realtime.subscription[] = '{}';
 
 begin
     perform set_config('role', null, true);
@@ -1738,13 +1737,12 @@ begin
                 execute realtime.build_prepared_statement_sql('walrus_rls_stmt', entity_, columns);
             end if;
 
-            -- Collect all visible subscription IDs for this role (filter check + RLS check)
-            visible_role_sub_ids = '{}';
+            -- Collect all visible subscriptions for this role (filter check + RLS check)
+            visible_role_subs = '{}';
 
-            for subscription_id, claims in (
+            for sub in (
                     select
-                        subs.subscription_id,
-                        subs.claims
+                        subs.*
                     from
                         unnest(subscriptions) subs
                     where
@@ -1760,14 +1758,14 @@ begin
             ) loop
 
                 if not is_rls_enabled or action = 'DELETE' then
-                    visible_role_sub_ids = visible_role_sub_ids || subscription_id;
+                    visible_role_subs = visible_role_subs || sub;
                 else
                     -- Check if RLS allows the role to see the record
                     perform
                         -- Trim leading and trailing quotes from working_role because set_config
                         -- doesn't recognize the role as valid if they are included
                         set_config('role', trim(both '"' from working_role::text), true),
-                        set_config('request.jwt.claims', claims::text, true);
+                        set_config('request.jwt.claims', sub.claims::text, true);
 
                     execute 'execute walrus_rls_stmt' into subscription_has_access;
 
@@ -1784,7 +1782,7 @@ begin
                     perform set_config('role', null, true);
 
                     if subscription_has_access then
-                        visible_role_sub_ids = visible_role_sub_ids || subscription_id;
+                        visible_role_subs = visible_role_subs || sub;
                     end if;
                 end if;
             end loop;
@@ -1889,14 +1887,12 @@ begin
                     else '{}'::jsonb
                 end;
 
-                -- Filter visible_role_sub_ids to those matching the current selected_columns group
+                -- Visible subscriptions of the current selected_columns group
                 visible_to_subscription_ids = coalesce(
                     (
                         select array_agg(s.subscription_id)
-                        from unnest(subscriptions) s
-                        where s.claims_role = working_role
-                          and (s.selected_columns is not distinct from working_selected_columns)
-                          and s.subscription_id = any(visible_role_sub_ids)
+                        from unnest(visible_role_subs) s
+                        where s.selected_columns is not distinct from working_selected_columns
                     ),
                     '{}'::uuid[]
                 );
@@ -2075,7 +2071,7 @@ begin
   if type_::text = 'bytea' then
     return to_jsonb(val);
   end if;
-  execute format('select to_jsonb(%L::'|| type_::text || ')', val) into res;
+  execute format('select to_jsonb(%L::'|| pg_catalog.format_type(type_, -1) || ')', val) into res;
   return res;
 end
 $$;
@@ -2094,6 +2090,7 @@ CREATE FUNCTION realtime.check_equality_op(op realtime.equality_op, type_ regtyp
 Casts *val_1* and *val_2* as type *type_* and check the *op* condition for truthiness
 */
 declare
+    type_name text = pg_catalog.format_type(type_, -1);
     op_symbol text = (
         case
             when op = 'eq' then '='
@@ -2109,12 +2106,12 @@ declare
     res boolean;
 begin
     execute format(
-        'select %L::'|| type_::text || ' ' || op_symbol
+        'select %L::'|| type_name || ' ' || op_symbol
         || ' ( %L::'
         || (
             case
-                when op = 'in' then type_::text || '[]'
-                else type_::text end
+                when op = 'in' then type_name || '[]'
+                else type_name end
         )
         || ')', val_1, val_2) into res;
     return res;
@@ -2132,6 +2129,7 @@ CREATE FUNCTION realtime.check_equality_op(op realtime.equality_op, type_ regtyp
     LANGUAGE plpgsql STABLE
     AS $$
 declare
+    type_name text = pg_catalog.format_type(type_, -1);
     op_symbol text;
     res boolean;
 begin
@@ -2140,10 +2138,10 @@ begin
         execute format(
             'select %L::%s %s %L::%s',
             val_1,
-            type_::text,
+            type_name,
             case when negate then 'IS NOT DISTINCT FROM' else 'IS DISTINCT FROM' end,
             val_2,
-            type_::text
+            type_name
         ) into res;
         return res;
     end if;
@@ -2156,7 +2154,7 @@ begin
         execute format(
             'select %L::%s %s %s',
             val_1,
-            type_::text,
+            type_name,
             case when negate then 'IS NOT' else 'IS' end,
             upper(val_2)
         ) into res;
@@ -2185,10 +2183,10 @@ begin
     execute format(
         'select %L::%s %s (%L::%s)',
         val_1,
-        type_::text,
+        type_name,
         op_symbol,
         val_2,
-        case when op = 'in' then type_::text || '[]' else type_::text end
+        case when op = 'in' then type_name || '[]' else type_name end
     ) into res;
 
     return case when negate then not res else res end;
@@ -2262,7 +2260,9 @@ CREATE FUNCTION realtime.list_changes(publication name, slot_name name, max_chan
       ) AS w2j_actions,
       coalesce(
         string_agg(
-          realtime.quote_wal2json(format('%I.%I', schemaname, tablename)::regclass),
+          realtime.wal2json_escape_identifier(schemaname::text)
+          || '.'
+          || realtime.wal2json_escape_identifier(tablename::text),
           ','
         ) filter (WHERE ppt.tablename IS NOT NULL),
         ''
@@ -2334,7 +2334,9 @@ CREATE FUNCTION realtime.list_changes_sync(publication name, slot_name name, max
       ) AS w2j_actions,
       coalesce(
         string_agg(
-          realtime.quote_wal2json(format('%I.%I', schemaname, tablename)::regclass),
+          realtime.wal2json_escape_identifier(schemaname::text)
+          || '.'
+          || realtime.wal2json_escape_identifier(tablename::text),
           ','
         ) filter (WHERE ppt.tablename IS NOT NULL),
         ''
@@ -2956,19 +2958,9 @@ ALTER FUNCTION storage.enforce_versioning_status_transition() OWNER TO supabase_
 --
 
 CREATE FUNCTION storage.extension(name text) RETURNS text
-    LANGUAGE plpgsql IMMUTABLE
+    LANGUAGE sql IMMUTABLE PARALLEL SAFE
     AS $$
-DECLARE
-    _parts text[];
-    _filename text;
-BEGIN
-    -- Split on "/" to get path segments
-    SELECT string_to_array(name, '/') INTO _parts;
-    -- Get the last path segment (the actual filename)
-    SELECT _parts[array_length(_parts, 1)] INTO _filename;
-    -- Extract extension: reverse, split on '.', then reverse again
-    RETURN reverse(split_part(reverse(_filename), '.', 1));
-END
+    SELECT reverse(split_part(reverse((string_to_array(name, '/'))[array_length(string_to_array(name, '/'), 1)]), '.', 1))
 $$;
 
 
@@ -2979,14 +2971,9 @@ ALTER FUNCTION storage.extension(name text) OWNER TO supabase_storage_admin;
 --
 
 CREATE FUNCTION storage.filename(name text) RETURNS text
-    LANGUAGE plpgsql IMMUTABLE
+    LANGUAGE sql IMMUTABLE PARALLEL SAFE
     AS $$
-DECLARE
-    _parts text[];
-BEGIN
-    SELECT string_to_array(name, '/') INTO _parts;
-    RETURN _parts[array_length(_parts, 1)];
-END
+    SELECT (string_to_array(name, '/'))[array_length(string_to_array(name, '/'), 1)]
 $$;
 
 
@@ -2997,16 +2984,9 @@ ALTER FUNCTION storage.filename(name text) OWNER TO supabase_storage_admin;
 --
 
 CREATE FUNCTION storage.foldername(name text) RETURNS text[]
-    LANGUAGE plpgsql IMMUTABLE
+    LANGUAGE sql IMMUTABLE PARALLEL SAFE
     AS $$
-DECLARE
-    _parts text[];
-BEGIN
-    -- Split on "/" to get path segments
-    SELECT string_to_array(name, '/') INTO _parts;
-    -- Return everything except the last segment
-    RETURN _parts[1 : array_length(_parts,1) - 1];
-END
+    SELECT (string_to_array(name, '/'))[1 : array_length(string_to_array(name, '/'), 1) - 1]
 $$;
 
 
@@ -8490,7 +8470,6 @@ COPY lab.menu (id, name, "to", titles) FROM stdin;
 18	Loading Mask	loading-mask	\N
 19	Modal	modal	\N
 20	Notifier	notifier	\N
-21	Photoslide	photoslide	\N
 1	Alerts	alerts	{"\\"Dialogs\\"","\\"Messages\\""}
 2	Avatars	avatars	{"\\"Avatar Variants\\"","\\"Avatar Groups\\""}
 3	Breadcrumbs	breadcrumbs	\N
@@ -8503,15 +8482,15 @@ COPY lab.menu (id, name, "to", titles) FROM stdin;
 10	Countdown	countdown	\N
 11	Datatable	datatable	\N
 12	Dropdown	dropdown	\N
-27	Themes	themes	\N
-28	Timeline	timeline	\N
-29	Tooltip	tooltip	\N
-30	Typography	typography	\N
-22	Progress Bar	progress-bar	\N
-23	Skeleton	skeleton	\N
-24	Steps	steps	\N
-25	Tables	tables	\N
-26	Tab	tab	\N
+21	Progress Bar	progress-bar	\N
+22	Skeleton	skeleton	\N
+23	Steps	steps	\N
+24	Tables	tables	\N
+25	Tab	tab	\N
+26	Themes	themes	\N
+27	Timeline	timeline	\N
+28	Tooltip	tooltip	\N
+29	Typography	typography	\N
 \.
 
 
@@ -8670,6 +8649,9 @@ COPY realtime.schema_migrations (version, inserted_at) FROM stdin;
 20261103130000	2026-11-15 14:17:55
 20261111120000	2026-11-21 06:43:33
 20261107120000	2026-12-06 18:52:28
+20261203120000	2026-12-17 19:46:28
+20261207120000	2026-12-17 19:46:29
+20261208120000	2026-12-17 19:46:30
 \.
 
 
@@ -8808,6 +8790,8 @@ COPY storage.migrations (id, name, hash, executed_at) FROM stdin;
 79	lifecycle-writer-coordination	3b38458424d2099e6b2e3cb4233590060f527fe1	2026-11-04 18:19:50.771116
 80	revoke-extra-lifecycle-postgres-grants	18cfbf5c5b356469e1e95f3aa1b59ba111d82a06	2026-11-15 14:17:55.362542
 81	s3-multipart-uploads-parts-index	ffc7c8ec576435de8231e5d2f5b3f76679fde502	2026-11-27 13:45:10.960975
+82	inline-path-helper-functions	f008446378decc202729c220a9f5dec8405732a6	2026-12-17 19:46:32.485319
+83	restore-storage-rls	75e8edeb01ff0b52926f1388f7f947ee6c55428c	2026-12-17 19:46:32.495984
 \.
 
 
@@ -9198,7 +9182,7 @@ SELECT pg_catalog.setval('lab.intro_images_id_seq', 28, true);
 -- Name: menu_id_seq; Type: SEQUENCE SET; Schema: lab; Owner: postgres
 --
 
-SELECT pg_catalog.setval('lab.menu_id_seq', 31, false);
+SELECT pg_catalog.setval('lab.menu_id_seq', 30, false);
 
 
 --
@@ -13271,5 +13255,5 @@ ALTER EVENT TRIGGER pgrst_drop_watch OWNER TO supabase_admin;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 6tZdtXR4R1uv0GRaKPHmKEaZcwDdpcXPzK4XUxas9QOPHv56nsDd5vdadaBUglk
+\unrestrict 63UZuKm1DuGCooprC3oeq6snu9yUROlOP6n2yuWHnAsmdou2lyScbEHvb5lNT1W
 
