@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 63UZuKm1DuGCooprC3oeq6snu9yUROlOP6n2yuWHnAsmdou2lyScbEHvb5lNT1W
+\restrict Xu4JbxisMlqOojLg7hL94wCpTjSZWoQQmwguPUV4IVkuICBcTkH770KpUtgpi0R
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 18.1 (Postgres.app)
@@ -8462,14 +8462,13 @@ COPY lab.intro_images (id, img, url) FROM stdin;
 --
 
 COPY lab.menu (id, name, "to", titles) FROM stdin;
+18	Modal	modal	\N
+19	Notifier	notifier	\N
 13	Forms	forms	\N
 14	Gallery	gallery	\N
 15	Grid	grid	\N
 16	List Group	list-group	\N
 17	Listings	listings	\N
-18	Loading Mask	loading-mask	\N
-19	Modal	modal	\N
-20	Notifier	notifier	\N
 1	Alerts	alerts	{"\\"Dialogs\\"","\\"Messages\\""}
 2	Avatars	avatars	{"\\"Avatar Variants\\"","\\"Avatar Groups\\""}
 3	Breadcrumbs	breadcrumbs	\N
@@ -8482,15 +8481,15 @@ COPY lab.menu (id, name, "to", titles) FROM stdin;
 10	Countdown	countdown	\N
 11	Datatable	datatable	\N
 12	Dropdown	dropdown	\N
-21	Progress Bar	progress-bar	\N
-22	Skeleton	skeleton	\N
-23	Steps	steps	\N
-24	Tables	tables	\N
-25	Tab	tab	\N
-26	Themes	themes	\N
 27	Timeline	timeline	\N
 28	Tooltip	tooltip	\N
 29	Typography	typography	\N
+20	Progress Bar	progress-bar	\N
+21	Skeleton	skeleton	\N
+22	Steps	steps	\N
+23	Tables	tables	\N
+24	Tab	tab	\N
+25	Themes	themes	\N
 \.
 
 
@@ -13255,5 +13254,5 @@ ALTER EVENT TRIGGER pgrst_drop_watch OWNER TO supabase_admin;
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 63UZuKm1DuGCooprC3oeq6snu9yUROlOP6n2yuWHnAsmdou2lyScbEHvb5lNT1W
+\unrestrict Xu4JbxisMlqOojLg7hL94wCpTjSZWoQQmwguPUV4IVkuICBcTkH770KpUtgpi0R
 

@@ -116,11 +116,6 @@
                 "titles": null
             },
             {
-                "to": "loading-mask",
-                "name": "Loading Mask",
-                "titles": null
-            },
-            {
                 "to": "modal",
                 "name": "Modal",
                 "titles": null
