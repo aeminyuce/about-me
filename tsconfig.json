@@ -22,7 +22,6 @@
             "@stores/*": ["./src/stores/*"]
         },
         "jsx": "react-jsx",
-        "allowSyntheticDefaultImports": true,
         "lib": ["dom", "esnext"],
         "module": "esnext",
         "moduleResolution": "bundler",
