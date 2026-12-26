@@ -1,3 +1,4 @@
+import { type InputEvent, useState } from 'react';
 import Box from '@ui/Box';
 import Calendar from '@ui/Calendar';
 import CalendarPicker from '@ui/CalendarPicker';
@@ -24,6 +25,24 @@ export default function () {
     const text = calendar?.text;
     const dates = calendar?.dates;
     const details = calendar?.details;
+
+    // pickers
+    const initialValue = {
+        pickerA: '',
+        pickerB: dates?.picker ?? '',
+        pickerC: '',
+        pickerD: dates?.picker ?? '',
+    }
+
+    const [forms, setForms] = useState<Record<string, string>>({});
+    const pickers = { ...initialValue, ...forms };
+
+    const formHandle = (e: InputEvent<HTMLInputElement>) => {
+
+        const { name, value } = e.currentTarget;
+        setForms(values => ({...values, [name]: value}));
+
+    }
 
     if (calendar) return (
         <>
@@ -164,16 +183,16 @@ const json = [
         <Preview>
             <Grid.Template size={{ cols: 8 }} fluid='xs' className='ui-highlight ui-round-2nd'>
                 <Grid.Item pos={{ xStart: 2, xEnd: 5 }} className='ui-items-r'>
-                    <CalendarPicker inline='xs' />
+                    <CalendarPicker inline='xs' name='pickerA' value={pickers.pickerA} onInput={formHandle} />
                 </Grid.Item>
                 <Grid.Item pos={{ xStart: 5, xEnd: 8 }} className='ui-items-l'>
-                    <CalendarPicker inline='xs' defaultValue={dates?.picker} />
+                    <CalendarPicker inline='xs' name='pickerB' value={pickers.pickerB} onInput={formHandle} />
                 </Grid.Item>
             </Grid.Template>
 
             <Grid.Template size={{ cols: 2 }} fluid='md' className='ui-round-1st'>
-                <CalendarPicker />
-                <CalendarPicker defaultValue={dates?.picker} />
+                <CalendarPicker name='pickerC' value={pickers.pickerC} onInput={formHandle} />
+                <CalendarPicker name='pickerD' value={pickers.pickerD} onInput={formHandle} />
             </Grid.Template>
         </Preview>
 
@@ -182,10 +201,10 @@ const json = [
 <CalendarPicker inline='always' />
 
 // picker with a filled input
-<CalendarPicker defaultValue='02/05/2026' />
+<CalendarPicker value='02/05/2026' />
 
 // inline               : inline | xs
-// defaultValue         : show picker with defined date`}
+// value                : show picker with defined date`}
         </CodePanel>
         </>
     )
