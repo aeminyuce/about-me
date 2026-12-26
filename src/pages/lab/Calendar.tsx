@@ -26,24 +26,6 @@ export default function () {
     const dates = calendar?.dates;
     const details = calendar?.details;
 
-    // pickers
-    const initialValue = {
-        pickerA: '',
-        pickerB: dates?.picker ?? '',
-        pickerC: '',
-        pickerD: dates?.picker ?? '',
-    }
-
-    const [forms, setForms] = useState<Record<string, string>>({});
-    const pickers = { ...initialValue, ...forms };
-
-    const formHandle = (e: InputEvent<HTMLInputElement>) => {
-
-        const { name, value } = e.currentTarget;
-        setForms(values => ({...values, [name]: value}));
-
-    }
-
     if (calendar) return (
         <>
         <BreadcrumbsWrapper>{title?.h1}</BreadcrumbsWrapper>
@@ -180,6 +162,47 @@ const json = [
         </Box>
 
         <Description>{desc?.pickers}</Description>
+        <PickersForm />
+
+        <CodePanel type='react' id='pickers'>
+{`// picker with an empty input
+<CalendarPicker inline='always' />
+
+// picker with a filled input
+<CalendarPicker value='02/05/2026' />
+
+// inline               : inline | xs
+// value                : show picker with defined date`}
+        </CodePanel>
+        </>
+    )
+}
+
+const PickersForm = () => {
+    // separated for improve performance: forms re-renders on every keystroke
+    const { api } = useStoreContext();
+
+    const calendar = api?.lab?.calendar;
+    const dates = calendar?.dates;
+
+    const initialValue = {
+        pickerA: '',
+        pickerB: dates?.picker ?? '',
+        pickerC: '',
+        pickerD: dates?.picker ?? '',
+    }
+
+    const [forms, setForms] = useState<Record<string, string>>({});
+    const pickers = { ...initialValue, ...forms };
+
+    const formHandle = (e: InputEvent<HTMLInputElement>) => {
+
+        const { name, value } = e.currentTarget;
+        setForms(values => ({...values, [name]: value}));
+
+    }
+
+    return (
         <Preview>
             <Grid.Template size={{ cols: 8 }} fluid='xs' className='ui-highlight ui-round-2nd'>
                 <Grid.Item pos={{ xStart: 2, xEnd: 5 }} className='ui-items-r'>
@@ -195,17 +218,5 @@ const json = [
                 <CalendarPicker name='pickerD' value={pickers.pickerD} onInput={formHandle} />
             </Grid.Template>
         </Preview>
-
-        <CodePanel type='react' id='pickers'>
-{`// picker with an empty input
-<CalendarPicker inline='always' />
-
-// picker with a filled input
-<CalendarPicker value='02/05/2026' />
-
-// inline               : inline | xs
-// value                : show picker with defined date`}
-        </CodePanel>
-        </>
     )
 }
