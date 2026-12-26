@@ -76,7 +76,7 @@ export const copyIconPath = (text: string | undefined, category: string | undefi
 }
 
 // toggle path points
-export const togglePoints = (that: Element) => {
+export const togglePoints = (that: HTMLElement) => {
     const modal = document.getElementById('iconDetailModal');
     const icon = modal?.querySelector('.icon-detail');
 
